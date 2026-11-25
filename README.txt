@@ -1,50 +1,34 @@
-2030 HEY GANGNAM · TEAM 01 웹사이트
-====================================
+2030 HEY GANGNAM · 강남페스티벌 — TEAM 01 웹사이트
 
-실행
-  · 오프라인: TEAM01/index.html 을 더블클릭 (Chrome · Edge · Safari 최신 버전). 인터넷 연결이 필요 없습니다.
-  · 온라인: 이 폴더를 GitHub 저장소에 그대로 올리고 GitHub Pages 를 켜면 같은 화면이 열립니다.
-            (Settings → Pages → Branch: main / root → 주소/TEAM01/ 로 접속)
+[페이지]
+index.html        공통 웹사이트 (인트로 → 3D 축제 지도 8구역 → MCU AI → 제품 4종)
+product-01.html   01 TIME DIAL · GANGNAM OBJECT (새 버전)
+product-02.html   02 회전형 리본 스크린 펜스 (새 버전)
+product-03.html   03 Echo Ring · 홍재원 (새 버전)
+product-04.html   04 독립 블루투스 비상 컨트롤 배지 · 이다호 (새 버전)
 
-폴더 구조 (2030 FUTURE WORLD 웹사이트 제작 가이드 기준)
-  TEAM01/
-  ├── index.html                 조별 소개 페이지 — 3D 축제 지도 · 입장하기 · 8구역 투어 · 제품 쇼케이스
-  ├── README.txt                 이 문서
-  ├── css/team.css               조별 페이지 스타일
-  ├── js/
-  │   ├── team-data.js           제품 4종 문구 · 제품 사진 경로
-  │   ├── team-scene.js          3D 축제 지도 (WebGL2, 외부 라이브러리 없음)
-  │   └── team-pages.js          개인 제품 페이지 열기 · 공통 상단 바
-  ├── assets/
-  │   ├── images/                [빨간색 · 이미지]  로고 · 축제 지도 대체 이미지 · 제품 사진(products/)
-  │   ├── models/                [파란색 · 3D 모델]  (조별 3D 지도는 코드로 생성 — 별도 GLB 없음)
-  │   ├── videos/                [노란색 · 영상]
-  │   ├── audio/                 (선택)
-  │   ├── content/products.json  [초록색 · 텍스트·데이터]  제품 4종 문구 · 사양 · 시나리오
-  │   └── fonts/                 한글 글꼴 (모든 페이지가 함께 쓰는 1벌)
-  ├── PRODUCT01/                 비상 컨트롤 배지 (이다호)        index.html · assets/{css,js,images,models}
-  ├── PRODUCT02/                 TIME DIAL — G/O GANGNAM OBJECT   index.html · css/ · assets/{images,models}
-  ├── PRODUCT03/                 Echo Ring (홍재원)               index.html · css/ · js/ · assets/{images,models,videos,content}
-  └── PRODUCT04/                 회전형 리본 스크린 펜스          index.html · css/ · js/
+[폴더]  파일 이름 앞 common- = 공통, p01~p04- = 제품별
+assets/images/    이미지
+assets/models/    3D 모델 GLB
+                  *-data.js, *-glb-embed.js = 같은 모델 내장본(더블클릭 열기용, 서버에서는 안 씀)
+assets/videos/    영상 (p02 작동 영상, p03 메인 영상, p04 시나리오 5편)
+assets/content/   텍스트·데이터 (p03-text.json, assets-manifest.json 에셋 목록)
+css/              스타일 (fonts.css = 공통 글꼴)
+fonts/            Pretendard 가변 글꼴 (사이트에 쓰인 글자 + 자주 쓰는 한글 2,350자)
+js/               스크립트 (*-bridge.js = 공통 사이트 안에서 열릴 때 상단 바 연결)
 
-링크 규칙
-  · 모든 페이지 진입 파일은 index.html
-  · 개인 페이지 → 조 페이지: ../index.html   /   → 전체 프로젝트: ../../index.html
-  · 개인 페이지 ↔ 다른 개인 페이지: ../PRODUCT0N/index.html
-  · 조 페이지에서 [제품 자세히 보기]를 누르면 PRODUCT0N/index.html 이 공통 상단 바와 함께 열립니다
-    (← 축제 지도 · 제품 소개 / 제품 체험 / 사용 안내 · ‹ 01 02 03 04 ›).
+[글꼴]
+모든 페이지가 fonts/PretendardVariable.woff 하나를 씁니다. 인터넷 글꼴(Google Fonts, CDN)을 쓰지 않습니다.
+새 글자를 많이 추가했다면 원본 Pretendard로 글꼴 파일을 다시 만들어야 그 글자도 Pretendard로 보입니다.
 
-3D 모델 파일 두 벌에 대해
-  각 제품 models/ 의 .glb 는 원본이고, 같은 폴더(또는 js/)의 .glb.js · model-data.js · product-glb-embed.js 는
-  파일을 더블클릭해 열었을 때도 3D 가 보이도록 같은 모델을 담은 사본입니다. (브라우저는 오프라인 파일의 .glb 직접 읽기를 막음)
+[최적화]
+Echo Ring 영상 10.2MB → 2.1MB (1080p 유지), 이미지 재압축, 아래쪽 이미지 지연 로딩,
+글꼴 미리 불러오기, 공통 글꼴 1개로 통일, 쓰지 않는 이전 버전 파일 삭제
 
-인터랙티브 요소 [보라색 · 별도 기능 명세]
-  INTERACTION-01  스크롤 연동 3D — 스크롤에 따라 카메라가 7호선 → 게이트 → 푸드트럭 → 식사 → 뷰티 → 런웨이 → 무대 → 퇴장으로 이동,
-                  탑뷰에서는 동선 지도로 전환. (PRODUCT03: assets/images/interaction/interaction-01-scroll-story.gif)
-  INTERACTION-02  마우스 반응 3D 오브제 — 드래그·방향키 회전, 휠·핀치 확대, 시점 버튼. (PRODUCT03: interaction-02-mouse-3d.gif)
-  INTERACTION-03  버튼 전환 — [입장하기] 로 7호선 출구까지 이동, 동선 화살표로 한 지점씩 이동, 01–04 로 제품 선택,
-                  가림막 [체험 시작]/[초기화]. (PRODUCT03: interaction-03-buttons.gif)
+[여는 방법]
+GitHub Pages 또는 로컬 서버에서 여세요.  예) 이 폴더에서  python -m http.server  →  http://localhost:8000
+더블클릭(file://)으로 열면 일부 제품의 3D 모델이 보이지 않을 수 있습니다.
 
-글꼴
-  Noto Sans CJK KR (SIL Open Font License 1.1) 에서 사이트에 쓰인 글자만 담은 부분 글꼴.
-  Pretendard 가 설치된 PC 에서는 Pretendard 로 표시됩니다.
+[참고]
+product-01: 시나리오 영상 자리는 assets/videos/p01-scenario.mp4 (+ assets/images/p01-scenario-poster.jpg)를 넣으면 나옵니다. 현재 파일 없음.
+three.js 라이선스: assets/content/p02-three-LICENSE.txt
