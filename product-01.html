@@ -6,12 +6,11 @@
 <meta name="theme-color" content="#0c0711">
 <meta name="description" content="강남페스티벌을 담은 하나의 오브제. 보라색과 실버로 완성한 개인 제품 디자인 포트폴리오.">
 <title>GANGNAM OBJECT — 강남페스티벌</title>
-<link rel="preload" href="fonts/PretendardVariable.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="fonts/pretendard.css">
 <link rel="stylesheet" href="css/product-01.css">
 </head>
 <body>
-<script src="js/product-01-bridge.js"></script>
+<script src="js/bridge.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-music" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36V10l22-5v26"/><path d="M18 17l22-5"/><circle cx="12.5" cy="36" r="5.5"/><circle cx="34.5" cy="31" r="5.5"/></symbol>
@@ -24,7 +23,6 @@
     <symbol id="i-shirt" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M17 6l-12 7 5 9 5-3v23h18V19l5 3 5-9-12-7c-1 4-4 6-7 6s-6-2-7-6z"/></symbol>
   </defs>
 </svg>
-
 <header id="hdr">
   <a class="brand" href="#top">G/O <small>GANGNAM OBJECT</small></a>
   <nav>
@@ -37,9 +35,7 @@
     <a href="#explore" class="cta">3D 체험 ↗</a>
   </nav>
 </header>
-
 <main id="top">
-  <!-- 1. 스크롤 스토리 -->
   <section class="story" id="story">
     <div class="pin">
       <div class="glow" id="glow"></div>
@@ -49,9 +45,7 @@
         <div slot="progress-bar"></div>
         <div slot="poster" class="loading" id="loading">3D 오브제를 불러오는 중…</div>
       </model-viewer>
-
       <div class="meta-top">NO. <b>01</b><br>PRODUCT DESIGN<br><b>2026</b></div>
-
       <div class="chapters">
         <div class="ch on" data-i="0">
           <div class="kicker">GANGNAM FESTIVAL · PRODUCT DESIGN</div>
@@ -84,7 +78,6 @@
           <p>밤의 축제를 닮은 딥 퍼플, 그리고 조명을 받아 반짝이는 실버. 두 소재만으로 완성한 오브제입니다.</p>
         </div>
       </div>
-
       <div class="hud">
         <span id="hudLabel">01 / FESTIVAL OBJECT</span>
         <div class="progress" id="progress"><i class="on"></i><i></i><i></i><i></i></div>
@@ -92,15 +85,9 @@
       </div>
     </div>
   </section>
-
   <div class="marquee" aria-hidden="true"><div class="marquee-track">
     <span>GRAND PARADE</span><span>FAMILY CONCERT</span><span>EDM PARTY</span><span>FASHION &amp; BEAUTY</span><span>GLOBAL FOOD</span><span>K-POP CONCERT</span><span>GRAND PARADE</span><span>FAMILY CONCERT</span><span>EDM PARTY</span><span>FASHION &amp; BEAUTY</span><span>GLOBAL FOOD</span><span>K-POP CONCERT</span>
   </div></div>
-
-  <!-- 2. 8개의 장면 -->
-  <!-- 1-1. 제품 시나리오 영상 -->
-  <!-- 영상 넣는 법: media 폴더에 scenario.mp4 (H.264, 10~20MB 권장)를 넣으면 자동으로 재생돼요.
-       대표 이미지는 assets/images/p01-scenario-poster.jpg (선택). 파일 이름을 바꾸려면 아래 <source src="..."> 를 고치면 돼요. -->
   <section class="block" id="scenario">
     <div class="sec-head reveal">
       <div><div class="no">01 — SCENARIO</div><h2>축제에서,<br>이렇게 씁니다.</h2></div>
@@ -127,7 +114,6 @@
       <li><span>04</span><b>일정에 담고 찾아가기</b><p>담은 일정을 따라 축제장을 둘러봐요.</p></li>
     </ol>
   </section>
-
   <section class="block" id="scenes">
     <div class="sec-head reveal">
       <div><div class="no">02 — PROGRAM</div><h2>링 위의 아이콘,<br>이틀간의 프로그램.</h2></div>
@@ -140,8 +126,6 @@
       <div class="scene" role="button" tabindex="0" data-icon="5" data-hour="13" aria-label="패션 · 뷰티 페스타 — 3D 오브제에서 보기"><span class="go">3D로 보기 ↘</span><span class="n">13:00 – 17:00</span><svg><use href="#i-shirt"/></svg><h3>패션 · 뷰티 페스타<small>FASHION &amp; BEAUTY</small></h3></div><div class="scene" role="button" tabindex="0" data-icon="4" data-hour="14" aria-label="글로벌 푸드 경연대회 — 3D 오브제에서 보기"><span class="go">3D로 보기 ↘</span><span class="n">14:00 – 15:00</span><svg><use href="#i-food"/></svg><h3>글로벌 푸드 경연대회<small>GLOBAL FOOD CONTEST</small></h3></div><div class="scene" role="button" tabindex="0" data-icon="1" data-hour="18" aria-label="K-POP 콘서트 — 3D 오브제에서 보기"><span class="go">3D로 보기 ↘</span><span class="n">18:00 – 21:00</span><svg><use href="#i-spark"/></svg><h3>K-POP 콘서트<small>K-POP CONCERT</small></h3></div>
     </div>
   </section>
-
-  <!-- 3. 4면 뷰 -->
   <section class="block" id="views" style="padding-top:0">
     <div class="sec-head reveal">
       <div><div class="no">03 — FORM &amp; DETAIL</div><h2>서로 다른 시선으로<br>만나는 오브제.</h2></div>
@@ -155,14 +139,12 @@
         <button data-q="3">Right <small>측면</small></button>
       </div>
       <div class="frame" id="frame">
-        <img id="viewsImg" src="assets/images/p01-views.jpg" alt="제품의 상단, 입체, 정면, 측면을 보여주는 4면 디자인 렌더링" loading="lazy">
+        <img id="viewsImg" src="assets/images/p01-views.webp" alt="제품의 상단, 입체, 정면, 측면을 보여주는 4면 디자인 렌더링" loading="lazy">
         <span class="cap" id="viewsCap">TOP VIEW</span>
         <button class="all" id="viewsAll">4면 모두 보기</button>
       </div>
     </div>
   </section>
-
-  <!-- 4. 3D 체험 -->
   <section id="explore">
     <div class="explore reveal">
       <div class="explore-stage">
@@ -210,8 +192,6 @@
       </div>
     </div>
   </section>
-
-  <!-- 4-1. 축제장 걷기 (1인칭 + 다이얼로 일정 담기) -->
   <section class="block" id="festival">
     <div class="sec-head reveal">
       <div><div class="no">04 — FESTIVAL WALK</div><h2>다이얼로 일정을 담으며<br>축제를 걸어보세요.</h2></div>
@@ -272,8 +252,6 @@
       </div>
     </div>
   </section>
-
-  <!-- 5. 소개 -->
   <section class="block" id="about">
     <div class="about">
       <h2 class="reveal">하나의 원 안에,<br><em>강남의 다채로움.</em></h2>
@@ -290,7 +268,6 @@
     </div>
   </section>
 </main>
-
 <footer>
   <div class="foot-word">G/O</div>
   <div class="foot-row">
@@ -298,10 +275,7 @@
     <span><a href="index.html">전체 프로젝트</a> &nbsp;·&nbsp; <a href="index.html">TEAM 01</a> &nbsp;·&nbsp; <a href="#top">맨 위로 ↑</a></span>
   </div>
 </footer>
-
 <p id="error" hidden>3D 화면을 불러오지 못했어요. Chrome 또는 Edge에서 열고 <button id="reload">다시 시도</button>해 주세요.</p>
-
-<script src="js/product-01-model-viewer.min.js"></script>
-<script src="js/product-01-main.js"></script>
+<script src="js/product-01.js"></script>
 </body>
 </html>

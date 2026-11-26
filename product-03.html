@@ -2,43 +2,64 @@
 <html lang="ko" class="ld">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#4a4656">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Echo Ring · 홍재원</title>
 <meta name="description" content="Echo Ring, 함께 온 사람과 손끝으로 이어지는 투 핑거 햅틱 링. 2030 HEY GANGNAM 제품 디자인, 홍재원.">
-
-
-<link rel="preload" href="fonts/PretendardVariable.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="fonts/pretendard.css">
 <link rel="stylesheet" href="css/product-03.css">
 </head>
 <body>
-<script src="js/product-03-bridge.js"></script>
-<script src="js/product-03-01.js"></script>
+<script>/* Echo Ring 3D 모델: 내장본에서 읽음(오프라인·온라인 공통) */
+if(true){document.write('<script src="assets/models/p03-echo-ring-data.js"><\/script>');(function(){var f=window.fetch;window.fetch=function(u,o){var s=String(u&&u.url||u);if(/\.glb(\?|$)/.test(s)&&window.ER_GLB_B64){var b=atob(window.ER_GLB_B64),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return Promise.resolve(new Response(a,{headers:{'Content-Type':'model/gltf-binary'}}))}return f.apply(this,arguments)}})()}
+</script>
+<script src="js/bridge.js"></script>
+<script>const GITHUB_URL="",GLB_PATH="assets/models/p03-echo-ring.glb";</script>
 <header class="top"><div class="w">
   <a class="mark" href="#top" aria-label="Echo Ring 맨 위로"><i aria-hidden="true"></i>Echo Ring</a>
   <nav class="nav" aria-label="페이지 안내"><a href="#pa-s1">제품 소개</a><a href="#pa-s2">제품 체험</a><a href="#pa-s3">사용 안내</a><a href="#pa-s4">제품 상세</a>
     <a class="gh" data-gh href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a></nav>
 </div></header>
-
 <main class="w" id="top">
   <p class="crumb"><a href="index.html">2030 HEY GANGNAM</a> / 제품 03</p>
   <section class="hero" aria-label="제품 요약">
     <h1 data-r="1">Echo Ring</h1>
     <div class="hero-r"><p class="one" data-r="2">함께 온 사람과<br>손끝으로 이어지는 링</p><p class="cat" data-r="3">관람객 연결 장치 · 3구역 공연장 주변</p></div>
   </section>
-
-  <div class="film-w"><div class="film">
-    <p class="film-t" aria-hidden="true">Echo Ring</p>
-    <video id="heroFilm" src="assets/videos/p03-hero.mp4" poster="assets/images/p03-hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Echo Ring 제품 영상"></video>
-    <button type="button" class="fbtn" id="filmBtn" aria-label="영상 일시 정지"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".6"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6"/></svg><span>일시 정지</span></button>
-  </div></div>
-  <script src="js/product-03-02.js"></script>
-
-  <div class="stage-w"><div class="stage" id="hero3d" data-mode="photo">
+  <section class="lx" id="lose" aria-label="문제 체험: 인파 속에서 함께 온 사람 놓쳐보기">
+    <canvas id="lxCv" tabindex="0" aria-label="공연장 인파를 위에서 본 장면. 가고 싶은 쪽을 가리키거나 방향키로 움직입니다"></canvas>
+    <div class="lx-hud" id="lxHud" hidden>
+      <p class="lx-tl" id="lxPh"></p>
+      <div class="lx-tr"><dl><div><dt>B와의 거리</dt><dd><b id="lxD">1.4</b>m</dd></div><div><dt>혼잡도</dt><dd><b id="lxC">1.3</b>명/㎡</dd></div></dl></div>
+      <p class="lx-tm" id="lxTm" hidden>20.0</p>
+      <p class="lx-msg" id="lxMsg" role="status" aria-live="polite"></p>
+      <div class="lx-ring" id="lxRing" hidden><i class="lx-ri" aria-hidden="true"></i><span id="lxRt"></span><button type="button" id="lxCall">쓸어서 부르기</button></div>
+    </div>
+    <div class="lx-card" id="lxCard" role="dialog" aria-live="polite"></div>
+    <button type="button" class="lx-skip" id="lxSkip">체험 건너뛰기 ↓</button>
+  </section>
+  
+<section class="vsc" id="scrub" aria-label="Echo Ring 사용 장면. 스크롤하면 장면이 이어집니다">
+    <div class="vsc-st">
+      <canvas id="scrubCv" aria-hidden="true"></canvas>
+      <p class="film-t" aria-hidden="true">Echo Ring</p>
+      <ol class="vsc-ch" aria-label="장면 이동">
+        <li><button type="button"><span>문제</span><i></i></button></li>
+        <li><button type="button"><span>01 착용</span><i></i></button></li>
+        <li><button type="button"><span>02 연결</span><i></i></button></li>
+        <li><button type="button"><span>03 감지</span><i></i></button></li>
+        <li><button type="button"><span>04 부르기</span><i></i></button></li>
+        <li><button type="button"><span>05 재회</span><i></i></button></li>
+      </ol>
+      <p class="vsc-hint">스크롤하면 장면이 이어집니다 ↓</p>
+      <div class="fprog" id="scrubProg" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+  <div class="stage-w"><div class="stage" id="hero3d" data-mode="3d">
     <canvas id="m3d" tabindex="0" aria-label="Echo Ring 3D 모델. 드래그나 방향키로 돌리고, 휠로 확대합니다"></canvas>
     <div class="m3d-msg" id="m3dmsg" hidden></div>
-    <div class="kv"><img decoding="async" id="kvimg" src="assets/images/p03-view-diagonal.jpg" alt="Echo Ring 렌더 이미지, 사선"></div>
-    <div class="seg mode" role="group" aria-label="보기 방식"><button type="button" data-mode="3d">3D 모델</button><button type="button" data-mode="photo" class="on">렌더 이미지</button></div>
+    <div class="kv"><img decoding="async" id="kvimg" src="assets/images/p03-view-diagonal.webp" alt="Echo Ring 렌더 이미지, 사선"></div>
+    <div class="seg mode" role="group" aria-label="보기 방식"><button type="button" data-mode="3d" class="on">3D 모델</button><button type="button" data-mode="photo">렌더 이미지</button></div>
     <div class="seg views" id="kvviews"><button type="button" data-img="0" class="on">사선</button><button type="button" data-img="1" class="">평면</button><button type="button" data-img="2" class="">정면</button><button type="button" data-img="3" class="">측면</button></div>
     <div class="seg views" id="m3dviews"><button type="button" data-v="persp" class="on">사선</button><button type="button" data-v="top">평면</button><button type="button" data-v="front">정면</button><button type="button" data-v="side">측면</button></div>
     <p class="readout" id="m3dhint"><b>60 × 24 × 20 mm</b>드래그해서 돌리고, 휠로 확대합니다</p>
@@ -49,9 +70,8 @@
       <button type="button" data-t="reset" title="처음 시점"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M5.5 2.5v3.2h3.2"/><circle cx="10" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg><span>초기화</span></button>
       <button type="button" data-t="full" title="전체 화면"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4"/></svg><span>전체 화면</span></button>
     </div>
-    <script src="js/product-03-03.js"></script>
+    <script>(function(){const e=document.getElementById("hero3d"),i=e.querySelector(".vtools"),l=()=>window.__m3d,o=i.querySelector("[data-t=spin]");i.addEventListener("click",r=>{const c=r.target.closest("button");if(!c||!l())return;const s=c.dataset.t,t=l();if(s==="spin"){const n=t.spin(!t.isSpin());o.setAttribute("aria-pressed",n),o.classList.toggle("on",n)}else s==="in"?t.zoom(.8):s==="out"?t.zoom(1.25):s==="reset"?(t.spin(!1),o.setAttribute("aria-pressed",!1),o.classList.remove("on"),t.view("persp"),e.querySelectorAll("[data-v]").forEach(n=>n.classList.toggle("on",n.dataset.v==="persp"))):s==="full"&&(document.fullscreenElement?document.exitFullscreen():e.requestFullscreen?e.requestFullscreen():e.webkitRequestFullscreen&&e.webkitRequestFullscreen())}),document.addEventListener("fullscreenchange",()=>{const r=document.fullscreenElement===e;i.querySelector("[data-t=full] span").textContent=r?"나가기":"전체 화면",setTimeout(()=>l()&&l().kick(),50)})})();</script>
   </div></div>
-
   <section class="sec" id="pa-s1"><header class="sec-h"><span class="n">01</span><h2>제품 개요</h2></header><div class="sec-b"><div class="ovg">
   <p class="lead" data-r="1">떨어져도,<br>손끝으로 서로를 느낍니다.</p>
   <p class="p" data-r="2">인파 속에서 멀어지면 두 링이 함께 울리고,<br>상대가 있는 쪽으로 진동이 흐릅니다.</p>
@@ -88,21 +108,16 @@
       <div class="st-bar"><i id="stBar"></i><s></s></div>
       <div class="st-f"><span id="stT" class="num">19:02</span><span id="stS">연결 유지</span></div>
     </div></div>
-    <ol class="st-r" id="stList"><li class="st-i" data-k="0"><time>19:02</time><h3>함께 걷기</h3><p>각자 부스를 둘러봅니다.</p><img decoding="async" src="assets/images/p03-story-0.jpg" alt="함께 걷기 장면" loading="lazy"></li><li class="st-i" data-k="1"><time>19:09</time><h3>감지</h3><p>5 m 넘게 멀어지면 두 링이 함께 울립니다.</p><img decoding="async" src="assets/images/p03-story-1.jpg" alt="감지 장면" loading="lazy"></li><li class="st-i" data-k="2"><time>19:09</time><h3>방향</h3><p>상대가 있는 쪽으로 진동이 흐릅니다.</p><img decoding="async" src="assets/images/p03-story-2.jpg" alt="방향 장면" loading="lazy"></li><li class="st-i" data-k="3"><time>19:10</time><h3>부르고 대답하기</h3><p>윗면을 쓸면 상대 링이 울립니다.</p><img decoding="async" src="assets/images/p03-story-3.jpg" alt="부르고 대답하기 장면" loading="lazy"></li><li class="st-i" data-k="4"><time>19:12</time><h3>다시 함께</h3><p>손가락을 오므리면 신호가 끝납니다.</p><img decoding="async" src="assets/images/p03-story-4.jpg" alt="다시 함께 장면" loading="lazy"></li></ol>
+    <ol class="st-r" id="stList"><li class="st-i" data-k="0"><time>19:02</time><h3>함께 걷기</h3><p>각자 부스를 둘러봅니다.</p><img decoding="async" src="assets/images/p03-story-0.webp" alt="함께 걷기 장면" loading="lazy"></li><li class="st-i" data-k="1"><time>19:09</time><h3>감지</h3><p>5 m 넘게 멀어지면 두 링이 함께 울립니다.</p><img decoding="async" src="assets/images/p03-story-1.webp" alt="감지 장면" loading="lazy"></li><li class="st-i" data-k="2"><time>19:09</time><h3>방향</h3><p>상대가 있는 쪽으로 진동이 흐릅니다.</p><img decoding="async" src="assets/images/p03-story-2.webp" alt="방향 장면" loading="lazy"></li><li class="st-i" data-k="3"><time>19:10</time><h3>부르고 대답하기</h3><p>윗면을 쓸면 상대 링이 울립니다.</p><img decoding="async" src="assets/images/p03-story-3.webp" alt="부르고 대답하기 장면" loading="lazy"></li><li class="st-i" data-k="4"><time>19:12</time><h3>다시 함께</h3><p>손가락을 오므리면 신호가 끝납니다.</p><img decoding="async" src="assets/images/p03-story-4.webp" alt="다시 함께 장면" loading="lazy"></li></ol>
   </div>
   <div class="eff"><p class="eff-k" data-r="1">공연장 주변 3구역에서 기대하는 것</p>
     <ul><li data-r="2"><b>바로 안다</b><span>진동이 곧 알림</span></li><li data-r="3"><b>곧장 찾는다</b><span>방향을 따라 걷기</span></li><li data-r="4"><b>공연에 머문다</b><span>휴대폰 없이</span></li></ul></div></div></section>
-  <section class="sec" id="pa-s4"><header class="sec-h"><span class="n">04</span><h2>제품 상세</h2></header><div class="sec-b"><div id="stageSlot"></div><script src="js/product-03-04.js"></script><p class="lead" data-r="1">60 × 24 mm,<br>손가락 두 개 위의 크기.</p>
-  <figure class="dwg-f" data-r="2"><svg class="dwg" viewBox="0 0 942.0 587.2" role="img" aria-labelledby="dwgT dwgD"><title id="dwgT">Echo Ring 3면도</title><desc id="dwgD">평면도 60 × 24 mm, 정면도 높이 약 20 mm, 링 폭 22 mm, 밴드 폭 7.8 mm</desc><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5L9 5L0 8.5" fill="none" stroke="#5B34C4" stroke-width="1.4"/></marker></defs><g class="v"><text x="70.0" y="40.0" class="vt">평면도</text><path d="M166.0 70.0H454.0A96.0 96.0 0 0 1 454.0 262.0H166.0A96.0 96.0 0 0 1 166.0 70.0Z" class="ol"/><path d="M166.0 82.0H454.0A84.0 84.0 0 0 1 454.0 250.0H166.0A84.0 84.0 0 0 1 166.0 82.0Z" class="tan"/><rect x="110.0" y="134.8" width="176.0" height="62.4" class="hid"/><rect x="334.0" y="134.8" width="176.0" height="62.4" class="hid"/><rect x="434.0" y="162.0" width="48.0" height="8.0" rx="4.0" class="led"/><line x1="310.0" y1="56.0" x2="310.0" y2="276.0" class="cl"/><line x1="56.0" y1="166.0" x2="564.0" y2="166.0" class="cl"/><line x1="70.0" y1="58.0" x2="550.0" y2="58.0" class="dim" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="310.0" y="51.0" class="dt" text-anchor="middle">60</text><line x1="546.0" y1="70.0" x2="584.0" y2="70.0" class="ext"/><line x1="546.0" y1="262.0" x2="584.0" y2="262.0" class="ext"/><line x1="578.0" y1="70.0" x2="578.0" y2="262.0" class="dim" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="588.0" y="170.5" class="dt" text-anchor="start">24</text></g><g class="v"><text x="70.0" y="336.0" class="vt">정면도</text><path d="M110.0 385.2V491.6A25.6 25.6 0 0 0 135.6 517.2H260.4A25.6 25.6 0 0 0 286.0 491.6V385.2" class="band"/><path d="M123.6 385.2V491.6A12.0 12.0 0 0 0 135.6 503.6H260.4A12.0 12.0 0 0 0 272.4 491.6V385.2" class="band in"/><path d="M334.0 385.2V491.6A25.6 25.6 0 0 0 359.6 517.2H484.4A25.6 25.6 0 0 0 510.0 491.6V385.2" class="band"/><path d="M347.6 385.2V491.6A12.0 12.0 0 0 0 359.6 503.6H484.4A12.0 12.0 0 0 0 496.4 491.6V385.2" class="band in"/><path d="M70.0 385.2V370.0Q70.0 358.0 82.0 358.0H538.0Q550.0 358.0 550.0 370.0V385.2Z" class="ol"/><path d="M82.0 358.0Q310.0 346.8 538.0 358.0" class="tan"/><rect x="434.0" y="350.0" width="48.0" height="3" rx="1.5" class="led"/><line x1="310.0" y1="344.0" x2="310.0" y2="531.2" class="cl"/><line x1="110.0" y1="517.2" x2="110.0" y2="549.2" class="ext"/><line x1="286.0" y1="517.2" x2="286.0" y2="549.2" class="ext"/><line x1="110.0" y1="543.2" x2="286.0" y2="543.2" class="dim" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="198.0" y="559.2" class="dt" text-anchor="middle">22</text><line x1="286.0" y1="543.2" x2="334.0" y2="543.2" class="dim" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="310.0" y="559.2" class="dt" text-anchor="middle">6</text><line x1="72.0" y1="358.0" x2="38.0" y2="358.0" class="ext"/><line x1="72.0" y1="517.2" x2="38.0" y2="517.2" class="ext"/><line x1="44.0" y1="358.0" x2="44.0" y2="517.2" class="dim" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="34.0" y="442.1" class="dt" text-anchor="end">19.9</text><line x1="548.0" y1="358.0" x2="584.0" y2="358.0" class="ext"/><line x1="548.0" y1="385.2" x2="584.0" y2="385.2" class="ext"/><line x1="578.0" y1="358.0" x2="578.0" y2="385.2" class="dim" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="588.0" y="376.1" class="dt" text-anchor="start">3.4</text></g><g class="v"><text x="660.0" y="336.0" class="vt">우측면도</text><rect x="724.8" y="385.2" width="62.4" height="132.0" class="band"/><line x1="724.8" y1="401.7" x2="787.2" y2="401.7" class="seg"/><line x1="724.8" y1="418.2" x2="787.2" y2="418.2" class="seg"/><line x1="724.8" y1="434.7" x2="787.2" y2="434.7" class="seg"/><line x1="724.8" y1="451.2" x2="787.2" y2="451.2" class="seg"/><line x1="724.8" y1="467.7" x2="787.2" y2="467.7" class="seg"/><line x1="724.8" y1="484.2" x2="787.2" y2="484.2" class="seg"/><line x1="724.8" y1="500.7" x2="787.2" y2="500.7" class="seg"/><rect x="660.0" y="358.0" width="192.0" height="27.2" rx="12.0" class="ol"/><line x1="756.0" y1="344.0" x2="756.0" y2="531.2" class="cl"/><line x1="724.8" y1="517.2" x2="724.8" y2="549.2" class="ext"/><line x1="787.2" y1="517.2" x2="787.2" y2="549.2" class="ext"/><line x1="724.8" y1="543.2" x2="787.2" y2="543.2" class="dim" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="756.0" y="559.2" class="dt" text-anchor="middle">7.8</text><line x1="660.0" y1="360.0" x2="660.0" y2="294.0" class="ext"/><line x1="852.0" y1="360.0" x2="852.0" y2="294.0" class="ext"/><line x1="660.0" y1="300.0" x2="852.0" y2="300.0" class="dim" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="756.0" y="293.0" class="dt" text-anchor="middle">24</text></g><text x="912.0" y="573.2" class="note" text-anchor="end">단위 mm · 제3각법</text></svg><figcaption class="dwg-c">3D 모델과 같은 수치로 그린 3면도</figcaption></figure>
-  <dl class="lang"><div data-r="3"><dt>물방울 곡면</dt><dd>0.7 mm 솟은 윗면</dd></div><div data-r="4"><dt>두 손가락 링</dt><dd>시계줄처럼 휘는 링크</dd></div><div data-r="5"><dt>상태 라인</dt><dd>6 mm 빛 한 줄</dd></div><div data-r="6"><dt>빈 손바닥</dt><dd>쥐는 동작을 막지 않음</dd></div></dl>
-  <details class="more" data-r="7"><summary>전체 사양 보기</summary>
-    <dl class="spec"><div><dt>형태</dt><dd>투 핑거 링, 검지와 중지에 착용</dd></div><div><dt>구성</dt><dd>상판, 햅틱 모듈(진동 모터 5개 일렬), 링 밴드 2개</dd></div><div><dt>크기</dt><dd>상판 60 × 24 mm, 전체 높이 약 20 mm<br>링 S, M, L (상판 공통)</dd></div><div><dt>소재</dt><dd>매트 화이트 셸, 링 안쪽 소프트 TPE</dd></div><div><dt>컬러</dt><dd><span class="sw"><i style="background:#F3F2F6"></i>매트 화이트<small>상판</small></span><span class="sw"><i style="background:#C7B5F4"></i>라벤더<small>진동 표시, 내부 모듈</small></span><span class="sw"><i style="background:#B7B5BE"></i>그레이<small>링 안쪽</small></span></dd></div><div><dt>조작</dt><dd>윗면 쓸기로 부르기, 손가락 오므리기로 종료</dd></div><div><dt>피드백</dt><dd>방향성 햅틱, 상태 라인</dd></div></dl></details></div></section>
-
+  <section class="sec" id="pa-s4"><header class="sec-h"><span class="n">04</span><h2>제품 상세</h2></header><div class="sec-b"><div id="stageSlot"></div><script>document.querySelectorAll("#stList .st-i img").forEach((e,t)=>{e.loading="eager",e.decoding="async",e.src="assets/images/p03-story-"+t+".webp"}),(function(){const e=document.querySelector(".stage-w"),t=document.getElementById("stageSlot");e&&t&&(e.classList.add("moved"),t.replaceWith(e),window.dispatchEvent(new Event("resize")))})();</script><p class="lead" data-r="1">59.6 × 20.9 mm,<br>손가락 두 개 위의 크기.</p>
+  <figure class="dwg-f" data-r="2"><a class="dwg-a" href="assets/images/p03-drawing.webp" target="_blank" rel="noopener"><img class="dwg" src="assets/images/p03-drawing.webp" width="2600" height="1838" loading="lazy" decoding="async" alt="Echo Ring 제품 도면. 평면도, 정면도, 우측면도, 단면도 A-A와 등각 렌더. 외형 59.6 × 20.9 × 20.5 mm, 링 내폭 16.6 mm, 벽 두께 1.6 mm, 조임 밴드 t1.2 피치 1.9, 표시등 창 5.8 × 1.4 mm"></a><figcaption class="dwg-c"><span>단위 mm · 척도 2:1 · 3각법</span><span>누르면 크게 봅니다</span></figcaption></figure></div></section>
   <nav class="pn" aria-label="다른 제품"><a href="index.html"><small>이전 제품 · 02</small><b>회전형 리본 스크린 펜스</b></a><a href="index.html"><small>다음 제품 · 04</small><b>비상 컨트롤 배지</b></a></nav>
 </main>
 <footer class="foot"><div class="w"><span>Echo Ring, 2030 HEY GANGNAM 제품 디자인 · 홍재원<span data-gh hidden> · <a data-gh-text href="#" target="_blank" rel="noopener"></a></span></span><button type="button" id="totop">맨 위로</button></div></footer>
-
-<script src="js/product-03-05.js"></script>
-<script src="js/product-03-06.js"></script>
+<script src="js/product-03-main.js"></script>
+<script src="js/product-03-story.js"></script>
 </body>
 </html>

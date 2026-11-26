@@ -1,34 +1,36 @@
-2030 HEY GANGNAM · 강남페스티벌 — TEAM 01 웹사이트
+2030 HEY GANGNAM · TEAM 01 공통 웹사이트
 
-[페이지]
-index.html        공통 웹사이트 (인트로 → 3D 축제 지도 8구역 → MCU AI → 제품 4종)
-product-01.html   01 TIME DIAL · GANGNAM OBJECT (새 버전)
-product-02.html   02 회전형 리본 스크린 펜스 (새 버전)
-product-03.html   03 Echo Ring · 홍재원 (새 버전)
-product-04.html   04 독립 블루투스 비상 컨트롤 배지 · 이다호 (새 버전)
+[실행]
+- 오프라인: index.html을 더블클릭하면 인터넷 없이 전체 사이트가 열립니다.
+- 온라인(깃허브 등): 이 폴더 구조 그대로 올리면 됩니다. 폴더째 끌어다 놓아야 하위 폴더가 함께 올라갑니다.
 
-[폴더]  파일 이름 앞 common- = 공통, p01~p04- = 제품별
-assets/images/    이미지
-assets/models/    3D 모델 GLB
-                  *-data.js, *-glb-embed.js = 같은 모델 내장본(더블클릭 열기용, 서버에서는 안 씀)
-assets/videos/    영상 (p02 작동 영상, p03 메인 영상, p04 시나리오 5편)
-assets/content/   텍스트·데이터 (p03-text.json, assets-manifest.json 에셋 목록)
-css/              스타일 (fonts.css = 공통 글꼴)
-fonts/            Pretendard 가변 글꼴 (사이트에 쓰인 글자 + 자주 쓰는 한글 2,350자)
-js/               스크립트 (*-bridge.js = 공통 사이트 안에서 열릴 때 상단 바 연결)
+[폴더 구조]
+index.html            공통 사이트(축제 지도 · 동선 · 제품 위치)
+product-01.html       01 TIME DIAL
+product-02.html       02 회전형 동선 가림막
+product-03.html       03 Echo Ring
+product-04.html       04 비상 컨트롤 배지
+README.txt
+assets/
+  images/   이미지 (빨강)   common-img-* 공통 / p0N-* 제품별
+  models/   3D 모델 (파랑)  p0N-*-data.js · p04-badge-glb-embed.js (GLB를 내장한 파일, 오프라인·온라인 공통)
+            원본 .glb는 제품별 패키지(TEAM01_PRODUCT0N.zip)의 models/ 에 있습니다.
+  videos/   영상 (노랑)     p0N-*.mp4
+  content/  텍스트·데이터 (초록)  assets-manifest.json, p03-text.json
+css/        스타일
+fonts/      Pretendard 글꼴 (pretendard.css 안에 글꼴 내장)
+js/         인터랙션 스크립트 (보라)
 
-[글꼴]
-모든 페이지가 fonts/PretendardVariable.woff 하나를 씁니다. 인터넷 글꼴(Google Fonts, CDN)을 쓰지 않습니다.
-새 글자를 많이 추가했다면 원본 Pretendard로 글꼴 파일을 다시 만들어야 그 글자도 Pretendard로 보입니다.
+[인터랙티브 요소]
+- index: 스크롤 따라 도시 → 축제장 → 동선 지도로 이어지는 3D 장면, 위치 선택 카드
+- 01 TIME DIAL: 스크롤 회전 3D 다이얼, 축제장 걷기, 시나리오 영상
+- 02 동선 가림막: 드래그 회전 3D 모델, 가림막 90° 회전 체험
+- 03 Echo Ring: 30초 문제 체험(인파 속 놓치기 → 링 끼고 찾기), 스크롤 장면 영상, 3D 뷰어
+- 04 비상 컨트롤 배지: 3D 뷰어, 시나리오 영상 5편
 
-[최적화]
-Echo Ring 영상 10.2MB → 2.1MB (1080p 유지), 이미지 재압축, 아래쪽 이미지 지연 로딩,
-글꼴 미리 불러오기, 공통 글꼴 1개로 통일, 쓰지 않는 이전 버전 파일 삭제
+[파일 수]
+깃허브 웹 업로드는 한 번에 100개 미만만 받으므로 전체를 94개로 줄였습니다. 가장 큰 파일도 5MB 이하입니다.
+(스크립트·스타일 묶음, 스크롤 장면 프레임 시트 16장)
 
-[여는 방법]
-GitHub Pages 또는 로컬 서버에서 여세요.  예) 이 폴더에서  python -m http.server  →  http://localhost:8000
-더블클릭(file://)으로 열면 일부 제품의 3D 모델이 보이지 않을 수 있습니다.
-
-[참고]
-product-01: 시나리오 영상 자리는 assets/videos/p01-scenario.mp4 (+ assets/images/p01-scenario-poster.jpg)를 넣으면 나옵니다. 현재 파일 없음.
-three.js 라이선스: assets/content/p02-three-LICENSE.txt
+[제품별 에셋 패키지]
+TEAM01_PRODUCT01~04.zip 은 제품별 images/ models/ videos/ 를 이름 규칙(IMG-NN, 3D-NN, VIDEO-NN)으로 정리한 별도 묶음입니다.
