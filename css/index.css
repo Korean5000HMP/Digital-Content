@@ -8,3 +8,593 @@
 .in-btn{gap:14px;padding:0 32px 0 26px}.in-btn .in-ms{position:relative;z-index:1;display:block;width:17px;height:26px;border:1.8px solid currentColor;border-radius:9px;flex:none}.in-btn .in-ms:after{content:"";position:absolute;left:50%;top:5px;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:currentColor;animation:wheelc 1.7s ease-in-out infinite}
 .srail,.pbar,.wtag,.zcard,.mcu{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.srail{background:#0e0a1cd1}.srail.lt{background:#fffffff5}.pbar,.wtag{background:#0e0a1ce6}.mfoc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#0806106b!important}html.mz7 .mfoc{background:#080610b8!important}html.topv .mfoc,html.topv .hlead,html.topv .pumk{display:none!important}
 .walk-cv{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;transition:opacity .4s}.wtag{position:absolute;left:0;top:0;z-index:3;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border-radius:999px;white-space:nowrap;background:#0e0a1cc7;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);color:#fff;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;--ax:50%;--pc:#A57BFF}.wtag:after{content:"";position:absolute;left:var(--ax);bottom:-9px;width:1px;height:9px;background:#ffffff80}.wtag.on{opacity:1;visibility:visible}.wtag em{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--pc)}.wtag b{font-size:12px;font-weight:700}.wtag span{font-size:11px;color:#ffffffb3}.wtag span:before{content:"· ";color:#fff6}.wtag{pointer-events:auto;cursor:pointer}.wtag u{display:flex;align-items:center;gap:2px;margin-left:4px;padding-left:9px;border-left:1px solid rgba(255,255,255,.18);text-decoration:none;font-size:10.5px;color:#fffc}.wtag u svg{width:11px;height:11px}.wtag:hover{background:#1e1634e6}.wtag.pop{animation:wtp .5s cubic-bezier(.2,1.4,.4,1)}@keyframes wtp{0%{scale:.7;opacity:.2}to{scale:1}}@media(max-width:900px){.wtag span{display:none}}.rm .walk-cv,.nogl .walk-cv,.rm .wtag,.nogl .wtag{display:none}
+
+.mcu .mlt,.mcu .mlk{display:none}.mcu .mnx{position:absolute;right:16px;bottom:9px;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 14px;font:inherit;font-size:11px;font-weight:600;letter-spacing:.01em;color:#06231b;background:#78dec6;border:0;border-radius:999px;cursor:pointer;pointer-events:auto;transition:background .2s}.mcu .mnx svg{width:12px;height:12px}.mcu .mnx:hover{background:#a3f1dc}.mcu .mnx:focus-visible{outline:2px solid #fff;outline-offset:2px}.mcu.mhold .mnx{animation:mnxp 1.8s ease-out infinite}.mcu.mnudge .mnx{animation:mnxn .5s ease}@keyframes mnxp{0%{box-shadow:0 0 0 0 #78dec680}100%{box-shadow:0 0 0 10px #78dec600}}@keyframes mnxn{0%,100%{transform:none}30%{transform:translateY(-3px) scale(1.06)}65%{transform:translateY(1px)}}.rm .mcu .mnx{animation:none}
+.mcu .mcu-f{padding-right:138px}
+/* 제품 말풍선: 탑뷰 위 도착 지점에서 뿅 하고 커지는 카드 */
+.pshow.bub{inset:0 auto auto 0;width:384px;height:auto;max-height:none;padding:16px 16px 14px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 196px auto auto;column-gap:8px;row-gap:0;background:#fff;border:1px solid rgba(20,16,30,.07);border-radius:22px;box-shadow:0 34px 70px -34px rgba(30,20,60,.5),0 6px 16px -8px rgba(30,20,60,.2);transform-origin:0 var(--ty,50%);opacity:0;visibility:hidden;scale:.18;pointer-events:none;transition:scale .22s cubic-bezier(.5,0,.75,0),opacity .18s ease,visibility 0s linear .22s}
+.pshow.bub.sl{transform-origin:100% var(--ty,50%)}
+.pshow.bub.pop{opacity:1;visibility:visible;scale:1;pointer-events:auto;transition:scale .62s cubic-bezier(.3,1.7,.5,1),opacity .2s ease,visibility 0s}
+.pshow.bub::before{content:"";position:absolute;top:var(--ty,50%);left:-8px;width:16px;height:16px;margin-top:-8px;background:#fff;border-left:1px solid rgba(20,16,30,.07);border-bottom:1px solid rgba(20,16,30,.07);border-radius:0 0 0 4px;transform:rotate(45deg)}
+.pshow.bub.sl::before{left:auto;right:-8px;transform:rotate(-135deg)}
+.bub .sxc,.bub .sxp{display:contents}
+.bub .sxh{grid-column:1/-1;grid-row:1;position:relative;inset:auto;padding:2px 74px 14px 2px;text-align:left;pointer-events:none}
+.bub .sxh small{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.16em;color:var(--pc)}
+.bub .sxh small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 4px color-mix(in srgb,var(--pc) 18%,transparent)}
+.bub .sxh small::after{content:attr(data-loc);margin-left:2px;padding-left:8px;border-left:1px solid rgba(20,16,30,.14);letter-spacing:.02em;font-weight:600;color:#8a8496}
+.bub .sxh b{margin-top:9px;font-size:21px;line-height:1.2;letter-spacing:-.02em;color:#17141f}
+.bub .sxh p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:6px 0 0;max-width:none;font-size:12.5px;line-height:1.55;color:#6b6478}
+.bub .sxc canvas{grid-column:1;grid-row:2;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;border-radius:16px;background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--pc) 22%,#fff),color-mix(in srgb,var(--pc) 6%,#fff) 70%)}
+.bub .sxp img{grid-column:2;grid-row:2;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;padding:14px;object-fit:contain!important;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,16,30,.08);cursor:zoom-in}
+.bub .sxst{grid-column:1/-1;grid-row:3;position:relative;inset:auto;min-height:3.2em;margin:12px 2px 0;display:flex!important;align-items:flex-start;text-align:left;font-size:12.5px;line-height:1.6;font-weight:600;color:#2a2633}
+.bub .sxme{grid-column:1/-1;grid-row:4;position:relative;inset:auto;transform:none;margin-top:12px;height:46px;flex-direction:row-reverse;justify-content:center;gap:8px;border-radius:14px;background:var(--pc);color:#fff;white-space:nowrap;transition:filter .2s,transform .2s}
+.bub .sxme i{width:auto;height:auto;border:0;background:none;box-shadow:none;color:#fff}
+.bub .sxme svg{width:16px;height:16px}
+.bub .sxme span{display:block!important;font-size:13.5px;font-weight:700;letter-spacing:0}
+.bub .sxme span br{display:none}
+.bub .sxme:hover,.bub .sxme:focus-visible{filter:brightness(1.06);transform:translateY(-1px)}
+.bub .sxme:hover i,.bub .sxme:focus-visible i{background:none;transform:translate(3px)}
+.bub .sxa{top:16px;margin:0;width:30px;height:30px;background:#f5f4f8;border:0;color:#4a4556}
+.bub .sxa svg{width:15px;height:15px}
+.bub .sxa.sxl{left:auto;right:52px}
+.bub .sxa.sxr{right:16px}
+.bub .sxd,.bub .sxp figcaption,.bub .sxgo,.sxgo.mapgo{display:none!important}
+.bub>*>*{transition:opacity .3s ease,translate .4s cubic-bezier(.2,.8,.2,1)}
+.bub:not(.pop)>*>*{opacity:0;translate:0 8px;transition-duration:.1s}
+.bub.pop .sxh{transition-delay:.12s}.bub.pop canvas,.bub.pop .sxp img{transition-delay:.2s}.bub.pop .sxst{transition-delay:.28s}.bub.pop .sxme{transition-delay:.34s}
+@media(max-width:900px){
+.pshow.bub{inset:auto 12px 12px 12px!important;width:auto;transform:none!important;padding:14px 14px 12px;grid-template-rows:auto 128px auto auto;border-radius:20px;transform-origin:var(--ax,50%) 0}
+.pshow.bub.sl{transform-origin:var(--ax,50%) 0}
+.pshow.bub::before,.pshow.bub.sl::before{top:-8px;left:var(--ax,50%);right:auto;margin:0 0 0 -8px;border-left:1px solid rgba(20,16,30,.07);border-bottom:0;border-top:1px solid rgba(20,16,30,.07);border-radius:4px 0 0 0;transform:rotate(45deg)}
+.bub .sxh{padding:0 70px 10px 0}
+.bub .sxh b{margin-top:7px;font-size:18px}
+.bub .sxh p{display:none}
+.bub .sxp img{padding:10px}
+.bub .sxst{min-height:0;margin-top:10px;font-size:12px}
+.bub .sxme{height:42px;margin-top:10px}
+.bub .sxa{top:13px}
+}
+@media(prefers-reduced-motion:reduce){.pshow.bub,.pshow.bub.pop{transition:opacity .2s,visibility 0s;scale:1}.bub>*>*{transition:none}}
+.proute .rn .pbg{display:none;fill:var(--nc);stroke:#fff;stroke-width:2.5}.proute .rn.pk.on .pbg{display:block}.proute .rn.pk.on circle:not(.hit){opacity:0}.proute .rn.pk.on .ptag{font-size:11.5px;letter-spacing:-.01em}.proute .rn.pk.on .wl{transform:translate(14px,0)}
+.bub.nopv canvas{display:none!important}.bub.nopv .sxp img{grid-column:1/-1!important}
+
+/* MCU AI 패널: 화면 왼쪽에 크게 — AI가 본 것 → 판단 → 선택 순서로 한 줄씩 등장 */
+.mcu,.anch .mcu{inset:50% auto auto max(24px,4.4vw)!important;transform:translateY(-50%)!important;width:min(500px,38vw);padding:30px 34px 100px;background:linear-gradient(160deg,#07161bf2,#06111ad9);border:0;border-left:3px solid #44e8a6;border-radius:0 20px 20px 0;box-shadow:0 30px 80px -30px #000c}
+.mcu-h{margin-bottom:6px}
+.mcu-h b{font-size:15px;letter-spacing:.12em;gap:10px}
+.mcu-h i{width:9px;height:9px}
+.mcu-h small{font-size:13px;font-weight:600;letter-spacing:.02em;color:#ffffffa6}
+.mcu-k{margin:0 0 20px;font-size:15px;line-height:1.5;color:#ffffffb3}
+.mcu-r{grid-template-columns:1fr;gap:4px}
+.mcu-r.on{max-height:160px;padding:9px 0}
+.mcu-r em{font-size:13px;letter-spacing:.02em;color:#3fe0b0b3}
+.mcu-r span{font-size:18px;line-height:1.5;color:#ffffffd9}
+.mcu-r.mcu-x{margin-top:8px;border-top:1px solid #ffffff1f}
+.mcu-r.mcu-x.on{max-height:240px;padding:18px 0 6px}
+.mcu-r.mcu-x em{font-size:15px;font-weight:800;color:#44e8a6}
+.mcu-r.mcu-x span{font-size:clamp(26px,2.5vw,38px);font-weight:800;line-height:1.28;letter-spacing:-.025em;color:#fff;text-wrap:balance;text-shadow:0 0 28px #44e8a640}
+.mcu-r.on:nth-child(4){transition-delay:.3s}
+.mcu-r.on:nth-child(5){transition-delay:.65s}
+.mcu .mcu-f{padding-right:0;font-size:14px;letter-spacing:0;color:#d8fff2d9}
+.mcu-f.on{margin-top:14px;padding-top:14px;max-height:80px;transition-delay:.95s}
+.mcu-f::before{content:"이 선택의 기준";display:inline-block;margin-right:10px;padding:3px 10px;font-size:12px;font-weight:700;color:#06231b;background:#78dec6;border-radius:999px}
+.mcu .mnx{left:34px;right:auto;bottom:28px;height:46px;padding:0 20px 0 22px;gap:8px;font-size:15px;font-weight:700}
+.mcu .mnx svg{width:15px;height:15px}
+@media(max-width:900px){
+.mcu,.anch .mcu{inset:auto 12px 12px 12px!important;transform:none!important;width:auto;padding:16px 18px 70px;border-radius:16px;border-left-width:3px}
+.mcu-h b{font-size:12.5px}
+.mcu-h small{font-size:11.5px}
+.mcu-k{margin-bottom:8px;font-size:12.5px}
+.mcu-r.on{padding:4px 0}
+.mcu-r em{font-size:11px}
+.mcu-r span{font-size:13.5px}
+.mcu-r.mcu-x.on{padding:10px 0 2px}
+.mcu-r.mcu-x em{font-size:12px}
+.mcu-r.mcu-x span{font-size:20px}
+.mcu .mcu-f{font-size:12px}
+.mcu-f.on{margin-top:8px;padding-top:8px}
+.mcu-f::before{font-size:10.5px;padding:2px 8px}
+.mcu .mnx{left:18px;bottom:16px;height:40px;font-size:13.5px}
+}
+
+/* 제품 카드: 다음으로 넘어가기 (제품 지점에서 스크롤 잠금 → 이 버튼으로 진행) */
+.pshow.bub .pnx{grid-column:1/-1;grid-row:5;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;margin-top:8px;font:inherit;font-size:13.5px;font-weight:700;color:var(--pc,#5B8CFF);background:color-mix(in srgb,var(--pc,#5B8CFF) 10%,#fff);border:1px solid color-mix(in srgb,var(--pc,#5B8CFF) 35%,#fff);border-radius:14px;cursor:pointer;transition:background .2s}
+.pshow.bub .pnx svg{width:15px;height:15px}
+.pshow.bub .pnx:hover{background:color-mix(in srgb,var(--pc,#5B8CFF) 18%,#fff)}
+.pshow.bub .pnx:focus-visible{outline:2px solid var(--pc,#5B8CFF);outline-offset:2px}
+.pshow.bub .pnx.nudge{animation:mnxn .5s ease}
+.rm .pshow.bub .pnx{animation:none}
+@media(max-width:900px){.pshow.bub .pnx{height:38px;margin-top:6px;font-size:12.5px}}
+
+/* 마지막 제품 → 제품 모음 화면: 더 천천히 (스크롤 여유 확보 + 부드러운 페이드) */
+.over .spacer{height:2400vh}
+.pkbg,.pkall{transition:opacity .6s ease}
+html.pkon .srail,html.pkon .tleg{transition:opacity .9s}
+
+/* 제품 카드 ↔ 핀 연결선(직교선) + 카드 폭 조정 */
+.plink{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .25s}
+.plink.on{opacity:1;transition:opacity .35s ease .35s}
+.plink svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plink path{fill:none;stroke:#17141f;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.plink circle{fill:#17141f}
+.pshow.bub.lm::before{display:none}
+@media(min-width:901px){.pshow.bub{width:352px}}
+@media(max-width:900px){.plink{display:none}}
+.rm .plink,.nogl .plink{transition:none}
+
+/* 스크롤 위치 표시: 기본 스크롤바 숨기고, 오른쪽 가장자리에 얇은 진행 줄 */
+html{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
+.sbar{position:fixed;right:12px;top:26vh;bottom:8vh;z-index:40;width:3px;border-radius:3px;background:rgba(150,140,180,.22);pointer-events:none;opacity:.45;transition:opacity .5s ease}
+.sbar.on{opacity:1;transition-duration:.15s}
+.sbar i{position:absolute;inset:0;border-radius:3px;background:linear-gradient(180deg,#B9A2FF,#80A6FF 55%,#6EF0CD);transform-origin:50% 0;transform:scaleY(0)}
+.sbar b{position:absolute;left:50%;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #A98CFF,0 0 12px #B9A2FFcc}
+@media(max-width:900px){.sbar{right:5px;top:auto;bottom:22vh;height:46vh;width:2px}.sbar b{width:7px;height:7px;margin:-3.5px 0 0 -3.5px}}
+.plink path{stroke:var(--pc,#17141f)}
+.plink circle{fill:var(--pc,#17141f)}
+
+/* 연결선 다듬기: 얇은 선 + 은은한 번짐, 그려지듯 등장, 끝점 맥박 */
+.plink path{stroke:var(--pc,#8B6BFF);fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .1s}
+.plink path.g{stroke-width:7;opacity:.13}
+.plink path.l{stroke-width:1.6}
+.plink.on path{stroke-dashoffset:0;transition:stroke-dashoffset .7s cubic-bezier(.65,0,.25,1) .3s}
+.plink circle{opacity:0;transition:opacity .2s;transform-box:fill-box;transform-origin:center}
+.plink circle.s{fill:#fff;stroke:var(--pc,#8B6BFF);stroke-width:1.6}
+.plink circle.e,.plink circle.p{fill:var(--pc,#8B6BFF)}
+.plink.on circle.s{opacity:1;transition-delay:.3s}
+.plink.on circle.e{opacity:1;transition-delay:.95s}
+.plink.on circle.p{animation:plp 2s ease-out 1s infinite}
+@keyframes plp{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
+.rm .plink path,.rm .plink circle{transition:none}.rm .plink.on circle.p{animation:none}
+
+/* MCU AI 패널 v2 (데스크톱): 박스를 없애고 왼쪽 아래 그늘 위에 글씨만 — 장면을 덜 가림 */
+@media(min-width:901px){
+.mcu,.anch .mcu{inset:auto auto 8vh max(24px,4.4vw)!important;transform:none!important;width:min(440px,33vw);padding:0 0 62px;background:none;border:0;border-radius:0;box-shadow:none;text-shadow:0 1px 14px rgba(0,0,0,.55);-webkit-backdrop-filter:none;backdrop-filter:none}
+.mcu::before{content:"";position:absolute;z-index:-1;left:calc(-1*max(24px,4.4vw));bottom:-8vh;width:min(820px,58vw);height:92vh;background:radial-gradient(105% 80% at 0% 100%,rgba(4,10,14,.84),rgba(4,10,14,.5) 45%,rgba(4,10,14,0) 74%);pointer-events:none}
+.mcu-h{padding-left:14px;border-left:2px solid #44e8a6}
+.mcu-k{margin:2px 0 12px 16px;font-size:14px}
+.mcu-r.on{padding:5px 0}
+.mcu-r span{font-size:16px}
+.mcu-r.mcu-x{margin-top:6px}
+.mcu-r.mcu-x.on{padding:14px 0 4px}
+.mcu-r.mcu-x span{font-size:clamp(24px,2.1vw,32px)}
+.mcu-f.on{margin-top:10px;padding-top:12px}
+.mcu .mnx{left:0;bottom:0;height:42px;font-size:14px;text-shadow:none}
+}
+
+/* AI의 선택 더 크게 */
+@media(min-width:901px){
+.mcu,.anch .mcu{width:min(540px,38vw)}
+.mcu-r.mcu-x em{font-size:16px}
+.mcu-r.mcu-x.on{max-height:300px;padding:16px 0 6px}
+.mcu-r.mcu-x span{font-size:clamp(32px,3.1vw,48px);line-height:1.2;letter-spacing:-.03em}
+}
+@media(max-width:900px){.mcu-r.mcu-x span{font-size:23px}}
+
+/* PRODUCT 안내 바 라운딩 */
+.pbar{border-radius:14px}
+@media(max-width:900px){.pbar{border-radius:12px}}
+
+/* 스크롤 표시 다듬기: 더 가늘게, 양끝이 사라지는 트랙, 빛나는 캡슐 */
+.sbar{width:2px;right:14px;background:linear-gradient(180deg,rgba(150,140,190,0),rgba(150,140,190,.28) 14%,rgba(150,140,190,.28) 86%,rgba(150,140,190,0));opacity:.4;border-radius:2px}
+.sbar.on{opacity:.95}
+.sbar i{border-radius:2px;background:linear-gradient(180deg,rgba(185,162,255,0),rgba(185,162,255,.75) 35%,#80A6FF 70%,#6EF0CD)}
+.sbar b{width:4px;height:20px;margin:-10px 0 0 -2px;border-radius:4px;background:linear-gradient(180deg,#ffffff,#6EF0CD);box-shadow:0 0 0 1px rgba(110,240,205,.25),0 0 14px rgba(110,240,205,.75);transition:height .3s,margin .3s}
+.sbar.on b{height:28px;margin-top:-14px}
+@media(max-width:900px){.sbar{right:6px;width:2px}.sbar b{width:3px;height:16px;margin:-8px 0 0 -1.5px}.sbar.on b{height:20px;margin-top:-10px}}
+
+/* 구역 카드(07 메인 무대 등) 라운딩 */
+.zcard{border-radius:16px}
+@media(max-width:900px){.zcard{border-radius:14px}}
+
+/* MCU AI: 줄별 순차 등장 없애고 패널째 한 번에 */
+.mcu-r,.mcu-r.on,.mcu-r.on:nth-child(4),.mcu-r.on:nth-child(5),.mcu-f,.mcu-f.on{transition:none!important;transition-delay:0s!important;transform:none;opacity:1}
+.mcu-r{max-height:none}
+.mcu-f{max-height:none}
+
+/* MCU AI: 버튼을 오른쪽(기준 줄 옆)으로, 나머지 글씨 키움 */
+@media(min-width:901px){
+.mcu,.anch .mcu{padding-bottom:0;width:min(580px,40vw)}
+.mcu-h b{font-size:17px}
+.mcu-h small{font-size:15px}
+.mcu-k{font-size:16px;margin-bottom:14px}
+.mcu-r em{font-size:14.5px}
+.mcu-r span{font-size:19.5px}
+.mcu-r.mcu-x em{font-size:17px}
+.mcu .mcu-f{padding-right:200px;font-size:16px}
+.mcu-f::before{font-size:13px;padding:4px 11px}
+.mcu .mnx{left:auto;right:0;bottom:-9px;height:44px;font-size:15px}
+}
+
+/* MCU AI v3 (데스크톱): 화면 아래 가로 밴드 — 위엔 설명, 아래엔 'AI의 선택'을 크게, 버튼은 오른쪽 끝 */
+@media(min-width:901px){
+.mcu,.anch .mcu{inset:auto max(24px,4.4vw) 6vh max(24px,4.4vw)!important;width:auto;padding:0;display:grid;grid-template-columns:auto 1fr auto;column-gap:14px;align-items:end}
+.mcu::before{left:calc(-1*max(24px,4.4vw));right:calc(-1*max(24px,4.4vw));width:auto;bottom:-6vh;height:72vh;background:linear-gradient(0deg,rgba(4,10,14,.9),rgba(4,10,14,.62) 38%,rgba(4,10,14,0))}
+.mcu-h{grid-column:1/-1;grid-row:1;max-width:560px}
+.mcu-k{grid-column:1/-1;grid-row:2}
+.mcu-r:nth-child(3){grid-column:1/-1;grid-row:3}
+.mcu-r:nth-child(4){grid-column:1/-1;grid-row:4}
+.mcu-r.mcu-x{display:contents}
+.mcu-r.mcu-x em{grid-column:1;grid-row:5;align-self:center;margin-top:18px;font-size:18px;text-shadow:0 0 18px #44e8a680}
+.mcu .mcu-f,.mcu .mcu-f.on{grid-column:2;grid-row:5;align-self:center;margin:18px 0 0;padding:0;border:0;max-height:none;font-size:15px}
+.mcu-r.mcu-x span{grid-column:1/3;grid-row:6;margin-top:6px;font-size:clamp(36px,3.7vw,60px);line-height:1.15}
+.mcu .mnx{position:static;grid-column:3;grid-row:6;align-self:end;margin-bottom:8px;height:48px;padding:0 22px 0 24px;font-size:16px}
+}
+
+/* 'AI의 선택' 라벨 크게 + 빛 / 기준 알약·값도 키움 */
+@media(min-width:901px){
+.mcu-r.mcu-x em{margin-top:22px;font-size:clamp(30px,2.7vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#5ff0bf;text-shadow:0 0 12px #44e8a6b3,0 0 32px #44e8a666}
+.mcu .mcu-f,.mcu .mcu-f.on{margin-top:22px;margin-left:6px;font-size:19px;font-weight:600;color:#fff}
+.mcu-f::before{margin-right:12px;padding:7px 16px;font-size:15px;vertical-align:2px}
+.mcu-r.mcu-x span{margin-top:10px}
+}
+
+/* MCU AI 머리줄의 구역 표시(예: 01 · 7호선 강남구청역) 숨김 */
+.mcu-h small{display:none}
+
+/* 다음으로 넘어가기: 멈춰 있는 동안 버튼이 왼쪽부터 서서히 칠해짐 (다 읽었으면 넘어가라는 힌트) */
+.mcu .mnx{isolation:isolate;overflow:hidden}
+@media(min-width:901px){.mcu .mnx{position:relative}}
+.mcu .mnx::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#4fae94;transform:scaleX(0);transform-origin:left center}
+.mcu.mhold .mnx::before{animation:mnxf 4s linear forwards}
+@keyframes mnxf{to{transform:scaleX(1)}}
+.rm .mcu.mhold .mnx::before{animation:none;transform:scaleX(1)}
+
+/* 화면 위 네모 박스 전부 라운딩 */
+.tleg{border-radius:14px}
+.zpin span{border-radius:999px}
+.zprod{border-radius:12px}
+.srail{border-radius:16px}
+.pa-spec,.pa-spec table{border-radius:12px}
+
+/* PRODUCT 안내 바: 좁은 화면에서 오른쪽 메뉴와 겹치지 않게 — 설명은 말줄임 */
+@media(min-width:901px){.pbar em,.pbar b,.pbar i,.pbar .pgo{flex:none}.pbar span{min-width:0;flex:1 1 auto;white-space:nowrap}}
+
+/* FESTIVAL MAP 범례: 제목만 볼드, 나머지 레귤러 + 번호와 이름 사이 연결선 */
+.tleg li{grid-template-columns:auto auto 46px auto!important;column-gap:10px!important;font-weight:400!important;letter-spacing:-.01em}
+.tleg li b{font-weight:400!important;letter-spacing:.02em}
+.tleg li span{font-weight:400}
+.tleg li s{position:relative;display:block;height:1px;margin-right:4px;background:var(--c);text-decoration:none}
+.tleg li s::after{content:"";position:absolute;right:-4px;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;border:1.2px solid var(--c);background:#fff;box-sizing:border-box}
+@media(max-width:900px){.tleg li{grid-template-columns:auto auto 26px auto!important;column-gap:7px!important}}
+.tleg li{grid-template-columns:16px 22px 46px auto!important}
+@media(max-width:900px){.tleg li{grid-template-columns:12px 18px 26px auto!important}}
+.tleg li b{font-weight:500!important}
+
+/* 지도 동선: 번호 원·현재 구간 선을 범례(구역) 색에 맞춤 */
+.proute .rl{stroke:var(--zc,var(--pc))}
+.proute .r0{fill:var(--zc,var(--pc))}
+.proute .r1{stroke:var(--zc,var(--pc))}
+.proute .rn circle:not(.hit){stroke:var(--zn,var(--nc))}
+.proute .rn.on circle:not(.hit){fill:var(--zn,var(--nc))}
+.proute .rn text:not(.wl):not(.ptag){fill:color-mix(in srgb,var(--zn,var(--nc)) 70%,#1d1a24)}
+.proute .rn.on text:not(.wl):not(.ptag){fill:#fff}
+
+/* 브라우저 확대/축소와 상관없이 화면 대비 비율 유지 (데스크톱) — --uz = 화면폭/1440 */
+@media(min-width:901px){.pbar,.zcard,.pshow.bub,.srail,.tleg,.mcu{zoom:var(--uz,1)}}
+
+/* 넘어가기 버튼: 구역 패널이 뜰 때마다 서서히 칠해짐 (처음 지날 때만이 아니라 매번) + 은은한 빛 */
+.mcu.mhold .mnx::before{animation:none}
+.mcu.mf .mnx::before{animation:mnxf 4s linear .5s forwards}
+.mcu .mnx{box-shadow:0 0 0 1px #9ff5dc,0 0 16px #44e8a699,0 0 36px #44e8a64d;animation:mnxg 2.4s ease-in-out infinite}
+.mcu.mhold .mnx{animation:mnxg 2.4s ease-in-out infinite}
+.mcu.mnudge .mnx{animation:mnxn .5s ease}
+@keyframes mnxg{0%,100%{box-shadow:0 0 0 1px #9ff5dc,0 0 14px #44e8a680,0 0 30px #44e8a640}50%{box-shadow:0 0 0 1px #c9fff0,0 0 22px #44e8a6cc,0 0 48px #44e8a673}}
+.pshow.bub .pnx{box-shadow:0 0 0 1px color-mix(in srgb,var(--pc,#5B8CFF) 30%,transparent),0 0 18px color-mix(in srgb,var(--pc,#5B8CFF) 35%,transparent);animation:pnxg 2.4s ease-in-out infinite}
+.pshow.bub .pnx.nudge{animation:mnxn .5s ease}
+@keyframes pnxg{0%,100%{box-shadow:0 0 0 1px color-mix(in srgb,var(--pc,#5B8CFF) 30%,transparent),0 0 12px color-mix(in srgb,var(--pc,#5B8CFF) 25%,transparent)}50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--pc,#5B8CFF) 55%,transparent),0 0 24px color-mix(in srgb,var(--pc,#5B8CFF) 50%,transparent)}}
+.rm .mcu .mnx,.rm .pshow.bub .pnx{animation:none}
+.rm .mcu.mf .mnx::before{animation:none;transform:scaleX(1)}
+
+/* 제품 카드 단계 설명: 앞의 "06 행사장 이동" 부분만 제품 색 연한 라운드 라벨 */
+.bub .sxst{display:block!important;font-weight:500}
+.sxst .sxk{display:inline-block;margin:0 7px 3px 0;padding:2px 10px;font-weight:700;color:color-mix(in srgb,var(--pc,#8B6BFF) 78%,#1d1a24);background:color-mix(in srgb,var(--pc,#8B6BFF) 9%,#fff);border:1px solid color-mix(in srgb,var(--pc,#8B6BFF) 40%,#fff);border-radius:999px;line-height:1.5}
+
+/* 제품 카드: 위쪽 ‹ › 화살표 대신 아래에 [← 이전] [다음 →] (첫 제품은 이전 없음) */
+.bub .sxa{display:none!important}
+.bub .sxh{padding-right:2px}
+.pshow.bub .pnav{grid-column:1/-1;grid-row:5;display:flex;gap:8px;margin-top:8px}
+.pshow.bub .pnav button{flex:1 1 0;margin:0}
+.pshow.bub .pprv{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;font:inherit;font-size:13.5px;font-weight:700;color:#5d5670;background:#f4f3f7;border:1px solid rgba(20,16,30,.08);border-radius:14px;cursor:pointer;transition:background .2s}
+.pshow.bub .pprv svg{width:15px;height:15px}
+.pshow.bub .pprv:hover{background:#ebe9f0}
+.pshow.bub .pprv:focus-visible{outline:2px solid var(--pc,#5B8CFF);outline-offset:2px}
+.pshow.bub.pfirst .pprv{display:none}
+@media(max-width:900px){.pshow.bub .pnav{margin-top:6px}.pshow.bub .pprv{height:38px;font-size:12.5px}}
+/* 제품 모음 화면: 스크롤에 바로 따라오게 (지연 페이드 제거) */
+.pkbg,.pkall{transition:none}
+
+/* 위치 선택 > 제품: 누르면 개인 사이트로 */
+.sr-menu .smp{display:flex;align-items:center}
+.sr-menu .smp i{margin-left:auto;padding-left:10px;font-style:normal;font-size:11px;font-weight:600;color:#b9a2ffcc;white-space:nowrap}
+.srail.lt .sr-menu .smp i{color:#7b55e8}
+
+/* 동선 선은 보라로 통일, 번호 원은 구역 색 + 흰 테두리 */
+.proute .rl{stroke:var(--pc,#8B6BFF)}
+.proute .r0{fill:var(--pc,#8B6BFF)}
+.proute .r1{stroke:var(--pc,#8B6BFF)}
+.proute{--pc:#8B6BFF!important}
+.proute .rn circle:not(.hit),.proute .rn.on circle:not(.hit){fill:var(--zn,var(--nc));stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 1px 3px rgba(30,20,50,.35))}
+.proute .rn.cur circle:not(.hit){stroke-width:3}
+.proute .rn text:not(.wl):not(.ptag),.proute .rn.on text:not(.wl):not(.ptag){fill:#fff}
+/* 제품 핀 알약은 그 제품 색 (예: 제품 3 ECHO RING = 민트) */
+.proute .rn .pbg{fill:var(--pp,var(--nc))}
+/* 단계 번호 통일: 01 / ④ → 제품 색 동그라미 안 흰 숫자 */
+.sxst .sxk{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 3px}
+.sxst .sxn{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--pc,#8B6BFF);color:#fff;font-style:normal;font-size:11px;font-weight:800;line-height:1}
+/* 단계 라벨: 동그라미가 알약 안에서 사방 같은 간격(3px)으로 */
+.sxst .sxk{height:26px;padding:0 11px 0 3px;gap:7px;line-height:1;vertical-align:middle;margin:0 7px 4px 0;box-sizing:border-box}
+.sxst .sxn{width:20px;height:20px;font-size:11.5px}
+
+/* ===== 모바일 최적화: MCU AI 카드 압축 (화면의 약 1/4) ===== */
+@media(max-width:900px){
+.mcu,.anch .mcu{inset:auto 10px 10px 10px!important;transform:none!important;width:auto;padding:12px 14px!important;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;border-radius:14px;border-left-width:2px;background:rgba(6,16,20,.86)}
+.mcu-h{grid-column:1/-1;grid-row:1;margin:0;padding:0;border:0}
+.mcu-h b{font-size:11px;letter-spacing:.12em}
+.mcu-h i{width:7px;height:7px}
+.mcu-k{grid-column:1/-1;grid-row:2;margin:2px 0 6px!important;font-size:11px;color:#ffffff8c}
+.mcu-r:nth-child(3){grid-column:1/-1;grid-row:3}
+.mcu-r:nth-child(4){grid-column:1/-1;grid-row:4}
+.mcu-r:nth-child(3),.mcu-r:nth-child(4){display:flex;gap:8px;align-items:baseline}
+.mcu-r:nth-child(3) em,.mcu-r:nth-child(4) em{flex:none;width:52px;font-size:10px}
+.mcu-r:nth-child(3) span,.mcu-r:nth-child(4) span{font-size:12px;line-height:1.45}
+.mcu-r.on{padding:1px 0}
+.mcu-r.mcu-x{grid-column:1/-1;grid-row:5;display:block;margin-top:6px;border-top:1px solid #ffffff1a}
+.mcu-r.mcu-x.on{padding:7px 0 0;max-height:none}
+.mcu-r.mcu-x em{display:block;margin:0 0 2px;font-size:11.5px;text-shadow:0 0 10px #44e8a680}
+.mcu-r.mcu-x span{font-size:18px!important;line-height:1.3;letter-spacing:-.02em}
+.mcu .mcu-f,.mcu .mcu-f.on{grid-column:1;grid-row:6;margin:8px 0 0;padding:0;border:0;max-height:none;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcu-f::before{font-size:9.5px;padding:2px 7px;margin-right:6px}
+.mcu .mnx{position:relative;grid-column:2;grid-row:6;left:auto;right:auto;bottom:auto;margin-top:8px;height:34px;padding:0 12px 0 14px;font-size:12px;gap:5px}
+.mcu .mnx svg{width:12px;height:12px}
+}
+/* 모바일: 제품 카드 압축 */
+@media(max-width:900px){
+.pshow.bub{inset:auto 10px 10px 10px!important;padding:12px 12px 10px;grid-template-rows:auto 92px auto auto auto;border-radius:16px}
+.bub .sxh{padding:0 0 8px}
+.bub .sxh b{margin-top:6px;font-size:17px}
+.bub .sxh p{-webkit-line-clamp:1;font-size:11.5px;margin-top:3px}
+.bub .sxc canvas,.bub .sxp img{border-radius:12px}
+.bub .sxp img{padding:8px}
+.bub .sxst{min-height:0;margin:8px 0 0;font-size:11.5px;line-height:1.5}
+.sxst .sxk{height:22px;padding:0 9px 0 2px;gap:5px;font-size:11px;margin:0 5px 3px 0}
+.sxst .sxn{width:18px;height:18px;font-size:10px}
+.bub .sxme{height:38px;margin-top:8px;border-radius:12px}
+.bub .sxme span{font-size:12.5px}
+.pshow.bub .pnav{margin-top:6px;gap:6px}
+.pshow.bub .pnav button,.pshow.bub .pprv,.pshow.bub .pnx{height:34px;font-size:12px;border-radius:12px}
+}
+/* 모바일도 PC처럼: 박스 없이 아래쪽 그늘 위에 글씨만 */
+@media(max-width:900px){
+.mcu,.anch .mcu{inset:auto 16px 14px 16px!important;padding:0!important;background:none!important;border:0!important;border-radius:0;box-shadow:none;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.mcu::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;bottom:-14px;height:min(62vh,520px);background:linear-gradient(0deg,rgba(4,10,14,.92),rgba(4,10,14,.7) 45%,rgba(4,10,14,0));pointer-events:none}
+.mcu-h{padding-left:9px;border-left:2px solid #44e8a6!important}
+.mcu-k{margin-left:11px!important}
+.mcu-r.mcu-x{border-top:0;margin-top:4px}
+.mcu-r.mcu-x span{font-size:20px!important}
+.mcu .mnx{text-shadow:none}
+}
+
+/* ===== 모바일 최적화 2: 상단 정리 ===== */
+@media(max-width:900px){
+/* 사이트 구조 패널: 현재 구간 한 줄 + 위치 선택만 */
+.srail{top:10px!important;right:10px!important;padding:7px 10px 7px 12px!important;border-radius:12px;align-items:flex-end}
+.srail .sr-row:not(.on),.srail .sr-ln{display:none!important}
+.srail .sr-row.on{height:auto!important}
+.srail .sr-pick{margin:3px 0 0 auto!important;font-size:10px!important;line-height:16px!important}
+/* 위치 선택 메뉴: 화면 안에 꽉 차게, 넘치지 않게 */
+.srail.mopen{left:10px!important;right:10px!important;top:10px!important;bottom:auto;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.srail.mopen>*:not(.sr-menu){visibility:hidden}
+html .srail .sr-menu{position:relative;top:auto;right:auto;left:auto;width:auto;max-height:calc(100svh - 20px);margin:0;padding:12px 12px 10px;border-radius:16px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
+html .srail.mopen .sr-menu{display:block}
+.srail.mopen .sr-row,.srail.mopen .sr-pick,.srail.mopen .sr-left{display:none!important}
+html .smh{padding:2px 4px 8px;font-size:12px}
+html .sms{margin:8px 4px 5px;font-size:9.5px}
+html .smr{gap:6px;margin-bottom:4px}
+html .srail .smb{padding:9px 12px;gap:10px;font-size:13.5px;border-radius:10px}
+html .srail .smb b{font-size:11.5px}
+html .srail .sma{width:40px;border-radius:10px;font-size:11px}
+.sr-menu .smp i{font-size:10px}
+/* PRODUCT 안내 바: 위치 패널 아래에 고정, 두 줄까지만 */
+.pbar{transform:none!important;left:10px!important;right:10px!important;top:84px!important;width:auto!important;max-width:none!important;padding:9px 12px!important;gap:4px 8px!important;border-radius:12px}
+.pbar em{font-size:9.5px}
+.pbar b{font-size:13px}
+.pbar span{flex-basis:100%;font-size:11px!important;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal}
+.pbar .pgo{width:28px;height:28px}
+}
+/* 모바일 탑뷰: 지도 가림 최소화 */
+@media(max-width:900px){
+.tleg{display:none!important}
+.pshow.bub{grid-template-rows:auto 74px auto auto!important;padding:10px 10px 9px!important}
+.bub .sxh{padding:0 0 6px}
+.bub .sxh b{margin-top:4px;font-size:16px}
+.bub .sxh p{display:none}
+.bub .sxst{margin-top:6px}
+.pshow.bub .sxme{grid-column:1;grid-row:4;height:36px!important;margin-top:7px}
+.pshow.bub .pnav{grid-column:2;grid-row:4;margin-top:7px!important}
+.pshow.bub .pnav button,.pshow.bub .pprv,.pshow.bub .pnx{height:36px!important;font-size:11.5px!important;padding:0 6px}
+.pshow.bub .pprv svg,.pshow.bub .pnx svg{width:13px;height:13px}
+}
+/* 모바일 스크롤 표시 크게 */
+@media(max-width:900px){
+.sbar{right:5px;width:4px;top:16vh!important;bottom:auto!important;height:58vh!important;opacity:.6;background:linear-gradient(180deg,rgba(170,160,210,0),rgba(170,160,210,.38) 12%,rgba(170,160,210,.38) 88%,rgba(170,160,210,0))}
+.sbar.on{opacity:1}
+.sbar i{border-radius:4px}
+.sbar b,.sbar.on b{width:6px;height:30px;margin:-15px 0 0 -3px;border-radius:6px}
+}
+
+/* 구역 카드 아래 진행선: 박스 아래 테두리에 붙은 선 그대로, 두께만 3px */
+.zcard{overflow:hidden}
+.zcard .zlk{left:0;right:0;bottom:0;height:3px;background:#a57bff;box-shadow:0 0 8px #a57bff99}
+
+/* ===== MCU AI v4: 다시 박스로 (모서리 살짝), MCU AI 머리글 제거, 판단은 키워드 두 개 ===== */
+.mcu-h,.mcu-k{display:none!important}
+.mcu::before{display:none!important}
+.mcu-r:nth-child(4) em{display:none}
+.mcu-r:nth-child(3) span::before,.mcu-r:nth-child(4) span::before{content:"–";margin-right:8px;color:#44e8a6b3}
+@media(min-width:901px){
+.mcu,.anch .mcu{inset:auto auto 6vh max(24px,4.4vw)!important;width:min(760px,58vw);padding:22px 26px 24px!important;background:rgba(8,18,22,.88)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:8px!important;box-shadow:0 24px 60px -24px rgba(0,0,0,.7);text-shadow:none}
+.mcu-r:nth-child(3){grid-row:3}
+.mcu-r:nth-child(4){grid-row:4}
+.mcu-r:nth-child(3).on{padding:0 0 2px}
+.mcu-r:nth-child(4).on{padding:0 0 4px}
+.mcu-r:nth-child(3) em{margin-bottom:4px}
+.mcu-r:nth-child(3) span,.mcu-r:nth-child(4) span{font-size:17px}
+.mcu-r.mcu-x em,.mcu .mcu-f,.mcu .mcu-f.on{margin-top:16px}
+.mcu-r.mcu-x span{font-size:clamp(30px,3vw,48px)}
+.mcu .mnx{margin-bottom:4px}
+}
+@media(max-width:900px){
+.mcu,.anch .mcu{inset:auto 10px 10px 10px!important;padding:12px 14px!important;background:rgba(8,18,22,.9)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:8px!important;text-shadow:none}
+.mcu-r:nth-child(3),.mcu-r:nth-child(4){display:block}
+.mcu-r:nth-child(3) em{display:block;width:auto;margin-bottom:2px}
+.mcu-r:nth-child(3) span,.mcu-r:nth-child(4) span{font-size:12.5px}
+.mcu-r.mcu-x{margin-top:6px}
+}
+@media(min-width:901px){.mcu,.anch .mcu{width:min(900px,64vw)}}
+/* "이 선택의 기준" 줄 제거 */
+.mcu .mcu-f,.mcu .mcu-f.on{display:none!important}
+@media(max-width:900px){.mcu .mnx{grid-column:1/-1;justify-self:end}}
+
+/* MCU AI 박스: 캐릭터 옆, 캐릭터 키만큼 (데스크톱) */
+@media(min-width:901px){
+.mcu.side,.anch .mcu.side{inset:var(--sy,auto) auto auto var(--sx,auto)!important;zoom:var(--ss,1)!important;width:440px!important;transition:opacity .35s}
+.mcu.side .mcu-r.mcu-x span{font-size:30px!important;line-height:1.22}
+.mcu.side .mcu-r.mcu-x em{font-size:24px!important}
+.mcu.side{grid-template-columns:auto 1fr!important}
+.mcu.side .mnx{grid-column:1/-1!important;grid-row:7!important;justify-self:start;margin-top:16px}
+}
+
+/* 다음으로 넘어가기: 스크롤이 멈추고 캐릭터 동작이 끝난 뒤에만 나타남 */
+.mcu .mnx{opacity:0!important;pointer-events:none;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.mcu.mready .mnx{opacity:1!important;pointer-events:auto;transform:none}
+.mcu.mf .mnx::before{animation:none}
+.mcu.mready .mnx::before{animation:mnxf 2.5s linear forwards}
+.rm .mcu .mnx{opacity:1!important;pointer-events:auto;transform:none}
+/* 캐릭터 옆 박스: 버튼 뜨기 전엔 자리 차지 안 함 */
+@media(min-width:901px){.mcu.side:not(.mready) .mnx{display:none}}
+
+/* PRODUCT 안내 바(개인 제품 설명) 키우기 */
+@media(min-width:901px){
+.pbar{padding:16px 26px 16px 22px;gap:16px;border-radius:16px}
+.pbar em{font-size:12px}
+.pbar b{font-size:20px;letter-spacing:-.01em}
+.pbar i{height:20px}
+.pbar span{font-size:16px}
+.pbar .pgo{width:40px;height:40px;margin:-6px -10px -6px 4px}
+.pbar .pgo svg{width:18px;height:18px}
+}
+@media(max-width:900px){
+.pbar{padding:12px 14px!important;gap:5px 10px!important}
+.pbar em{font-size:10.5px}
+.pbar b{font-size:15.5px}
+.pbar span{font-size:12.5px!important}
+.pbar .pgo{width:32px;height:32px}
+}
+/* "AI의 선택" 부분 전부 제거 — 박스엔 AI의 판단 + 키워드만 */
+.mcu .mcu-r.mcu-x{display:none!important}
+.mcu.side .mnx,.mcu .mnx{margin-top:12px}
+
+/* 위계: AI의 판단(가장 크게, 밝게) > 키워드 > 작은 버튼 */
+.mcu .mcu-r:nth-child(3) em{font-size:22px!important;font-weight:800;color:#6ff5c8!important;text-shadow:0 0 14px #44e8a680;margin-bottom:8px!important;letter-spacing:-.01em}
+.mcu .mcu-r:nth-child(3) span,.mcu .mcu-r:nth-child(4) span{font-size:16px!important;color:#ffffffd9}
+.mcu .mnx,.mcu.side .mnx{height:34px!important;padding:0 14px 0 16px!important;font-size:13px!important;gap:6px;margin-top:14px}
+.mcu .mnx svg{width:12px!important;height:12px!important}
+@media(max-width:900px){
+.mcu .mcu-r:nth-child(3) em{font-size:17px!important;margin-bottom:4px!important}
+.mcu .mcu-r:nth-child(3) span,.mcu .mcu-r:nth-child(4) span{font-size:13px!important}
+.mcu .mnx{height:30px!important;font-size:11.5px!important;padding:0 12px!important}
+}
+@media(min-width:901px){.mcu.side,.anch .mcu.side{width:auto!important;max-width:420px;grid-template-columns:1fr!important;padding:18px 22px 18px!important}}
+/* 왼쪽 정렬: 범례를 로고·제품 카드와 같은 선(화면폭 4.4%)에 — 확대 보정분 상쇄 */
+@media(min-width:901px){.tleg{left:calc(var(--edge) / var(--uz,1))!important;top:calc((var(--hd) + 18px) / var(--uz,1))!important}}
+/* 캐릭터가 걷는 동안엔 숨김 → 멈추면 그 옆에 고정되어 나타남 */
+@media(min-width:901px){.mcu.side.swait{opacity:0!important;transition:none}.mcu.side:not(.swait){animation:mcuIn .35s ease}}
+@keyframes mcuIn{from{opacity:0}to{opacity:1}}
+
+/* 제품 카드: 다음 제품으로 넘어갈 때 꺼지지 않고 내용이 오른쪽에서 밀려 들어옴 */
+.pshow.bub.slide>*:not(.pnav){animation:pslide .5s cubic-bezier(.2,.75,.2,1) both}
+.pshow.bub.slide>*:nth-child(2){animation-delay:.04s}
+.pshow.bub.slide>*:nth-child(3){animation-delay:.08s}
+.pshow.bub.slide>*:nth-child(4){animation-delay:.12s}
+@keyframes pslide{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+.rm .pshow.bub.slide>*{animation:none}
+/* 슬라이드: 앞 제품 내용이 왼쪽으로 나가고 → 다음 제품 내용이 오른쪽에서 들어옴 */
+.pshow.bub.sout>*:not(.pnav){animation:pslideout .24s cubic-bezier(.5,0,.75,.3) both}
+@keyframes pslideout{to{opacity:0;transform:translateX(-40px)}}
+.pshow.bub.slide>*:not(.pnav){animation-duration:.42s}
+.rm .pshow.bub.sout>*{animation:none}
+
+/* 제품 카드 간격 정리 (데스크톱): 8px 리듬 — 바깥 20 / 블록 사이 16 / 버튼 사이 8 */
+@media(min-width:901px){
+.pshow.bub{padding:20px 20px 18px!important;column-gap:10px;grid-template-rows:auto 184px auto auto auto!important}
+.bub .sxh{padding:0 0 16px!important}
+.bub .sxh b{margin-top:10px}
+.bub .sxh p{margin-top:6px}
+.bub .sxc canvas,.bub .sxp img{border-radius:14px}
+.bub .sxst{min-height:0!important;margin:16px 0 0!important;line-height:1.55}
+.sxst .sxk{margin:0 8px 0 0;vertical-align:middle}
+.bub .sxme{margin-top:16px!important;height:44px!important;border-radius:12px}
+.pshow.bub .pnav{margin-top:8px!important;gap:8px}
+.pshow.bub .pnav button,.pshow.bub .pprv,.pshow.bub .pnx{height:40px!important;border-radius:12px}
+}
+/* 이전: 오른쪽으로 나가고 왼쪽에서 들어옴 · 전체적으로 더 부드럽게 */
+.pshow.bub.sout>*:not(.pnav){animation:pslideout .26s cubic-bezier(.4,0,.6,1) both}
+.pshow.bub.soutR>*:not(.pnav){animation:pslideoutR .26s cubic-bezier(.4,0,.6,1) both}
+.pshow.bub.slide>*:not(.pnav){animation:pslide .5s cubic-bezier(.22,.8,.3,1) both}
+.pshow.bub.slideR>*:not(.pnav){animation:pslideR .5s cubic-bezier(.22,.8,.3,1) both}
+.pshow.bub.slideR>*:nth-child(2){animation-delay:.04s}.pshow.bub.slideR>*:nth-child(3){animation-delay:.08s}.pshow.bub.slideR>*:nth-child(4){animation-delay:.12s}
+@keyframes pslideoutR{to{opacity:0;transform:translateX(40px)}}
+@keyframes pslideR{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.rm .pshow.bub.soutR>*,.rm .pshow.bub.slideR>*{animation:none}
+/* 방향: 다음 → 오른쪽으로 넘어감 / 이전 → 왼쪽으로 넘어감, 더 부드럽게 */
+.pshow.bub.sout>*:not(.pnav),.pshow.bub.soutR>*:not(.pnav){animation-duration:.32s!important;animation-timing-function:cubic-bezier(.45,0,.55,1)!important}
+.pshow.bub.slide>*:not(.pnav),.pshow.bub.slideR>*:not(.pnav){animation-duration:.6s!important;animation-timing-function:cubic-bezier(.25,.8,.25,1)!important}
+
+/* 웹툰처럼 좌우로 페이지 넘김: 카드 틀은 고정, 지금 페이지(복제)와 새 페이지가 같이 밀림 */
+.pshow.bub.pfl,.pshow.bub.pfr{overflow:hidden}
+.pshow.bub.pfl>*{animation:pgIn .6s cubic-bezier(.65,0,.35,1) both;--from:var(--cw)}
+.pshow.bub.pfr>*{animation:pgIn .6s cubic-bezier(.65,0,.35,1) both;--from:calc(var(--cw) * -1)}
+.pclip.pfl>.pclone{animation:pgOut .6s cubic-bezier(.65,0,.35,1) both;--to:calc(var(--cw) * -1)}
+.pclip.pfr>.pclone{animation:pgOut .6s cubic-bezier(.65,0,.35,1) both;--to:var(--cw)}
+.pclip .pclone,.pclip .pclone *{transition:none!important}
+.pclip .pclone>*{animation:none!important}
+@keyframes pgIn{from{translate:var(--from) 0}to{translate:0 0}}
+@keyframes pgOut{from{translate:0 0}to{translate:var(--to) 0}}
+.pshow.bub.pclone{inset:0 auto auto 0!important;transform:none!important}
+
+/* 페이지 넘김 디벨롭: 살짝 깊이감(나가는 페이지는 작아지며 어두워짐), 들어오는 요소는 시차를 두고 따라붙음 */
+.pshow.bub.pfl>*,.pshow.bub.pfr>*{animation:pgIn2 .72s cubic-bezier(.7,0,.2,1) both}
+.pshow.bub.pfl>*:nth-child(1),.pshow.bub.pfr>*:nth-child(1){animation-delay:0s}
+.pshow.bub.pfl>*:nth-child(2),.pshow.bub.pfr>*:nth-child(2){animation-delay:.03s}
+.pshow.bub.pfl>*:nth-child(3),.pshow.bub.pfr>*:nth-child(3){animation-delay:.06s}
+.pshow.bub.pfl>*:nth-child(4),.pshow.bub.pfr>*:nth-child(4){animation-delay:.08s}
+.pshow.bub.pfl>*:nth-child(n+5),.pshow.bub.pfr>*:nth-child(n+5){animation-delay:.1s}
+.pclip.pfl>.pclone,.pclip.pfr>.pclone{animation:pgOut2 .72s cubic-bezier(.7,0,.2,1) both;box-shadow:0 0 0 1px rgba(20,16,30,.04),0 10px 40px rgba(30,20,60,.18)!important;transform-origin:50% 50%}
+@keyframes pgIn2{0%{translate:var(--from) 0;opacity:.35}60%{opacity:1}100%{translate:0 0;opacity:1}}
+@keyframes pgOut2{0%{translate:0 0;scale:1;filter:brightness(1)}100%{translate:var(--to) 0;scale:.94;filter:brightness(.9)}}
+
+/* 넘김 방식 변경: 밀지 않고 부드럽게 겹쳐 바뀌기(크로스페이드) */
+.pshow.bub.pfl>*,.pshow.bub.pfr>*{animation:pgFadeIn .55s ease both!important;animation-delay:0s!important}
+.pclip.pfl>.pclone,.pclip.pfr>.pclone{animation:pgFadeOut .55s ease both!important;box-shadow:none!important}
+@keyframes pgFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pgFadeOut{from{opacity:1}to{opacity:0}}
+/* 더 부드럽게: 길게, 살짝 흐려지며 겹침 */
+.pshow.bub.pfl>*,.pshow.bub.pfr>*{animation:pgFadeIn2 .9s cubic-bezier(.4,0,.2,1) .12s both!important}
+.pclip.pfl>.pclone,.pclip.pfr>.pclone{animation:pgFadeOut2 .7s cubic-bezier(.4,0,.2,1) both!important}
+@keyframes pgFadeIn2{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
+@keyframes pgFadeOut2{from{opacity:1;filter:blur(0)}to{opacity:0;filter:blur(3px)}}
+
+/* MCU AI 박스 키움 (데스크톱) */
+@media(min-width:901px){
+.mcu.side,.anch .mcu.side,.mcu,.anch .mcu{padding:26px 30px 26px!important;max-width:520px}
+.mcu .mcu-r:nth-child(3) em{font-size:30px!important;margin-bottom:12px!important}
+.mcu .mcu-r:nth-child(3) span,.mcu .mcu-r:nth-child(4) span{font-size:21px!important;line-height:1.55}
+.mcu .mcu-r:nth-child(3) span::before,.mcu .mcu-r:nth-child(4) span::before{margin-right:10px}
+.mcu .mnx,.mcu.side .mnx{height:40px!important;font-size:14.5px!important;padding:0 18px 0 20px!important;margin-top:18px}
+}
+/* 안내 바 등장 애니메이션 짧게 — 걷기 시작과 동시에 보이도록 */
+.pbar.in>*{animation-duration:.3s!important}
+.pbar.in>:nth-child(2),.pbar.in>:nth-child(4){animation-delay:0s!important}
+@media(min-width:901px){.pbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:6px;padding:16px 24px 16px 22px}.pbar em{grid-column:1;grid-row:1;align-self:center}.pbar b{grid-column:2;grid-row:1;font-size:24px;line-height:1.15;letter-spacing:-.01em}.pbar i{display:none}.pbar span{grid-column:1 / 3;grid-row:2;font-size:15px;line-height:1.45}.pbar .pgo{grid-column:3;grid-row:1 / 3;align-self:center;margin:0 -6px 0 10px}}
+@media(min-width:901px){.srail .sr-m small,.srail .sr-tk,.srail .sr-left{display:none!important}.srail .sr-ln{top:24px;bottom:auto;height:84px}}
