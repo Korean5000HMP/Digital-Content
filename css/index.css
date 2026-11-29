@@ -600,3 +600,11 @@ html .srail .sma{width:40px;border-radius:10px;font-size:11px}
 @media(min-width:901px){.srail .sr-m small,.srail .sr-tk,.srail .sr-left{display:none!important}.srail .sr-ln{top:24px;bottom:auto;height:84px}}
 @media(max-width:900px){.mcu,.anch .mcu{inset:auto auto 12px 12px!important;width:auto!important;max-width:min(340px,calc(100vw - 24px));padding:12px 16px!important}.mcu:not(.mready) .mnx{display:none!important}.mcu .mnx{margin-top:10px!important;justify-self:start!important}}
 @media(max-width:900px){.mcu,.anch .mcu{max-width:min(460px,calc(100vw - 24px));padding:clamp(14px,2.4vw,22px) clamp(16px,2.8vw,26px)!important;bottom:16px!important;left:16px!important}.mcu .mcu-r:nth-child(3) em{font-size:clamp(20px,3.3vw,28px)!important;margin-bottom:clamp(6px,1vw,10px)!important}.mcu .mcu-r:nth-child(3) span,.mcu .mcu-r:nth-child(4) span{font-size:clamp(15px,2.3vw,20px)!important;line-height:1.55}.mcu .mnx{height:clamp(34px,4.6vw,42px)!important;font-size:clamp(12.5px,1.7vw,15px)!important;padding:0 clamp(12px,2vw,18px)!important;margin-top:clamp(10px,1.6vw,16px)!important}}
+/* AI 박스: 모든 구역 같은 크기로 고정 + '다음으로 넘어가기' 자리를 처음부터 비워 둠 */
+.mcu .mnx,.mcu:not(.mready) .mnx{display:inline-flex!important;visibility:hidden}
+.mcu.mready .mnx{visibility:visible}
+@media(min-width:901px){.mcu.side,.anch .mcu.side{width:270px!important;max-width:none!important}}
+@media(max-width:900px){.mcu,.anch .mcu{width:clamp(250px,34vw,330px)!important;max-width:calc(100vw - 24px)!important}}
+/* 제품 설명 바: 글씨 위계 — 제품명(가장 크게·밝게) > 설명(작고 흐리게) > 라벨(가장 작게) */
+@media(min-width:901px){.pbar{row-gap:9px;padding:18px 24px 18px 22px}.pbar em{font-size:11px;font-weight:600;letter-spacing:.22em;opacity:.85}.pbar b{font-size:27px;font-weight:800;letter-spacing:-.02em;color:#fff}.pbar span{font-size:14px;font-weight:400;line-height:1.5;color:#ffffff99;letter-spacing:-.005em}.pbar .pgo{width:36px;height:36px;border-color:color-mix(in srgb,var(--pc,#A57BFF) 60%,transparent)}.pbar .pgo svg{width:16px;height:16px}}
+@media(max-width:900px){.pbar em{font-size:9.5px;letter-spacing:.2em;opacity:.85}.pbar b{font-size:16px!important;font-weight:800}.pbar span{font-size:11.5px!important;color:#ffffff99}}
