@@ -608,3 +608,152 @@ html .srail .sma{width:40px;border-radius:10px;font-size:11px}
 /* 제품 설명 바: 글씨 위계 — 제품명(가장 크게·밝게) > 설명(작고 흐리게) > 라벨(가장 작게) */
 @media(min-width:901px){.pbar{row-gap:9px;padding:18px 24px 18px 22px}.pbar em{font-size:11px;font-weight:600;letter-spacing:.22em;opacity:.85}.pbar b{font-size:27px;font-weight:800;letter-spacing:-.02em;color:#fff}.pbar span{font-size:14px;font-weight:400;line-height:1.5;color:#ffffff99;letter-spacing:-.005em}.pbar .pgo{width:36px;height:36px;border-color:color-mix(in srgb,var(--pc,#A57BFF) 60%,transparent)}.pbar .pgo svg{width:16px;height:16px}}
 @media(max-width:900px){.pbar em{font-size:9.5px;letter-spacing:.2em;opacity:.85}.pbar b{font-size:16px!important;font-weight:800}.pbar span{font-size:11.5px!important;color:#ffffff99}}
+/* 제품 설명 바: 제품 색으로 꽉 채운 밝은 카드 — 다른 어두운 박스들과 구분 */
+.pbar{background:var(--pc,#A57BFF)!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 14px 34px -10px color-mix(in srgb,var(--pc,#A57BFF) 70%,transparent),0 2px 0 rgba(255,255,255,.25) inset}
+.pbar em{color:#0d0a17!important;opacity:.62}
+.pbar b{color:#0d0a17!important}
+.pbar span{color:rgba(13,10,23,.8)!important;font-weight:500!important}
+.pbar i{background:rgba(13,10,23,.25)!important}
+.pbar .pgo{border-color:#0d0a17!important;color:#0d0a17!important}
+.pbar .pgo:hover,.pbar .pgo:focus-visible{background:#0d0a17!important;color:var(--pc,#A57BFF)!important}
+/* ── SYSTEM 상단 제품 설명 카드 v2: 제품별 파스텔 불투명 배경 + 포인트 컬러 버튼 + 등장 글로우 ── */
+.pbar{--pp:#9875FF;--pb:#EAE2FF;--pk:#7650D1}
+.pbar[data-p="0"]{--pp:#FF6079;--pb:#FFE2E7;--pk:#CF405B}
+.pbar[data-p="1"]{--pp:#9875FF;--pb:#EAE2FF;--pk:#7650D1}
+.pbar[data-p="2"]{--pp:#86D957;--pb:#E7F5DC;--pk:#438A29}
+.pbar[data-p="3"]{--pp:#5485FF;--pb:#E1EBFF;--pk:#3868D4}
+.pbar{background:linear-gradient(115deg,#fff 0%,var(--pb) 38%,var(--pb) 100%)!important;border:1px solid color-mix(in srgb,var(--pp) 38%,#fff)!important;border-radius:14px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;--pbs:0 18px 40px -18px color-mix(in srgb,var(--pk) 70%,transparent),0 4px 14px -6px rgba(10,6,20,.35),inset 0 1px 0 rgba(255,255,255,.9);box-shadow:var(--pbs);overflow:visible}
+.pbar em{color:var(--pk)!important;opacity:1!important;font-weight:800!important}
+.pbar b{color:#15111F!important;font-weight:900!important;letter-spacing:-.025em!important}
+.pbar span{color:#3B3548!important;font-weight:500!important}
+.pbar i{background:color-mix(in srgb,var(--pk) 35%,transparent)!important}
+.pbar .pgo{background:var(--pk)!important;border:0!important;color:#fff!important;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--pk) 90%,transparent);transition:transform .25s var(--ease,ease),box-shadow .25s,filter .25s!important}
+.pbar .pgo:hover,.pbar .pgo:focus-visible{background:var(--pk)!important;color:#fff!important;filter:brightness(1.08);transform:translate(2px)!important;box-shadow:0 8px 22px -6px var(--pp)}
+.pbar .pgo svg{stroke-width:2.6}
+.pbar:after{background:var(--pk)!important}
+.pbar:before{border-top-color:var(--pk)!important}
+@media(min-width:901px){.pbar b{font-size:30px!important}.pbar span{font-size:14.5px!important}.pbar em{font-size:11.5px!important}.pbar .pgo{width:44px!important;height:44px!important}.pbar .pgo svg{width:18px!important;height:18px!important}}
+@media(max-width:900px){.pbar b{font-size:18px!important}.pbar span{font-size:12px!important}.pbar .pgo{width:32px!important;height:32px!important}}
+/* 등장: 페이드 + 위에서 살짝 내려오기 + 미세 확대, 포인트 컬러 글로우가 한 번 퍼졌다 가라앉음 (0.9초, 반복 없음) */
+@keyframes pbIn{0%{translate:0 -16px;scale:.965;box-shadow:var(--pbs)}38%{box-shadow:var(--pbs),0 0 0 3px color-mix(in srgb,var(--pp) 50%,transparent),0 0 38px 8px color-mix(in srgb,var(--pp) 62%,transparent)}55%{translate:0 2px;scale:1.008}100%{translate:0 0;scale:1;box-shadow:var(--pbs),0 0 0 0 transparent,0 0 0 0 transparent}}
+.pbar.in{animation:pbIn .9s cubic-bezier(.22,1,.36,1) both}
+.pbar.in>*{animation:sw .55s cubic-bezier(.22,1,.36,1) backwards!important}
+.pbar.in>:nth-child(2){animation-delay:.08s!important}
+.pbar.in>:nth-child(4){animation-delay:.16s!important}
+@media(prefers-reduced-motion:reduce){.pbar.in,.pbar.in>*{animation:none!important}}
+/* 장소 설명 박스 미니 동선도: 실제 탑뷰 동선을 단순화한 선형 안내 — 라벤더 퍼플 통일, 현재 장소만 채움 + 은은한 펄스 */
+.zcard[data-z]{padding-right:96px!important}
+.zcard .zmap{position:absolute;right:18px;top:50%;width:52px;height:66px;margin-top:-33px;overflow:visible;animation:none!important}
+.zcard .zmap:before{content:none}
+.zmap .pm-l{fill:none;stroke:#A98BFF;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;opacity:.55}
+.zmap .pm-s,.zmap .pm-b{fill:#1a1229;stroke:#B9A0FF;stroke-width:1.3}
+.zmap .pm-b{stroke-width:1.5}
+.zmap .pm-pl{fill:#B9A0FF;opacity:0;transform-box:fill-box;transform-origin:center}
+.zcard[data-z="0"] .zmap .z0:not(.pm-pl),.zcard[data-z="1"] .zmap .z1:not(.pm-pl),.zcard[data-z="2"] .zmap .z2:not(.pm-pl),.zcard[data-z="3"] .zmap .z3:not(.pm-pl),.zcard[data-z="4"] .zmap .z4:not(.pm-pl),.zcard[data-z="5"] .zmap .z5:not(.pm-pl),.zcard[data-z="6"] .zmap .z6:not(.pm-pl),.zcard[data-z="7"] .zmap .z7:not(.pm-pl){fill:#C2ABFF;stroke:#C2ABFF;filter:drop-shadow(0 0 3px rgba(185,160,255,.9))}
+.zcard[data-z="0"] .zmap .pm-pl.z0,.zcard[data-z="1"] .zmap .pm-pl.z1,.zcard[data-z="2"] .zmap .pm-pl.z2,.zcard[data-z="3"] .zmap .pm-pl.z3,.zcard[data-z="4"] .zmap .pm-pl.z4,.zcard[data-z="5"] .zmap .pm-pl.z5,.zcard[data-z="6"] .zmap .pm-pl.z6,.zcard[data-z="7"] .zmap .pm-pl.z7{animation:pmPulse 2.4s ease-out infinite}
+.zcard[data-z="-1"],.zcard[data-z="-2"]{padding-right:16px!important}
+@keyframes pmPulse{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+@media(prefers-reduced-motion:reduce){.zmap .pm-pl{animation:none!important}}
+@media(max-width:900px){.zcard .zmap{display:none}.zcard[data-z]{padding-right:16px!important}}
+/* 미니 동선도 가독성 강화: 크기·선 굵기·밝기 상향 */
+@media(min-width:901px){.zcard[data-z]{padding-right:118px!important}.zcard .zmap{right:22px;width:68px;height:86px;margin-top:-43px}}
+.zmap .pm-l{stroke:#C7B3FF;stroke-width:2.1;opacity:.9}
+.zmap .pm-s,.zmap .pm-b{fill:#1a1229;stroke:#D6C7FF;stroke-width:1.6}
+.zmap .pm-b{stroke-width:1.9}
+.zcard[data-z="0"] .zmap .z0:not(.pm-pl),.zcard[data-z="1"] .zmap .z1:not(.pm-pl),.zcard[data-z="2"] .zmap .z2:not(.pm-pl),.zcard[data-z="3"] .zmap .z3:not(.pm-pl),.zcard[data-z="4"] .zmap .z4:not(.pm-pl),.zcard[data-z="5"] .zmap .z5:not(.pm-pl),.zcard[data-z="6"] .zmap .z6:not(.pm-pl),.zcard[data-z="7"] .zmap .z7:not(.pm-pl){fill:#E2D6FF;stroke:#fff;stroke-width:1.2;filter:drop-shadow(0 0 4px rgba(200,175,255,1)) drop-shadow(0 0 9px rgba(165,123,255,.7))}
+.zmap .pm-pl{fill:#C7B3FF}
+@keyframes pmPulse{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+/* 미니 동선도 가로 배치 */
+@media(min-width:901px){.zcard[data-z]{padding-right:150px!important}.zcard .zmap{right:22px;width:104px;height:79px;margin-top:-40px}}
+/* 미니 동선도: 아직 가지 않은 동선·지점은 흐리게 */
+.zmap .pm-l,.zmap .pm-s,.zmap .pm-b{transition:opacity .5s ease}
+.zcard[data-z="0"] .zmap .s0,.zcard[data-z="0"] .zmap .s1,.zcard[data-z="0"] .zmap .s2,.zcard[data-z="0"] .zmap .s3,.zcard[data-z="0"] .zmap .s4,.zcard[data-z="0"] .zmap .s5,.zcard[data-z="0"] .zmap .s6,.zcard[data-z="0"] .zmap .z1:not(.pm-pl),.zcard[data-z="0"] .zmap .z2:not(.pm-pl),.zcard[data-z="0"] .zmap .z3:not(.pm-pl),.zcard[data-z="0"] .zmap .z4:not(.pm-pl),.zcard[data-z="0"] .zmap .z5:not(.pm-pl),.zcard[data-z="0"] .zmap .z6:not(.pm-pl),.zcard[data-z="0"] .zmap .z7:not(.pm-pl),
+.zcard[data-z="1"] .zmap .s1,.zcard[data-z="1"] .zmap .s2,.zcard[data-z="1"] .zmap .s3,.zcard[data-z="1"] .zmap .s4,.zcard[data-z="1"] .zmap .s5,.zcard[data-z="1"] .zmap .s6,.zcard[data-z="1"] .zmap .z2:not(.pm-pl),.zcard[data-z="1"] .zmap .z3:not(.pm-pl),.zcard[data-z="1"] .zmap .z4:not(.pm-pl),.zcard[data-z="1"] .zmap .z5:not(.pm-pl),.zcard[data-z="1"] .zmap .z6:not(.pm-pl),.zcard[data-z="1"] .zmap .z7:not(.pm-pl),
+.zcard[data-z="2"] .zmap .s2,.zcard[data-z="2"] .zmap .s3,.zcard[data-z="2"] .zmap .s4,.zcard[data-z="2"] .zmap .s5,.zcard[data-z="2"] .zmap .s6,.zcard[data-z="2"] .zmap .z3:not(.pm-pl),.zcard[data-z="2"] .zmap .z4:not(.pm-pl),.zcard[data-z="2"] .zmap .z5:not(.pm-pl),.zcard[data-z="2"] .zmap .z6:not(.pm-pl),.zcard[data-z="2"] .zmap .z7:not(.pm-pl),
+.zcard[data-z="3"] .zmap .s3,.zcard[data-z="3"] .zmap .s4,.zcard[data-z="3"] .zmap .s5,.zcard[data-z="3"] .zmap .s6,.zcard[data-z="3"] .zmap .z4:not(.pm-pl),.zcard[data-z="3"] .zmap .z5:not(.pm-pl),.zcard[data-z="3"] .zmap .z6:not(.pm-pl),.zcard[data-z="3"] .zmap .z7:not(.pm-pl),
+.zcard[data-z="4"] .zmap .s4,.zcard[data-z="4"] .zmap .s5,.zcard[data-z="4"] .zmap .s6,.zcard[data-z="4"] .zmap .z5:not(.pm-pl),.zcard[data-z="4"] .zmap .z6:not(.pm-pl),.zcard[data-z="4"] .zmap .z7:not(.pm-pl),
+.zcard[data-z="5"] .zmap .s5,.zcard[data-z="5"] .zmap .s6,.zcard[data-z="5"] .zmap .z6:not(.pm-pl),.zcard[data-z="5"] .zmap .z7:not(.pm-pl),
+.zcard[data-z="6"] .zmap .s6,.zcard[data-z="6"] .zmap .z7:not(.pm-pl){opacity:.28!important}
+/* 동선 위 제품 표시: 제품 색 원 + 흰 링 + 은은한 후광 + 흰 카드(제품 0N / 제품명) */
+.proute .pcd{--pp:#9875FF;--pk:#7650D1;pointer-events:none}
+.proute .pcd[data-p="0"]{--pp:#FF6079;--pk:#CF405B}
+.proute .pcd[data-p="1"]{--pp:#9875FF;--pk:#7650D1}
+.proute .pcd[data-p="2"]{--pp:#86D957;--pk:#438A29}
+.proute .pcd[data-p="3"]{--pp:#5485FF;--pk:#3868D4}
+.proute .rn:has(.pcd)>circle:not(.hit),.proute .rn:has(.pcd)>text{opacity:0!important}
+.proute .rn .pcd circle.phl{r:19px!important;fill:color-mix(in srgb,var(--pp) 26%,transparent)!important;stroke:color-mix(in srgb,var(--pp) 35%,transparent)!important;stroke-width:1!important}
+.proute .rn .pcd circle.pdt{r:10px!important;fill:var(--pp)!important;stroke:#fff!important;stroke-width:3.5px!important;filter:drop-shadow(0 2px 4px rgba(20,10,40,.3))}
+.proute .rn .pcd line.pln{stroke:var(--pp);stroke-width:2.5px}
+.proute .rn .pcd rect.pcr{fill:#fff!important;stroke:none;filter:drop-shadow(0 6px 12px rgba(30,20,60,.18)) drop-shadow(0 1px 2px rgba(30,20,60,.12))}
+.proute .rn .pcd text{text-anchor:start!important;paint-order:normal!important;stroke:none!important;opacity:1!important}
+.proute .rn .pcd text.pck{font:800 10px/1 Pretendard,system-ui,sans-serif!important;letter-spacing:.14em;fill:var(--pk)!important}
+.proute .rn .pcd text.pcn{font:900 16px/1 Pretendard,system-ui,sans-serif!important;letter-spacing:-.01em;fill:#15111F!important}
+/* 동선 위 제품 표시 등장: 동선이 나타날 때 원이 톡 → 후광 한 번 → 연결선 → 카드가 옆에서 스르륵 (순서대로) */
+@keyframes pcdDot{0%{opacity:0;scale:0}60%{opacity:1;scale:1.18}100%{opacity:1;scale:1}}
+@keyframes pcdHalo{0%{opacity:0;scale:.4}45%{opacity:1;scale:1.35}100%{opacity:1;scale:1}}
+@keyframes pcdLine{0%{opacity:0;scale:0 1}100%{opacity:1;scale:1 1}}
+@keyframes pcdCard{0%{opacity:0;translate:-10px 0}100%{opacity:1;translate:0 0}}
+.proute .pcd circle,.proute .pcd line,.proute .pcd rect,.proute .pcd text{transform-box:fill-box;transform-origin:center}
+.proute .pcd line.pln{transform-origin:left center}
+.proute.live .pcd circle.pdt{animation:pcdDot .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--pd,0s)}
+.proute.live .pcd circle.phl{animation:pcdHalo .8s ease-out both;animation-delay:calc(var(--pd,0s) + .08s)}
+.proute.live .pcd line.pln{animation:pcdLine .25s ease-out both;animation-delay:calc(var(--pd,0s) + .3s)}
+.proute.live .pcd rect.pcr,.proute.live .pcd text{animation:pcdCard .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--pd,0s) + .4s)}
+.proute.live .pcd text.pcn{animation-delay:calc(var(--pd,0s) + .48s)}
+.proute .rn[data-i="1"] .pcd{--pd:.05s}.proute .rn[data-i="4"] .pcd{--pd:.2s}.proute .rn[data-i="6"] .pcd{--pd:.35s}.proute .rn[data-i="7"] .pcd{--pd:.5s}
+@media(prefers-reduced-motion:reduce){.proute.live .pcd *{animation:none!important}}
+.proute:not(.live) .pcd{opacity:0}
+/* 미니 동선도 현재 위치: 웅웅거리듯 숨쉬는 글로우 (크기·빛이 부드럽게 커졌다 작아짐) */
+@keyframes pmHum{0%,100%{scale:1;filter:drop-shadow(0 0 3px rgba(200,175,255,.9)) drop-shadow(0 0 6px rgba(165,123,255,.5))}50%{scale:1.28;filter:drop-shadow(0 0 6px rgba(225,205,255,1)) drop-shadow(0 0 14px rgba(165,123,255,.95))}}
+.zcard[data-z="0"] .zmap .z0:not(.pm-pl),.zcard[data-z="1"] .zmap .z1:not(.pm-pl),.zcard[data-z="2"] .zmap .z2:not(.pm-pl),.zcard[data-z="3"] .zmap .z3:not(.pm-pl),.zcard[data-z="4"] .zmap .z4:not(.pm-pl),.zcard[data-z="5"] .zmap .z5:not(.pm-pl),.zcard[data-z="6"] .zmap .z6:not(.pm-pl),.zcard[data-z="7"] .zmap .z7:not(.pm-pl){transform-box:fill-box;transform-origin:center;animation:pmHum 1.3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.zcard[data-z="0"] .zmap .z0:not(.pm-pl),.zcard[data-z="1"] .zmap .z1:not(.pm-pl),.zcard[data-z="2"] .zmap .z2:not(.pm-pl),.zcard[data-z="3"] .zmap .z3:not(.pm-pl),.zcard[data-z="4"] .zmap .z4:not(.pm-pl),.zcard[data-z="5"] .zmap .z5:not(.pm-pl),.zcard[data-z="6"] .zmap .z6:not(.pm-pl),.zcard[data-z="7"] .zmap .z7:not(.pm-pl){animation:none}}
+/* 장소 박스: 화면/브라우저에 따라 글이 한 단어씩 세로로 쪼개지던 문제 — 내용 폭만큼 넓어지도록 고정 */
+.zcard[data-z]{width:max-content!important;max-width:min(620px,calc(100vw / var(--uz,1) - 48px))!important;box-sizing:content-box!important}
+@media(min-width:901px){.zcard[data-z]{padding-right:112px!important}.zcard .zmap{right:24px;width:66px;height:87px;margin-top:-44px}}
+.zcard[data-z]{min-height:92px}
+@media(min-width:901px){.zcard[data-z]{padding-right:166px!important}.zcard .zmap{right:76px}}
+.pbar[data-p]{--pp:#9AA0A8;--pb:#EEF0F2;--pk:#5B616A}
+/* 지도 위 색상 동선·연결선 제거, 제품 표시색을 3D 공간 그레이로 통일 */
+.plink{display:none!important}
+.proute .rs{display:none!important}
+.proute .rp{stroke:#9AA0A8}
+.proute{--pc:#5B616A!important}
+.proute .pcd,.proute .pcd[data-p]{--pp:#9AA0A8!important;--pk:#5B616A!important}
+.proute .rn .pbg{fill:#9AA0A8}
+.pshow,.sxgo{--pc:#5B616A!important}
+.pk-c{--pc:#5B616A!important}
+/* 제품 선택 카드: 위쪽 제품 박스(pbar)와 같은 불투명 그레이 카드 */
+html .pkall .pk-c{grid-template-columns:1fr 40px!important;background:linear-gradient(115deg,#fff 0%,#EEF0F2 38%,#EEF0F2 100%)!important;border:1px solid color-mix(in srgb,#9AA0A8 38%,#fff)!important;box-shadow:0 18px 40px -18px rgba(91,97,106,.7),0 4px 14px -6px rgba(10,6,20,.35),inset 0 1px 0 rgba(255,255,255,.9)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html .pkall .pk-c:before{display:none!important}
+/* 장면 전환: 짧게 어두워졌다 부드럽게 밝아짐 */
+.gfade{position:fixed;inset:0;z-index:60;pointer-events:none;background:#121418;opacity:0;transition:opacity .38s cubic-bezier(.22,1,.36,1)}
+.gfade.on{opacity:.88;transition:opacity .17s ease-in}
+/* FESTIVAL MAP · 관람 동선 범례 박스 제거 (제품 카드가 왼쪽 위로 올라감) */
+.tleg{display:none!important}
+/* 제품 카드 단계 표시: 큰 번호(01) + 굵은 제목 + 회색 설명 */
+.bub .sxst{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;margin:14px 0 0!important;padding:12px 16px;background:#F6F7F9;border:1px solid #ECEEF1;border-radius:14px;text-align:left}
+.bub .sxst .sxk{display:contents!important}
+.pbar.pnarrow span{white-space:normal!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:clip}
+/* 지도 동선 픽토그램 (각 장소 표시) */
+.proute .rn .rpic{pointer-events:none}
+.proute .rn .rpic rect{fill:#fff;stroke:#E2E4E8;stroke-width:1;filter:drop-shadow(0 2px 5px rgba(20,16,30,.28))}
+.proute .rn .rpic path{fill:none;stroke:#5B616A;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.proute .rn.cur .rpic rect{fill:#5B616A;stroke:#fff;stroke-width:2}
+.proute .rn.cur .rpic path{stroke:#fff}
+.proute .rn:not(.pk)>circle:not(.hit),.proute .rn:not(.pk)>text:not(.wl){opacity:0!important}
+.proute .rn:not(.pk) .wl{transform:translate(4px,0)}
+.proute .rn.past:not(.pk){opacity:.75!important}
+/* 제품 카드 제품명 크게 */
+.bub .sxh b{font-size:28px!important;font-weight:900!important;letter-spacing:-.03em!important;line-height:1.15!important}
+@media(max-width:900px){.bub .sxh b{font-size:22px!important}}
+.proute .rn.nr{opacity:1!important;pointer-events:none!important}
+.proute .rn.nr>*:not(.rpic){display:none!important}
+.bub .sxst .sxn{grid-column:1;grid-row:1/span 2;width:auto!important;height:auto!important;background:none!important;border-radius:0;color:#2B2F36;font-size:24px!important;font-weight:800;letter-spacing:-.03em;line-height:1}
+.bub .sxst .sxt{grid-column:2;align-self:end;font-size:14px;font-weight:800;color:#15111F;line-height:1.3}
+.bub .sxst .sxdc{grid-column:2;align-self:start;font-size:12.5px;font-weight:500;color:#6B7079;line-height:1.45}
+html .pkall .pk-c em{color:#5B616A!important;text-shadow:none!important}
+html .pkall .pk-c strong{color:#15111F!important;font-weight:900!important;letter-spacing:-.025em!important}
+html .pkall .pk-c small{color:#3B3548!important}
+html .pkall .pk-c i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#5B616A!important;color:#fff!important;font-size:17px!important;box-shadow:0 6px 16px -6px rgba(91,97,106,.9)}
+html .pkall .pk-c:hover,html .pkall .pk-c:focus-visible{background:linear-gradient(115deg,#fff 0%,#F4F5F7 38%,#F4F5F7 100%)!important;border-color:#9AA0A8!important}
+html.plk,html.plk body{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none}

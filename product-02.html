@@ -14,9 +14,29 @@
 <nav aria-label="주 메뉴"><a href="#overview">제품 소개</a><a href="#experience">제품 체험</a><a href="#guide">사용 안내</a></nav>
 </div></header>
 <main class="wrap">
+<section id="flow-comparison" aria-labelledby="flow-title">
+  <div class="flow-header">
+    <h1 id="flow-title">공연은 관람 구역에서, 이동은 통로에서</h1>
+    <p>같은 공연장에 가림막을 설치하기 전과 후를 비교해 보세요.</p>
+  </div>
+  <div class="flow-grid">
+    <article class="flow-card">
+      <h2><span>설치 전</span> 통로에서 멈추는 관람객</h2>
+      <svg viewBox="58 0 451 216" role="img" aria-label="통로에 멈춰 선 관람객 때문에 보행자가 우회하는 모습" data-flow-scene="before"></svg>
+      <p>통로에 멈춘 관람객은 오가는 사람들 사이로 무대를 보고, 보행자는 속도를 줄여 우회합니다.</p>
+    </article>
+    <article class="flow-card after">
+      <h2><span>설치 후</span> 관람과 이동이 분리된 공간</h2>
+      <svg viewBox="58 0 451 216" role="img" aria-label="가림막이 통로에서 무대로 향하는 시선을 막고 보행자가 직진하는 모습" data-flow-scene="after"></svg>
+      <p>가림막이 통로에서 무대로 향하는 시야를 가립니다. 관람객은 무대 쪽에서 보고, 보행자는 곧장 지나갑니다.</p>
+    </article>
+  </div>
+  <div class="flow-tools"><small>3D 동선 시뮬레이션 · 점선은 시선과 이동 경로입니다.</small><div class="flow-actions"><button class="btn" type="button" data-flow-toggle>모션 일시정지</button><a class="btn" href="#product-intro">제품 보기 ↓</a></div></div>
+</section>
+<div id="product-intro">
 <p class="crumb">공연장 동선 관리 / 제품 상세</p>
 <div class="intro">
-<div><p class="kicker">공연장 · 관람 구역과 이동 통로</p><h1>RIBBON FENCE</h1><p>공연 중에는 공간을 나누고, 휴식 시간에는 통로를 엽니다.</p><a class="btn" href="#overview">핵심 특징 ↓</a></div>
+<div><p class="kicker">공연장 · 관람 구역과 이동 통로</p><h2 class="product-title">RIBBON FENCE</h2><p>공연 중에는 공간을 나누고, 휴식 시간에는 통로를 엽니다.</p><a class="btn" href="#overview">핵심 특징 ↓</a></div>
 <dl class="summary"><div><dt>주요 기능</dt><dd>관람 구역과 이동 통로 분리</dd></div><div><dt>핵심 특징</dt><dd>90° 회전 패널과 핑크빛 LED 라인</dd></div><div><dt>사용 위치</dt><dd>공연장 출입구와 구역 경계</dd></div></dl>
 </div>
 <figure class="hero" id="product-view">
@@ -30,10 +50,25 @@
 <button class="btn" type="button" data-view="top">상단</button>
 </div>
 </figure>
+<section class="product-detail-cuts" id="detail-cuts" aria-labelledby="detail-cuts-title">
+<h2 id="detail-cuts-title">제품 디테일 컷</h2>
+<div class="detail-cut-grid">
+  <figure id="panel-transparency" class="panel-comparison">
+    <div class="panel-comparison-images">
+      <img src="assets/images/p02-panel-mount-clear.png" width="720" height="480" loading="lazy" decoding="async" alt="패널 고정부 확대. 패널 뒤의 사선 무늬로 투명도를 비교할 수 있습니다.">
+      <img class="panel-frosted" src="assets/images/p02-panel-mount-frosted.png" width="720" height="480" loading="lazy" decoding="async" alt="">
+    </div>
+    <figcaption>패널 고정부<span class="detail-cut-note">패널이 투명·반투명으로 바뀌어 시야를 조절합니다.</span></figcaption>
+  </figure>
+  <figure><img src="assets/images/p02-rotation-joint.png" width="720" height="480" loading="lazy" decoding="async" alt="기둥의 고정 하단과 회전하는 상단을 나누는 이음선 확대"><figcaption>90° 회전 이음선<span class="detail-cut-note">이음선 위의 상단과 양쪽 패널이 함께 90° 회전합니다.</span></figcaption></figure>
+  <figure><img src="assets/images/p02-floor-base.png" width="720" height="480" loading="lazy" decoding="async" alt="기둥 하단의 낮은 원형 받침대 확대"><figcaption>원형 받침대<span class="detail-cut-note">낮은 원형 받침대가 기둥 하단을 지탱합니다.</span></figcaption></figure>
+</div>
+</section>
+</div>
 <section id="overview">
 <div class="overview-video">
 <h3 id="overview-video-title">제품 작동 영상</h3>
-<video id="overview-video-player" controls muted playsinline preload="metadata" width="640" height="360" poster="assets/images/p02-partition-demo.webp" aria-labelledby="overview-video-title">
+<video id="overview-video-player" controls muted playsinline preload="metadata" width="640" height="360" poster="assets/images/p02-partition-demo.jpg" aria-labelledby="overview-video-title">
 <source src="assets/videos/p02-partition-demo.mp4" type="video/mp4">
 <a href="assets/videos/p02-partition-demo.mp4">제품 작동 영상 열기</a>
 </video>
@@ -71,6 +106,15 @@
 </section>
 </main>
 <footer><div class="wrap bar"><span>RIBBON FENCE</span><a href="#top">페이지 상단 ↑</a></div></footer>
-<script defer src="js/product-02.js"></script>
+<script defer src="js/product-02-sim.js"></script>
+<script defer src="js/product-02-three-1.js"></script>
+<script defer src="js/product-02-three-2.js"></script>
+<script defer src="js/product-02-three-3.js"></script>
+<script defer src="js/product-02-three-4.js"></script>
+<script defer src="js/product-02-three-5.js"></script>
+<script defer src="js/product-02-three-6.js"></script>
+<script defer src="js/product-02-three-7.js"></script>
+<script defer src="js/product-02-model.js"></script>
+<script defer src="js/product-02-flow.js"></script>
 </body>
 </html>
