@@ -738,17 +738,23 @@ html .pkall .pk-c:before{display:none!important}
 .proute .rn .rpic{pointer-events:none}
 .proute .rn .rpic rect{fill:#fff;stroke:#E2E4E8;stroke-width:1;filter:drop-shadow(0 2px 5px rgba(20,16,30,.28))}
 .proute .rn .rpic path{fill:none;stroke:#5B616A;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.proute .rn.cur .rpic rect{fill:#5B616A;stroke:#fff;stroke-width:2}
-.proute .rn.cur .rpic path{stroke:#fff}
+.proute .rn.past .rpic,.proute .rn .rpic{opacity:1}
+/* 제품 지점: 픽토가 곧 핀 (별도 동그라미 핀 숨김) */
+.proute .rn .pcd circle.phl,.proute .rn .pcd circle.pdt{display:none!important}
+.proute .rn .pcd line.pln{stroke:#C9CDD3!important;stroke-width:2px!important}
 .proute .rn:not(.pk)>circle:not(.hit),.proute .rn:not(.pk)>text:not(.wl){opacity:0!important}
 .proute .rn:not(.pk) .wl{transform:translate(4px,0)}
-.proute .rn.past:not(.pk){opacity:.75!important}
+.proute .rn.past:not(.pk){opacity:1!important}
 /* 제품 카드 제품명 크게 */
 .bub .sxh b{font-size:28px!important;font-weight:900!important;letter-spacing:-.03em!important;line-height:1.15!important}
 @media(max-width:900px){.bub .sxh b{font-size:22px!important}}
 .proute .rn.nr{opacity:1!important;pointer-events:none!important}
 /* 탑뷰 제품 카드 1.25배 */
 @media(min-width:901px){.pshow.bub{zoom:calc(var(--uz,1) * var(--pz,1))}}
+/* 스크롤 표시 그레이톤 */
+.sbar{background:linear-gradient(180deg,rgba(150,156,166,0),rgba(150,156,166,.32) 14%,rgba(150,156,166,.32) 86%,rgba(150,156,166,0))!important}
+.sbar i{background:linear-gradient(180deg,rgba(154,160,168,0),rgba(154,160,168,.8) 35%,#7D838C 70%,#5B616A)!important}
+.sbar b,.sbar.on b{background:linear-gradient(180deg,#ffffff,#C9CDD3)!important;box-shadow:0 0 0 1px rgba(91,97,106,.35),0 0 10px rgba(91,97,106,.35)!important}
 .proute .rn.nr>*:not(.rpic){display:none!important}
 .bub .sxst .sxn{grid-column:1;grid-row:1/span 2;width:auto!important;height:auto!important;background:none!important;border-radius:0;color:#2B2F36;font-size:24px!important;font-weight:800;letter-spacing:-.03em;line-height:1}
 .bub .sxst .sxt{grid-column:2;align-self:end;font-size:14px;font-weight:800;color:#15111F;line-height:1.3}
@@ -758,4 +764,43 @@ html .pkall .pk-c strong{color:#15111F!important;font-weight:900!important;lette
 html .pkall .pk-c small{color:#3B3548!important}
 html .pkall .pk-c i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#5B616A!important;color:#fff!important;font-size:17px!important;box-shadow:0 6px 16px -6px rgba(91,97,106,.9)}
 html .pkall .pk-c:hover,html .pkall .pk-c:focus-visible{background:linear-gradient(115deg,#fff 0%,#F4F5F7 38%,#F4F5F7 100%)!important;border-color:#9AA0A8!important}
-html.plk,html.plk body{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none}
+html.plk,html.plk body{overscroll-behavior:none!important;touch-action:none}
+/* 위치 선택: 동선 미니맵 (접힘: 내비 왼쪽 작은 지도 / 펼침: 메뉴 안 큰 지도) */
+.srail .smap{position:absolute;top:-1px;right:calc(100% + 10px);width:126px;height:calc(100% + 2px);box-sizing:border-box;padding:9px;border-radius:16px;background:#0e0a1cd1;border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:opacity .25s,border-color .2s}
+.srail .smap:hover{border-color:rgba(169,140,255,.55)}
+.srail.lt .smap{background:#fffffff5;border-color:#14101e14;box-shadow:0 10px 30px -18px #1e143c59}
+.srail.lt .smap:hover{border-color:#7b55e866}
+.srail.mopen .smap{opacity:0;pointer-events:none}
+.smap svg,.smapL svg{display:block;width:100%;height:100%;overflow:visible}
+.smap .mo,.smapL .mo{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.2);stroke-width:.8;stroke-linejoin:round}
+.smap .mr,.smapL .mr{fill:none;stroke:rgba(255,255,255,.26);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.smap .mv,.smapL .mv{fill:none;stroke:#a57bff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.smap .ms circle,.smapL .ms circle{fill:#1a1528;stroke:rgba(255,255,255,.55);stroke-width:.9;transition:fill .2s,stroke .2s}
+.smap .ms.done circle,.smapL .ms.done circle{fill:#a57bff;stroke:#a57bff}
+.smap .ms.on circle,.smapL .ms.on circle{fill:#fff;stroke:rgba(165,123,255,.6);stroke-width:2.6}
+.srail.lt .smap .mo{fill:rgba(29,26,36,.04);stroke:rgba(29,26,36,.2)}
+.srail.lt .smap .mr{stroke:rgba(29,26,36,.22)}
+.srail.lt .smap .mv{stroke:#7b55e8}
+.srail.lt .smap .ms circle{fill:#fff;stroke:rgba(29,26,36,.35)}
+.srail.lt .smap .ms.done circle{fill:#7b55e8;stroke:#7b55e8}
+.srail.lt .smap .ms.on circle{fill:#7b55e8;stroke:rgba(123,85,232,.3)}
+html .srail .smapslot{margin:0 0 4px}
+.smapL{box-sizing:border-box;height:310px;padding:14px 14px 10px;border-radius:12px;background:#ffffff0d}
+.smapL svg{height:calc(100% - 22px)}
+.smapL .ms{cursor:pointer}
+.smapL .ms text{font:800 4.2px/1 Pretendard,system-ui,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
+.smapL .ms:not(.done):not(.on) text{fill:#c9b8ff}
+.smapL .ms.on text{fill:#1a1528}
+.smapL .ms:hover circle{stroke:#a98cff;stroke-width:1.6}
+.smapc{margin:8px 0 0;font-size:11px;font-weight:600;letter-spacing:.02em;color:#ffffff73;text-align:center}
+@media(max-width:900px){.srail .smap{display:none}.smapL{height:240px}}
+/* 미니맵과 내비를 한 상자로 붙임, 탑뷰(지도 화면)에서는 미니맵 숨김 */
+.srail .smap{right:100%;border-radius:16px 0 0 16px;border-right:0;box-shadow:none!important}
+.srail:not(.lt){border-top-left-radius:0!important;border-bottom-left-radius:0!important}
+.srail.lt .smap{display:none!important}
+.srail.mopen{border-radius:16px!important}
+/* 모바일: 장소 박스 안 미니 동선도 표시 */
+/* 모바일 탑뷰 지도 정리: 픽토 작게, 제품 이름표 숨김(아래 카드에 표시됨) */
+@media(max-width:900px){.proute .rn .rpic{transform:scale(.7);transform-box:fill-box;transform-origin:center}.proute .rn .pcd{display:none!important}.proute .rn .wl{display:none!important}}
+@media(max-width:900px){.zcard .zmap{display:block!important;right:16px!important;width:52px!important;height:70px!important;margin-top:-35px!important}.zcard[data-z]{padding-right:82px!important;box-sizing:border-box}}
+@media(max-width:900px){.srail:not(.lt){border-radius:16px!important}}

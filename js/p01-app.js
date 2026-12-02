@@ -83,17 +83,7 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 
-  // 4면 뷰 탭
-  var img=document.getElementById('viewsImg'),cap=document.getElementById('viewsCap'),
-      names=['TOP VIEW','PERSPECTIVE','FRONT VIEW','RIGHT VIEW'],tabs=[].slice.call(document.querySelectorAll('#tabs button'));
-  function show(q){
-    tabs.forEach(function(t){t.classList.toggle('on',+t.dataset.q===q)});
-    if(q<0){img.style.transform='scale(.5)';cap.textContent='ALL VIEWS';return}
-    var x=q%2,y=q>1?1:0;img.style.transform='translate('+(-50*x)+'%,'+(-50*y)+'%)';cap.textContent=names[q];
-  }
-  tabs.forEach(function(t){t.onclick=function(){show(+t.dataset.q)}});
-  document.getElementById('viewsAll').onclick=function(){show(-1)};
-  show(0);
+
 
   // 3D 체험 시점 버튼
   var btns=[].slice.call(document.querySelectorAll('#camBtns button[data-o]')),sp=document.getElementById('spin');

@@ -8,9 +8,9 @@
 <title>GANGNAM OBJECT — 강남페스티벌</title>
 <link rel="stylesheet" href="fonts/pretendard.css">
 <link rel="stylesheet" href="css/product-01.css">
+<script src="js/bridge.js"></script>
 </head>
 <body>
-<script src="js/bridge.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-music" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36V10l22-5v26"/><path d="M18 17l22-5"/><circle cx="12.5" cy="36" r="5.5"/><circle cx="34.5" cy="31" r="5.5"/></symbol>
@@ -24,6 +24,47 @@
   </defs>
 </svg>
 
+<!-- 진입 다이얼 연출 (js/intro.js) -->
+<div id="intro" role="dialog" aria-label="GANGNAM OBJECT 불러오는 중">
+  <div class="intro-glow"></div>
+  <div class="intro-dial">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <linearGradient id="introSilver" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f4f2f7"/><stop offset=".45" stop-color="#8f8a97"/><stop offset=".7" stop-color="#e6e3ea"/><stop offset="1" stop-color="#6f6a78"/>
+        </linearGradient>
+        <radialGradient id="introPurple" cx=".38" cy=".32" r=".8">
+          <stop offset="0" stop-color="#9a6ad0"/><stop offset=".55" stop-color="#5a2f8c"/><stop offset="1" stop-color="#2a1442"/>
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="194" class="intro-halo"/>
+      <circle cx="200" cy="200" r="146" pathLength="1" class="intro-trace" transform="rotate(-90 200 200)"/>
+      <g id="introRing" class="intro-rot">
+        <circle cx="200" cy="200" r="168" fill="none" stroke="url(#introSilver)" stroke-width="40" opacity=".16"/>
+        <circle cx="200" cy="200" r="188" fill="none" stroke="url(#introSilver)" stroke-width="1.4"/>
+        <circle cx="200" cy="200" r="124" fill="none" stroke="url(#introSilver)" stroke-width="1"/>
+        <g id="introTicks" class="intro-ticks"></g>
+      </g>
+      <g id="introInner" class="intro-rot">
+        <circle cx="200" cy="200" r="104" fill="url(#introPurple)"/>
+        <circle cx="200" cy="200" r="104" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+      </g>
+      <line x1="200" y1="128" x2="200" y2="98" class="intro-hand"/>
+      <circle cx="200" cy="200" r="70" class="intro-glass"/>
+      <path d="M200 4 l-7 -12 h14z" transform="translate(0 12)" class="intro-pointer"/>
+    </svg>
+    <div class="intro-center">
+      <small id="introDate">10.03 (금) · DAY 1</small>
+      <b id="introNum">16:00</b>
+      <span id="introLabel">FESTIVAL START</span>
+    </div>
+  </div>
+  <svg class="intro-flow" id="introFlow" aria-hidden="true"></svg>
+  <p class="intro-hint" id="introHint">축제의 동선이 하나의 다이얼로 모였어요 · 클릭하거나 스크롤해서 입장</p>
+  <div class="intro-meta"><span>GANGNAM OBJECT</span><span>PRODUCT DESIGN 2026</span></div>
+  <button class="intro-skip" id="introSkip" type="button">건너뛰기</button>
+</div>
+
 <header id="hdr">
   <a class="brand" href="#top">G/O <small>GANGNAM OBJECT</small></a>
   <nav>
@@ -31,8 +72,8 @@
     <a href="index.html">TEAM 01</a>
     <a href="#scenario">시나리오</a>
     <a href="#scenes">프로그램</a>
-    <a href="#views">뷰</a>
     <a href="#festival">축제장 걷기</a>
+    <a href="#views">뷰</a>
     <a href="#explore" class="cta">3D 체험 ↗</a>
   </nav>
   <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
@@ -128,35 +169,24 @@
   </section>
 
   <section class="block" id="scenes">
-    <div class="sec-head reveal">
-      <div><div class="no">02 — PROGRAM</div><h2>링 위의 아이콘,<br>이틀간의 프로그램.</h2></div>
-      <p>오브제 상단의 은빛 링에 새겨진 아이콘은 강남페스티벌의 프로그램을 하나씩 가리킵니다. 10월 3일과 4일, 이틀 동안 이어지는 축제의 시간표를 하나의 원 안에 담았습니다.</p>
-    </div>
-    <div class="timetable reveal">
-      <div class="day"><span>DAY 1</span><b>10.03<small>금요일</small></b></div>
-      <div class="scene"><span class="n">16:00 – 18:00</span><svg><use href="#i-flag"/></svg><h3>그랜드 퍼레이드<small>GRAND PARADE</small></h3></div><div class="scene"><span class="n">19:00 – 21:30</span><svg><use href="#i-music"/></svg><h3>패밀리 콘서트<small>FAMILY CONCERT</small></h3></div><div class="scene"><span class="n">21:30 – 22:30</span><svg><use href="#i-sound"/></svg><h3>EDM 파티<small>EDM PARTY</small></h3></div>
-      <div class="day"><span>DAY 2</span><b>10.04<small>토요일</small></b></div>
-      <div class="scene"><span class="n">13:00 – 17:00</span><svg><use href="#i-shirt"/></svg><h3>패션 · 뷰티 페스타<small>FASHION &amp; BEAUTY</small></h3></div><div class="scene"><span class="n">14:00 – 15:00</span><svg><use href="#i-food"/></svg><h3>글로벌 푸드 경연대회<small>GLOBAL FOOD CONTEST</small></h3></div><div class="scene"><span class="n">18:00 – 21:00</span><svg><use href="#i-spark"/></svg><h3>K-POP 콘서트<small>K-POP CONCERT</small></h3></div>
-    </div>
-  </section>
-
-  <!-- 3. 4면 뷰 -->
-  <section class="block" id="views" style="padding-top:0">
-    <div class="sec-head reveal">
-      <div><div class="no">03 — FORM &amp; DETAIL</div><h2>서로 다른 시선으로<br>만나는 오브제.</h2></div>
-      <p>위에서, 비스듬히, 정면에서, 옆에서. 네 방향의 렌더링으로 형태와 디테일을 살펴보세요.</p>
-    </div>
-    <div class="views reveal">
-      <div class="tabs" id="tabs">
-        <button class="on" data-q="0">Top <small>위</small></button>
-        <button data-q="1">Perspective <small>입체</small></button>
-        <button data-q="2">Front <small>정면</small></button>
-        <button data-q="3">Right <small>측면</small></button>
+    <div class="pg-wrap">
+      <div class="tt-mini reveal">
+        <div class="no">02 — PROGRAM</div>
+        <h3 class="tt-h">이틀간의 프로그램</h3>
+        <div class="tt-day"><span>DAY 1</span><b>10.03 <small>금</small></b></div>
+        <ul><li><svg><use href="#i-flag"/></svg><b>그랜드 퍼레이드</b><span>16:00 – 18:00</span></li><li><svg><use href="#i-music"/></svg><b>패밀리 콘서트</b><span>19:00 – 21:30</span></li><li><svg><use href="#i-sound"/></svg><b>EDM 파티</b><span>21:30 – 22:30</span></li></ul>
+        <div class="tt-day"><span>DAY 2</span><b>10.04 <small>토</small></b></div>
+        <ul><li><svg><use href="#i-shirt"/></svg><b>패션 · 뷰티 페스타</b><span>13:00 – 17:00</span></li><li><svg><use href="#i-food"/></svg><b>글로벌 푸드 경연대회</b><span>14:00 – 15:00</span></li><li><svg><use href="#i-spark"/></svg><b>K-POP 콘서트</b><span>18:00 – 21:00</span></li></ul>
       </div>
-      <div class="frame" id="frame">
-        <img id="viewsImg" src="assets/images/p01-views.png" alt="제품의 상단, 입체, 정면, 측면을 보여주는 4면 디자인 렌더링" loading="lazy">
-        <span class="cap" id="viewsCap">TOP VIEW</span>
-        <button class="all" id="viewsAll">4면 모두 보기</button>
+      <div class="pg-desc reveal">
+        <h2>다이얼 하나로,<br><em>나만의 축제 일정.</em></h2>
+        <p class="pg-lead">은빛 링의 아이콘은 축제의 프로그램, 가운데 다이얼은 축제의 시간이에요. 휴대폰을 켜고 앱을 뒤질 필요 없이, 뒷면의 다이얼을 돌리는 것만으로 보고 싶은 프로그램을 고르고 하루 일정을 맞출 수 있어요.</p>
+        <ol class="pg-feat">
+          <li><span>01</span><div><b>돌려서 고르기</b><p>실버 다이얼을 돌리면 아이콘 불빛이 한 칸씩 옮겨 가며 프로그램이 선택돼요.</p></div></li>
+          <li><span>02</span><div><b>시간 바로 확인</b><p>유리판이 그 프로그램의 시작 시간으로 움직여, 숫자를 크게 비춰 보여줘요.</p></div></li>
+          <li><span>03</span><div><b>일정으로 정리</b><p>고른 프로그램은 시간 순서대로 '선택한 일정'에 정리돼요. 겹치는 시간도 한눈에 보여요.</p></div></li>
+          <li><span>04</span><div><b>언제든 다시 조정</b><p>마음이 바뀌면 다이얼을 다시 돌려 다른 프로그램으로 바꾸면 돼요.</p></div></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -213,7 +243,7 @@
   <!-- 4-1. 축제장 걷기 (1인칭 + 다이얼로 일정 담기) -->
   <section class="block" id="festival">
     <div class="sec-head reveal">
-      <div><div class="no">04 — FESTIVAL WALK</div><h2>다이얼로 일정을 담으며<br>축제를 걸어보세요.</h2></div>
+      <div><div class="no">03 — FESTIVAL WALK</div><h2>다이얼로 일정을 담으며<br>축제를 걸어보세요.</h2></div>
       <p>손에 든 휴대폰 뒷면의 다이얼을 돌려 프로그램을 고르고, 일정에 담아보세요. 담은 구역 위로는 빛기둥이 솟아 길을 안내하고, 도착하면 체크돼요.</p>
     </div>
     <div class="fest reveal" id="festStage" tabindex="-1">
@@ -274,6 +304,262 @@
     </div>
   </section>
 
+  <!-- 3. 도면 (치수) -->
+  <section class="block" id="views">
+    <div class="sec-head reveal">
+      <div><div class="no">04 — DIMENSIONS</div><h2>손바닥 위의<br>49.2mm.</h2></div>
+      <p>휴대폰 뒷면에 붙이는 지름 49.2mm, 두께 8.9mm의 원형 오브제. 세 개의 층이 겹쳐진 구조와 크기를 도면으로 정리했습니다.</p>
+    </div>
+    <div class="dims reveal">
+      <figure class="dw">
+        <figcaption><b>TOP VIEW</b><span>위</span></figcaption>
+        <svg viewBox="-95 45 710 540" role="img" aria-label="윗면 도면: 전체 지름 49.2mm, 퍼플 다이얼 43.0mm, 아이콘 링 36.6mm, 시계면 22.4mm, 유리판 5.7mm"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
+<circle class="ln" cx="260" cy="250" r="172.2"/>
+<circle class="ln fine" cx="260" cy="250" r="168.0" stroke-dasharray="1.5 2.5"/>
+<circle class="ln acc" cx="260" cy="250" r="150.5"/>
+<circle class="ln" cx="260" cy="250" r="128.1"/>
+<circle class="ln" cx="260" cy="250" r="79.8"/>
+<circle class="ln acc fine" cx="260" cy="250" r="78.4"/>
+<line class="cl" x1="69.79999999999998" y1="250" x2="450.20000000000005" y2="250"/><line class="cl" x1="260" y1="59.79999999999998" x2="260" y2="440.20000000000005"/>
+<line class="ln fine" x1="260.0" y1="174.4" x2="260.0" y2="182.8"/>
+<line class="ln fine" x1="297.8" y1="184.5" x2="295.7" y2="188.2"/>
+<line class="ln fine" x1="325.5" y1="212.2" x2="321.8" y2="214.3"/>
+<line class="ln fine" x1="335.6" y1="250.0" x2="327.2" y2="250.0"/>
+<line class="ln fine" x1="325.5" y1="287.8" x2="321.8" y2="285.7"/>
+<line class="ln fine" x1="297.8" y1="315.5" x2="295.7" y2="311.8"/>
+<line class="ln fine" x1="260.0" y1="325.6" x2="260.0" y2="317.2"/>
+<line class="ln fine" x1="222.2" y1="315.5" x2="224.3" y2="311.8"/>
+<line class="ln fine" x1="194.5" y1="287.8" x2="198.2" y2="285.7"/>
+<line class="ln fine" x1="184.4" y1="250.0" x2="192.8" y2="250.0"/>
+<line class="ln fine" x1="194.5" y1="212.2" x2="198.2" y2="214.3"/>
+<line class="ln fine" x1="222.2" y1="184.5" x2="224.3" y2="188.2"/>
+<use href="#i-music" class="ic" x="247.0" y="133.1" width="26" height="26"/>
+<use href="#i-people" class="ic" x="320.5" y="163.5" width="26" height="26"/>
+<use href="#i-sound" class="ic" x="350.9" y="237.0" width="26" height="26"/>
+<use href="#i-spark" class="ic" x="320.5" y="310.5" width="26" height="26"/>
+<use href="#i-flag" class="ic" x="247.0" y="340.9" width="26" height="26"/>
+<use href="#i-bag" class="ic" x="173.5" y="310.5" width="26" height="26"/>
+<use href="#i-food" class="ic" x="143.1" y="237.0" width="26" height="26"/>
+<use href="#i-shirt" class="ic" x="173.5" y="163.5" width="26" height="26"/>
+<circle class="ln acc" cx="316.0" cy="250" r="19.9"/>
+<line class="ex" x1="87.8" y1="256.0" x2="87.8" y2="454.2"/>
+<line class="ex" x1="432.2" y1="256.0" x2="432.2" y2="454.2"/>
+<line class="dl" x1="87.8" y1="448.2" x2="432.2" y2="448.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text class="dt" x="260.0" y="443.2" text-anchor="middle">Ø49.2</text>
+<line class="ex" x1="109.5" y1="256.0" x2="109.5" y2="478.2"/>
+<line class="ex" x1="410.5" y1="256.0" x2="410.5" y2="478.2"/>
+<line class="dl" x1="109.5" y1="472.2" x2="410.5" y2="472.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text class="dt" x="260.0" y="467.2" text-anchor="middle">Ø43.0</text>
+<line class="ex" x1="131.9" y1="256.0" x2="131.9" y2="502.2"/>
+<line class="ex" x1="388.1" y1="256.0" x2="388.1" y2="502.2"/>
+<line class="dl" x1="131.9" y1="496.2" x2="388.1" y2="496.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text class="dt" x="260.0" y="491.2" text-anchor="middle">Ø36.6</text>
+<line class="ex" x1="181.6" y1="244.0" x2="181.6" y2="47.8"/>
+<line class="ex" x1="338.4" y1="244.0" x2="338.4" y2="47.8"/>
+<line class="dl" x1="181.6" y1="53.8" x2="338.4" y2="53.8" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text class="dt" x="260.0" y="47.8" text-anchor="middle">Ø22.4</text>
+<polyline class="ld" points="330.0,236.0 458.2,143.2 518.2,143.2"/>
+<circle class="dot" cx="330.0" cy="236.0" r="2.2"/>
+<text class="dt" x="460.2" y="137.2" text-anchor="start">유리판 Ø5.7</text>
+<polyline class="ld" points="176.5,168.5 61.8,143.2 -8.2,143.2"/>
+<circle class="dot" cx="176.5" cy="168.5" r="2.2"/>
+<text class="dt" x="59.8" y="137.2" text-anchor="end">아이콘 링 · 8개</text>
+        </svg>
+      </figure>
+      <div class="dw-side">
+        <figure class="dw">
+          <figcaption><b>FRONT VIEW</b><span>정면</span></figcaption>
+          <svg viewBox="-50 98 610 146" role="img" aria-label="정면 도면: 전체 두께 8.9mm, 베이스 3.5mm, 퍼플 다이얼 3.8mm, 아이콘 링 1.6mm"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
+<line class="gl" x1="10" y1="190" x2="510" y2="190"/>
+<rect class="ln fill-base" x="87.8" y="165.5" width="344.4" height="24.5" rx="2"/>
+<rect class="ln acc fill-purple" x="109.5" y="138.9" width="301.0" height="26.6" rx="2"/>
+<rect class="ln fill-plate" x="131.9" y="127.7" width="256.2" height="11.2" rx="2"/>
+<line class="kn" x1="89.4" y1="167.5" x2="89.4" y2="188.0"/>
+<line class="kn" x1="93.8" y1="167.5" x2="93.8" y2="188.0"/>
+<line class="kn" x1="98.1" y1="167.5" x2="98.1" y2="188.0"/>
+<line class="kn" x1="102.5" y1="167.5" x2="102.5" y2="188.0"/>
+<line class="kn" x1="106.9" y1="167.5" x2="106.9" y2="188.0"/>
+<line class="kn" x1="111.2" y1="167.5" x2="111.2" y2="188.0"/>
+<line class="kn" x1="115.6" y1="167.5" x2="115.6" y2="188.0"/>
+<line class="kn" x1="120.0" y1="167.5" x2="120.0" y2="188.0"/>
+<line class="kn" x1="124.4" y1="167.5" x2="124.4" y2="188.0"/>
+<line class="kn" x1="128.8" y1="167.5" x2="128.8" y2="188.0"/>
+<line class="kn" x1="133.1" y1="167.5" x2="133.1" y2="188.0"/>
+<line class="kn" x1="137.5" y1="167.5" x2="137.5" y2="188.0"/>
+<line class="kn" x1="141.9" y1="167.5" x2="141.9" y2="188.0"/>
+<line class="kn" x1="146.3" y1="167.5" x2="146.3" y2="188.0"/>
+<line class="kn" x1="150.6" y1="167.5" x2="150.6" y2="188.0"/>
+<line class="kn" x1="155.0" y1="167.5" x2="155.0" y2="188.0"/>
+<line class="kn" x1="159.4" y1="167.5" x2="159.4" y2="188.0"/>
+<line class="kn" x1="163.8" y1="167.5" x2="163.8" y2="188.0"/>
+<line class="kn" x1="168.1" y1="167.5" x2="168.1" y2="188.0"/>
+<line class="kn" x1="172.5" y1="167.5" x2="172.5" y2="188.0"/>
+<line class="kn" x1="176.9" y1="167.5" x2="176.9" y2="188.0"/>
+<line class="kn" x1="181.2" y1="167.5" x2="181.2" y2="188.0"/>
+<line class="kn" x1="185.6" y1="167.5" x2="185.6" y2="188.0"/>
+<line class="kn" x1="190.0" y1="167.5" x2="190.0" y2="188.0"/>
+<line class="kn" x1="194.4" y1="167.5" x2="194.4" y2="188.0"/>
+<line class="kn" x1="198.8" y1="167.5" x2="198.8" y2="188.0"/>
+<line class="kn" x1="203.1" y1="167.5" x2="203.1" y2="188.0"/>
+<line class="kn" x1="207.5" y1="167.5" x2="207.5" y2="188.0"/>
+<line class="kn" x1="211.9" y1="167.5" x2="211.9" y2="188.0"/>
+<line class="kn" x1="216.2" y1="167.5" x2="216.2" y2="188.0"/>
+<line class="kn" x1="220.6" y1="167.5" x2="220.6" y2="188.0"/>
+<line class="kn" x1="225.0" y1="167.5" x2="225.0" y2="188.0"/>
+<line class="kn" x1="229.4" y1="167.5" x2="229.4" y2="188.0"/>
+<line class="kn" x1="233.8" y1="167.5" x2="233.8" y2="188.0"/>
+<line class="kn" x1="238.1" y1="167.5" x2="238.1" y2="188.0"/>
+<line class="kn" x1="242.5" y1="167.5" x2="242.5" y2="188.0"/>
+<line class="kn" x1="246.9" y1="167.5" x2="246.9" y2="188.0"/>
+<line class="kn" x1="251.2" y1="167.5" x2="251.2" y2="188.0"/>
+<line class="kn" x1="255.6" y1="167.5" x2="255.6" y2="188.0"/>
+<line class="kn" x1="260.0" y1="167.5" x2="260.0" y2="188.0"/>
+<line class="kn" x1="264.4" y1="167.5" x2="264.4" y2="188.0"/>
+<line class="kn" x1="268.8" y1="167.5" x2="268.8" y2="188.0"/>
+<line class="kn" x1="273.1" y1="167.5" x2="273.1" y2="188.0"/>
+<line class="kn" x1="277.5" y1="167.5" x2="277.5" y2="188.0"/>
+<line class="kn" x1="281.9" y1="167.5" x2="281.9" y2="188.0"/>
+<line class="kn" x1="286.2" y1="167.5" x2="286.2" y2="188.0"/>
+<line class="kn" x1="290.6" y1="167.5" x2="290.6" y2="188.0"/>
+<line class="kn" x1="295.0" y1="167.5" x2="295.0" y2="188.0"/>
+<line class="kn" x1="299.4" y1="167.5" x2="299.4" y2="188.0"/>
+<line class="kn" x1="303.8" y1="167.5" x2="303.8" y2="188.0"/>
+<line class="kn" x1="308.1" y1="167.5" x2="308.1" y2="188.0"/>
+<line class="kn" x1="312.5" y1="167.5" x2="312.5" y2="188.0"/>
+<line class="kn" x1="316.9" y1="167.5" x2="316.9" y2="188.0"/>
+<line class="kn" x1="321.2" y1="167.5" x2="321.2" y2="188.0"/>
+<line class="kn" x1="325.6" y1="167.5" x2="325.6" y2="188.0"/>
+<line class="kn" x1="330.0" y1="167.5" x2="330.0" y2="188.0"/>
+<line class="kn" x1="334.4" y1="167.5" x2="334.4" y2="188.0"/>
+<line class="kn" x1="338.8" y1="167.5" x2="338.8" y2="188.0"/>
+<line class="kn" x1="343.1" y1="167.5" x2="343.1" y2="188.0"/>
+<line class="kn" x1="347.5" y1="167.5" x2="347.5" y2="188.0"/>
+<line class="kn" x1="351.9" y1="167.5" x2="351.9" y2="188.0"/>
+<line class="kn" x1="356.2" y1="167.5" x2="356.2" y2="188.0"/>
+<line class="kn" x1="360.6" y1="167.5" x2="360.6" y2="188.0"/>
+<line class="kn" x1="365.0" y1="167.5" x2="365.0" y2="188.0"/>
+<line class="kn" x1="369.4" y1="167.5" x2="369.4" y2="188.0"/>
+<line class="kn" x1="373.8" y1="167.5" x2="373.8" y2="188.0"/>
+<line class="kn" x1="378.1" y1="167.5" x2="378.1" y2="188.0"/>
+<line class="kn" x1="382.5" y1="167.5" x2="382.5" y2="188.0"/>
+<line class="kn" x1="386.9" y1="167.5" x2="386.9" y2="188.0"/>
+<line class="kn" x1="391.2" y1="167.5" x2="391.2" y2="188.0"/>
+<line class="kn" x1="395.6" y1="167.5" x2="395.6" y2="188.0"/>
+<line class="kn" x1="400.0" y1="167.5" x2="400.0" y2="188.0"/>
+<line class="kn" x1="404.4" y1="167.5" x2="404.4" y2="188.0"/>
+<line class="kn" x1="408.8" y1="167.5" x2="408.8" y2="188.0"/>
+<line class="kn" x1="413.1" y1="167.5" x2="413.1" y2="188.0"/>
+<line class="kn" x1="417.5" y1="167.5" x2="417.5" y2="188.0"/>
+<line class="kn" x1="421.9" y1="167.5" x2="421.9" y2="188.0"/>
+<line class="kn" x1="426.2" y1="167.5" x2="426.2" y2="188.0"/>
+<line class="kn" x1="430.6" y1="167.5" x2="430.6" y2="188.0"/>
+<line class="kn" x1="111.2" y1="140.9" x2="111.2" y2="163.5"/>
+<line class="kn" x1="115.6" y1="140.9" x2="115.6" y2="163.5"/>
+<line class="kn" x1="120.0" y1="140.9" x2="120.0" y2="163.5"/>
+<line class="kn" x1="124.4" y1="140.9" x2="124.4" y2="163.5"/>
+<line class="kn" x1="128.8" y1="140.9" x2="128.8" y2="163.5"/>
+<line class="kn" x1="133.1" y1="140.9" x2="133.1" y2="163.5"/>
+<line class="kn" x1="137.5" y1="140.9" x2="137.5" y2="163.5"/>
+<line class="kn" x1="141.9" y1="140.9" x2="141.9" y2="163.5"/>
+<line class="kn" x1="146.2" y1="140.9" x2="146.2" y2="163.5"/>
+<line class="kn" x1="150.6" y1="140.9" x2="150.6" y2="163.5"/>
+<line class="kn" x1="155.0" y1="140.9" x2="155.0" y2="163.5"/>
+<line class="kn" x1="159.4" y1="140.9" x2="159.4" y2="163.5"/>
+<line class="kn" x1="163.8" y1="140.9" x2="163.8" y2="163.5"/>
+<line class="kn" x1="168.1" y1="140.9" x2="168.1" y2="163.5"/>
+<line class="kn" x1="172.5" y1="140.9" x2="172.5" y2="163.5"/>
+<line class="kn" x1="176.9" y1="140.9" x2="176.9" y2="163.5"/>
+<line class="kn" x1="181.2" y1="140.9" x2="181.2" y2="163.5"/>
+<line class="kn" x1="185.6" y1="140.9" x2="185.6" y2="163.5"/>
+<line class="kn" x1="190.0" y1="140.9" x2="190.0" y2="163.5"/>
+<line class="kn" x1="194.4" y1="140.9" x2="194.4" y2="163.5"/>
+<line class="kn" x1="198.8" y1="140.9" x2="198.8" y2="163.5"/>
+<line class="kn" x1="203.1" y1="140.9" x2="203.1" y2="163.5"/>
+<line class="kn" x1="207.5" y1="140.9" x2="207.5" y2="163.5"/>
+<line class="kn" x1="211.9" y1="140.9" x2="211.9" y2="163.5"/>
+<line class="kn" x1="216.2" y1="140.9" x2="216.2" y2="163.5"/>
+<line class="kn" x1="220.6" y1="140.9" x2="220.6" y2="163.5"/>
+<line class="kn" x1="225.0" y1="140.9" x2="225.0" y2="163.5"/>
+<line class="kn" x1="229.4" y1="140.9" x2="229.4" y2="163.5"/>
+<line class="kn" x1="233.8" y1="140.9" x2="233.8" y2="163.5"/>
+<line class="kn" x1="238.1" y1="140.9" x2="238.1" y2="163.5"/>
+<line class="kn" x1="242.5" y1="140.9" x2="242.5" y2="163.5"/>
+<line class="kn" x1="246.9" y1="140.9" x2="246.9" y2="163.5"/>
+<line class="kn" x1="251.2" y1="140.9" x2="251.2" y2="163.5"/>
+<line class="kn" x1="255.6" y1="140.9" x2="255.6" y2="163.5"/>
+<line class="kn" x1="260.0" y1="140.9" x2="260.0" y2="163.5"/>
+<line class="kn" x1="264.4" y1="140.9" x2="264.4" y2="163.5"/>
+<line class="kn" x1="268.8" y1="140.9" x2="268.8" y2="163.5"/>
+<line class="kn" x1="273.1" y1="140.9" x2="273.1" y2="163.5"/>
+<line class="kn" x1="277.5" y1="140.9" x2="277.5" y2="163.5"/>
+<line class="kn" x1="281.9" y1="140.9" x2="281.9" y2="163.5"/>
+<line class="kn" x1="286.2" y1="140.9" x2="286.2" y2="163.5"/>
+<line class="kn" x1="290.6" y1="140.9" x2="290.6" y2="163.5"/>
+<line class="kn" x1="295.0" y1="140.9" x2="295.0" y2="163.5"/>
+<line class="kn" x1="299.4" y1="140.9" x2="299.4" y2="163.5"/>
+<line class="kn" x1="303.8" y1="140.9" x2="303.8" y2="163.5"/>
+<line class="kn" x1="308.1" y1="140.9" x2="308.1" y2="163.5"/>
+<line class="kn" x1="312.5" y1="140.9" x2="312.5" y2="163.5"/>
+<line class="kn" x1="316.9" y1="140.9" x2="316.9" y2="163.5"/>
+<line class="kn" x1="321.2" y1="140.9" x2="321.2" y2="163.5"/>
+<line class="kn" x1="325.6" y1="140.9" x2="325.6" y2="163.5"/>
+<line class="kn" x1="330.0" y1="140.9" x2="330.0" y2="163.5"/>
+<line class="kn" x1="334.4" y1="140.9" x2="334.4" y2="163.5"/>
+<line class="kn" x1="338.8" y1="140.9" x2="338.8" y2="163.5"/>
+<line class="kn" x1="343.1" y1="140.9" x2="343.1" y2="163.5"/>
+<line class="kn" x1="347.5" y1="140.9" x2="347.5" y2="163.5"/>
+<line class="kn" x1="351.9" y1="140.9" x2="351.9" y2="163.5"/>
+<line class="kn" x1="356.2" y1="140.9" x2="356.2" y2="163.5"/>
+<line class="kn" x1="360.6" y1="140.9" x2="360.6" y2="163.5"/>
+<line class="kn" x1="365.0" y1="140.9" x2="365.0" y2="163.5"/>
+<line class="kn" x1="369.4" y1="140.9" x2="369.4" y2="163.5"/>
+<line class="kn" x1="373.8" y1="140.9" x2="373.8" y2="163.5"/>
+<line class="kn" x1="378.1" y1="140.9" x2="378.1" y2="163.5"/>
+<line class="kn" x1="382.5" y1="140.9" x2="382.5" y2="163.5"/>
+<line class="kn" x1="386.9" y1="140.9" x2="386.9" y2="163.5"/>
+<line class="kn" x1="391.2" y1="140.9" x2="391.2" y2="163.5"/>
+<line class="kn" x1="395.6" y1="140.9" x2="395.6" y2="163.5"/>
+<line class="kn" x1="400.0" y1="140.9" x2="400.0" y2="163.5"/>
+<line class="kn" x1="404.4" y1="140.9" x2="404.4" y2="163.5"/>
+<line class="kn" x1="408.8" y1="140.9" x2="408.8" y2="163.5"/>
+<path class="ln acc" d="M296.1 127.7 q 19.9 -10 39.9 0"/>
+<line class="cl" x1="260" y1="97.70000000000002" x2="260" y2="210"/>
+<line class="ex" x1="392.1" y1="127.7" x2="512.2" y2="127.7"/>
+<line class="ex" x1="436.2" y1="190.0" x2="512.2" y2="190.0"/>
+<line class="dl" x1="506.2" y1="127.7" x2="506.2" y2="190.0" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text class="dt" x="518.2" y="163.9">8.9</text>
+<line class="ex" x1="436.2" y1="165.5" x2="468.2" y2="165.5"/>
+<line class="dl sm" x1="462.2" y1="165.5" x2="462.2" y2="190.0" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text class="dt sm" x="454.2" y="181.8" text-anchor="end">3.5</text>
+<line class="ex" x1="414.5" y1="138.9" x2="468.2" y2="138.9"/>
+<line class="dl sm" x1="462.2" y1="138.9" x2="462.2" y2="165.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text class="dt sm" x="454.2" y="156.2" text-anchor="end">3.8</text>
+<line class="ex" x1="392.1" y1="127.7" x2="468.2" y2="127.7"/>
+<line class="dl sm" x1="462.2" y1="127.7" x2="462.2" y2="138.9" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text class="dt sm" x="454.2" y="137.3" text-anchor="end">1.6</text>
+<line class="ld" x1="139.9" y1="133.3" x2="57.8" y2="133.3"/>
+<text class="dt" x="51.8" y="137.3" text-anchor="end">실버 아이콘 링</text>
+<line class="ld" x1="117.5" y1="152.2" x2="57.8" y2="152.2"/>
+<text class="dt" x="51.8" y="156.2" text-anchor="end">퍼플 다이얼</text>
+<line class="ld" x1="95.8" y1="177.8" x2="57.8" y2="177.8"/>
+<text class="dt" x="51.8" y="181.8" text-anchor="end">실버 베이스</text>
+<line class="ex" x1="87.8" y1="194.0" x2="87.8" y2="232.0"/>
+<line class="ex" x1="432.2" y1="194.0" x2="432.2" y2="232.0"/>
+<line class="dl" x1="87.8" y1="226.0" x2="432.2" y2="226.0" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text class="dt" x="260.0" y="220.0" text-anchor="middle">49.2</text>
+          </svg>
+        </figure>
+        <dl class="spec">
+          <div><dt>전체 크기</dt><dd>Ø49.2 × 8.9 mm</dd></div>
+          <div><dt>구성</dt><dd>실버 베이스 · 퍼플 다이얼 · 실버 아이콘 링</dd></div>
+          <div><dt>회전부</dt><dd>퍼플 다이얼(유리판) · 실버 아이콘 링</dd></div>
+          <div><dt>표시</dt><dd>아이콘 8개 · 시계면 12시간 · 유리판 Ø5.7</dd></div>
+          <div><dt>색상</dt><dd><i class="sw p"></i>Deep purple <i class="sw s"></i>Silver</dd></div>
+        </dl>
+        <p class="dw-note">단위 mm · 3D 모델 기준 실측값</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -285,6 +571,259 @@
 
 <p id="error" hidden>3D 화면을 불러오지 못했어요. Chrome 또는 Edge에서 열고 <button id="reload">다시 시도</button>해 주세요.</p>
 
+<script>
+/* GANGNAM OBJECT — 사이트 진입 연출
+   1) 빛 라인으로 그린 축제장(큰 동선 · 건물 · 무대 · 부스)이 그려지고
+   2) 각 프로그램 구역에서 빛이 동선을 따라 출발해
+   3) 가운데 원으로 모여 은빛 링·보라 다이얼이 되고, 축제 첫 순간(10.03 16:00)에 맞춰짐
+   3D 오브제를 다 불러오면 다이얼이 화면 가득 열리며 사이트로 들어갑니다. */
+(function(){
+  var intro=document.getElementById('intro');
+  if(!intro)return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root=document.documentElement;
+  root.classList.add('intro-lock');
+  try{history.scrollRestoration='manual'}catch(e){}
+  window.scrollTo(0,0);
+
+  var NS='http://www.w3.org/2000/svg';
+  var dialBox=intro.querySelector('.intro-dial');
+  var ring=document.getElementById('introRing'),ticks=document.getElementById('introTicks');
+  var inner=document.getElementById('introInner'),flow=document.getElementById('introFlow');
+
+  // 사이트 일정과 같은 순서 (은빛 링 위 시계방향 0°,60°,…) · kind = 구역 건물 모양
+  var PROG=[
+    {id:'i-flag', name:'그랜드 퍼레이드',     t:'10.03 금 16:00',kind:'gate'},
+    {id:'i-music',name:'패밀리 콘서트',       t:'10.03 금 19:00',kind:'stage'},
+    {id:'i-sound',name:'EDM 파티',            t:'10.03 금 21:30',kind:'tower'},
+    {id:'i-shirt',name:'패션 · 뷰티 페스타',  t:'10.04 토 13:00',kind:'tent'},
+    {id:'i-food', name:'글로벌 푸드 경연대회',t:'10.04 토 14:00',kind:'booth'},
+    {id:'i-spark',name:'K-POP 콘서트',        t:'10.04 토 18:00',kind:'stage'}
+  ];
+  var R=146,IC=28; // 링 위 아이콘 반지름·크기 (다이얼 SVG 400 기준)
+
+  function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+
+  // ── 다이얼 만들기 ──
+  for(var i=0;i<60;i++){
+    var a=i*6*Math.PI/180,r1=188,r2=i%5?180:172;
+    var l=el('line',{x1:200+Math.sin(a)*r1,y1:200-Math.cos(a)*r1,x2:200+Math.sin(a)*r2,y2:200-Math.cos(a)*r2},ticks);
+    if(!(i%5))l.setAttribute('class','major');
+    l.style.transitionDelay=(i*12)+'ms';
+  }
+  var svgIcons=PROG.map(function(p,k){
+    var rad=k*60*Math.PI/180;
+    var g=el('g',{'class':'intro-ic on',transform:'translate('+(200+Math.sin(rad)*R)+' '+(200-Math.cos(rad)*R)+')'},ring);
+    el('use',{href:'#'+p.id,x:-IC/2,y:-IC/2,width:IC,height:IC},g);
+    return g;
+  });
+  for(var h=0;h<24;h++){
+    var b=h*15*Math.PI/180,q=h%6?94:88;
+    el('line',{x1:200+Math.sin(b)*100,y1:200-Math.cos(b)*100,x2:200+Math.sin(b)*q,y2:200-Math.cos(b)*q},inner);
+    if(!(h%3)){
+      var x=200+Math.sin(b)*78,y=200-Math.cos(b)*78;
+      el('text',{'class':'intro-hr',x:x,y:y,transform:'rotate('+(h*15)+' '+x+' '+y+')'},inner).textContent=h;
+    }
+  }
+
+  // ── 빛 라인 축제장 (화면 픽셀 좌표) ──
+  var W=innerWidth,H=innerHeight,box=dialBox.getBoundingClientRect(),s=box.width/400;
+  var C={x:box.left+box.width/2,y:box.top+box.height/2},RR=R*s,ICS=IC*s;
+  var small=W<640;
+  flow.setAttribute('viewBox','0 0 '+W+' '+H);
+  var defs=el('defs',{},flow);
+  var f=el('filter',{id:'ifGlow',x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);
+  el('feGaussianBlur',{stdDeviation:'3',result:'b'},f);
+  var m=el('feMerge',{},f);el('feMergeNode',{'in':'b'},m);el('feMergeNode',{'in':'SourceGraphic'},m);
+
+  var gCity=el('g',{'class':'if-city'},flow);
+  var gNet=el('g',{'class':'if-net'},flow);
+  var gRoute=el('g',{'class':'if-routes'},flow);
+  var gZone=el('g',{'class':'if-zones'},flow);
+  var gIcon=el('g',{'class':'if-icons'},flow);
+
+  // 선 하나를 '그려지는' 빛 라인으로
+  var drawn=0;
+  function line(d,cls,parent,delay){
+    var p=el('path',{d:d,pathLength:1,'class':cls||''},parent||gNet);
+    p.style.transitionDelay=(delay!=null?delay:(drawn++%14)*60)+'ms';
+    return p;
+  }
+
+  // 1) 바닥 스카이라인 — 강남 빌딩 실루엣 (창문 점선 포함)
+  (function(){
+    var x=-10,base=H+2,seed=7;
+    function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+    var maxH=Math.min(H*.30,230),k=0;
+    while(x<W+20){
+      var bw=28+rnd()*58,bh=maxH*(.25+rnd()*.75);
+      // 가운데 다이얼 뒤는 낮게
+      var dx=Math.abs(x+bw/2-C.x)/W;if(dx<.18)bh*=.45;
+      var top=base-bh,d='M'+x+' '+base+'V'+top;
+      if(rnd()<.3){d+='l'+(bw/2)+' -'+(12+rnd()*16)+'l'+(bw/2)+' '+(12+rnd()*16)} // 뾰족 지붕
+      else if(rnd()<.3){d+='h'+(bw*.35)+'v-'+(10+rnd()*30)+'h'+(bw*.3)+'v'+(10+rnd()*30)+'h'+(bw*.35)} // 옥상 탑
+      else d+='h'+bw;
+      d+='V'+base;
+      line(d,'if-bld',gCity,200+k*45);
+      // 창문 줄
+      if(bh>60&&bw>36){
+        for(var wy=top+16;wy<base-14;wy+=16){
+          line('M'+(x+7)+' '+wy+'H'+(x+bw-7),'if-win',gCity,700+k*45);
+        }
+      }
+      x+=bw+4+rnd()*10;k++;
+    }
+  })();
+
+  // 2) 구역 위치 — 다이얼을 둘러싼 타원 위, 링 각도보다 50° 앞에서 출발(시계방향으로 감기며 들어옴)
+  var rx=Math.min(W*.40,W/2-(small?62:110)),ry=Math.min(H*.36,H/2-(small?90:80));
+  rx=Math.max(rx,RR+60);ry=Math.max(ry,RR+50);
+  var zones=PROG.map(function(p,k){
+    var a=(k*60-50)*Math.PI/180;
+    return {x:C.x+Math.sin(a)*rx,y:C.y-Math.cos(a)*ry,a:a};
+  });
+
+  // 3) 큰 동선 — 구역을 잇는 순환 산책로 (Catmull-Rom 곡선, 두 겹)
+  function loop(pts,scale){
+    var P=pts.map(function(z){return {x:C.x+(z.x-C.x)*scale,y:C.y+(z.y-C.y)*scale}}),n=P.length,d='M'+P[0].x+' '+P[0].y;
+    for(var i=0;i<n;i++){
+      var p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];
+      d+='C'+(p1.x+(p2.x-p0.x)/6)+' '+(p1.y+(p2.y-p0.y)/6)+' '+(p2.x-(p3.x-p1.x)/6)+' '+(p2.y-(p3.y-p1.y)/6)+' '+p2.x+' '+p2.y;
+    }
+    return d;
+  }
+  line(loop(zones,1),'if-main',gNet,100);
+  line(loop(zones,1.07),'if-sub',gNet,300);
+  line(loop(zones,.62),'if-sub',gNet,500);
+  // 바깥으로 뻗는 진입로
+  zones.forEach(function(z,k){
+    var ox=Math.sin(z.a),oy=-Math.cos(z.a),L=Math.max(W,H);
+    line('M'+z.x+' '+z.y+'Q'+(z.x+ox*L*.25+oy*60)+' '+(z.y+oy*L*.25-ox*60)+' '+(z.x+ox*L*.7)+' '+(z.y+oy*L*.7),'if-sub',gNet,350+k*80);
+  });
+
+  // 4) 구역 건물 (게이트 · 무대 · 타워 · 텐트 · 부스) + 노드 + 이름
+  function building(kind,x,y,sz){
+    var w=sz,hh=sz*.8,L=x-w/2,B=y-6;
+    switch(kind){
+      case 'gate':  return 'M'+L+' '+B+'V'+(B-hh)+'H'+(L+w)+'V'+B+'M'+(L+w*.2)+' '+B+'V'+(B-hh*.62)+'Q'+x+' '+(B-hh*.95)+' '+(L+w*.8)+' '+(B-hh*.62)+'V'+B+'M'+(L-4)+' '+(B-hh)+'H'+(L+w+4);
+      case 'stage': return 'M'+(L-6)+' '+B+'H'+(L+w+6)+'M'+L+' '+B+'V'+(B-hh*.55)+'M'+(L+w)+' '+B+'V'+(B-hh*.55)+'M'+(L-6)+' '+(B-hh*.55)+'Q'+x+' '+(B-hh*1.35)+' '+(L+w+6)+' '+(B-hh*.55)+'M'+(L+w*.18)+' '+(B-hh*.3)+'H'+(L+w*.82);
+      case 'tower': return 'M'+(x-w*.18)+' '+B+'V'+(B-hh*1.2)+'H'+(x+w*.18)+'V'+B+'M'+(x-w*.18)+' '+(B-hh*.8)+'H'+(x+w*.18)+'M'+(x-w*.18)+' '+(B-hh*.4)+'H'+(x+w*.18)+'M'+(x-w*.5)+' '+B+'L'+(x-w*.18)+' '+(B-hh*.5)+'M'+(x+w*.5)+' '+B+'L'+(x+w*.18)+' '+(B-hh*.5);
+      case 'tent':  return 'M'+L+' '+B+'L'+x+' '+(B-hh)+'L'+(L+w)+' '+B+'Z'+'M'+x+' '+(B-hh)+'V'+(B-hh-8)+'M'+(x-5)+' '+B+'L'+x+' '+(B-hh*.45)+'L'+(x+5)+' '+B;
+      default:      return 'M'+L+' '+B+'V'+(B-hh*.6)+'H'+(L+w)+'V'+B+'M'+(L-4)+' '+(B-hh*.6)+'L'+(L+w*.1)+' '+(B-hh*.95)+'H'+(L+w*.9)+'L'+(L+w+4)+' '+(B-hh*.6)+'M'+(L+w*.2)+' '+(B-hh*.6)+'V'+B+'M'+(L+w*.8)+' '+(B-hh*.6)+'V'+B;
+    }
+  }
+  var zoneEls=zones.map(function(z,k){
+    var g=el('g',{'class':'if-zone'},gZone);g.style.setProperty('--d',(600+k*120)+'ms');
+    var sz=small?30:42;
+    line(building(PROG[k].kind,z.x,z.y,sz),'if-bldz',g,600+k*120);
+    el('circle',{cx:z.x,cy:z.y,r:9,'class':'if-pulse'},g);
+    el('circle',{cx:z.x,cy:z.y,r:3,'class':'if-dot'},g);
+    var right=z.x>=C.x,lab=el('g',{'class':'if-label'},g);
+    if(small){ // 좁은 화면: 건물 아래 가운데 정렬
+      var lx=Math.max(58,Math.min(W-58,z.x));
+      el('text',{x:lx,y:z.y+20,'text-anchor':'middle','class':'if-name'},lab).textContent=PROG[k].name;
+      el('text',{x:lx,y:z.y+33,'text-anchor':'middle','class':'if-time'},lab).textContent=PROG[k].t;
+    }else{
+      var tx=z.x+(right?1:-1)*(sz*.5+12);
+      el('text',{x:tx,y:z.y-6,'text-anchor':right?'start':'end','class':'if-name'},lab).textContent=PROG[k].name;
+      el('text',{x:tx,y:z.y+10,'text-anchor':right?'start':'end','class':'if-time'},lab).textContent=PROG[k].t;
+    }
+    return g;
+  });
+
+  // 5) 각 구역 → 링 위 자리로 들어오는 동선 (시계방향 나선)
+  var routes=zones.map(function(z,k){
+    var a=k*60*Math.PI/180,tx=C.x+Math.sin(a)*RR,ty=C.y-Math.cos(a)*RR;
+    var tanx=Math.cos(a),tany=Math.sin(a),radx=Math.sin(a),rady=-Math.cos(a);
+    var c1x=z.x+(C.x-z.x)*.15+tanx*RR*.9,c1y=z.y+(C.y-z.y)*.15+tany*RR*.9;
+    var c2x=tx-tanx*RR*1.1+radx*RR*.35,c2y=ty-tany*RR*1.1+rady*RR*.35;
+    var d='M'+z.x+' '+z.y+'C'+c1x+' '+c1y+' '+c2x+' '+c2y+' '+tx+' '+ty;
+    var trail=el('path',{d:d,pathLength:1,'class':'if-trail'},gRoute);
+    var comet=el('path',{d:d,pathLength:1,'class':'if-comet'},gRoute);
+    var ic=el('g',{'class':'if-ic'},gIcon);
+    el('use',{href:'#'+PROG[k].id,x:-ICS/2,y:-ICS/2,width:ICS,height:ICS},ic);
+    ic.setAttribute('transform','translate('+z.x+' '+z.y+') scale(.8)');
+    return {trail:trail,comet:comet,ic:ic,len:trail.getTotalLength(),zone:zoneEls[k],tx:tx,ty:ty};
+  });
+
+  // ── 진행 ──
+  var done=false,ready=false,formed=false,loaded=false,queued=false;
+  var MAX=12000;
+  var story=document.getElementById('story-model');
+  function markLoaded(){loaded=true;maybeReady()}
+  if(story){
+    story.addEventListener('load',markLoaded,{once:true});
+    story.addEventListener('error',markLoaded,{once:true});
+  }else loaded=true;
+  if(story&&story.loaded)loaded=true;
+  setTimeout(function(){if(!loaded)markLoaded()},12000); // 느린 환경에서도 입장 가능하도록
+  setTimeout(markLoaded,MAX);
+
+  var T=reduce?{map:0,route:0,trace:0,dial:0,set:0}:{map:150,route:2500,trace:4250,dial:4900,set:5700};
+  var ROUTE_MS=1500,STAGGER=140;
+  function at(ms,fn){setTimeout(function(){if(!done)fn()},ms)}
+
+  // 1) 축제장이 빛 라인으로 그려짐
+  at(T.map,function(){intro.classList.add('p-map')});
+
+  // 2) 빛이 동선을 따라 원으로 모임
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  at(T.route,function(){
+    intro.classList.add('p-route');
+    if(reduce){routes.forEach(function(r){r.ic.setAttribute('transform','translate('+r.tx+' '+r.ty+')')});return}
+    var t0=performance.now();
+    (function tick(now){
+      if(done)return;
+      var all=true;
+      routes.forEach(function(r,k){
+        var t=(now-t0-k*STAGGER)/ROUTE_MS;
+        if(t<0){all=false;return}
+        if(t>1)t=1;else all=false;
+        if(t>0&&!r.go){r.go=1;r.zone.classList.add('go')}
+        var p=ease(t),pt=r.trail.getPointAtLength(p*r.len),sc=.8+.2*p;
+        r.ic.setAttribute('transform','translate('+pt.x+' '+pt.y+') scale('+sc+')');
+        r.trail.style.strokeDashoffset=1-p;
+        r.comet.style.strokeDashoffset=.16-p;
+        r.comet.style.opacity=t<1?1:0;
+      });
+      if(!all)requestAnimationFrame(tick);
+    })(t0);
+  });
+
+  // 3) 아이콘을 잇는 원이 그려짐
+  at(T.trace,function(){intro.classList.add('p-trace')});
+  // 4) 원이 다이얼로
+  at(T.dial,function(){intro.classList.add('p-dial')});
+  // 5) 축제 첫 순간(16:00)에 맞춰지며 딸깍 — 퍼레이드만 켜진 상태
+  at(T.set,function(){
+    intro.classList.add('p-set');
+    svgIcons.forEach(function(g,k){if(k)g.classList.remove('on')});
+    if(!reduce){intro.classList.remove('tick');void intro.offsetWidth;intro.classList.add('tick')}
+    formed=true;maybeReady();
+  });
+
+  function maybeReady(){
+    if(ready||!formed||!loaded||done)return;
+    ready=true;intro.classList.add('ready');
+    setTimeout(enter,queued?350:(reduce?200:1800)); // 손대지 않아도 자동 입장
+  }
+  function enter(){
+    if(done)return;done=true;
+    intro.classList.add('open');
+    root.classList.remove('intro-lock');
+    window.scrollTo(0,0);
+    setTimeout(function(){intro.remove();document.dispatchEvent(new Event('intro:done'))},reduce?400:1900);
+  }
+  // 준비된 뒤엔 클릭·스크롤·키로 바로 입장 (그 전에 누르면 준비되는 대로 입장)
+  function userEnter(){if(ready)enter();else queued=true}
+  intro.addEventListener('click',userEnter);
+  intro.addEventListener('wheel',userEnter,{passive:true});
+  intro.addEventListener('touchmove',userEnter,{passive:true});
+  window.addEventListener('keydown',function(e){if(!done&&(ready||e.key==='Escape'))enter()});
+  document.getElementById('introSkip').addEventListener('click',function(e){e.stopPropagation();enter()});
+})();
+
+</script>
 <script src="js/product-01-mv-1.js"></script>
 <script src="js/product-01-mv-2.js"></script>
 <script src="js/product-01-mv-3.js"></script>
@@ -296,5 +835,6 @@
 <script src="js/product-01-mv-5.js"></script>
 <script src="js/product-01-mv-6.js"></script>
 <script src="js/p01-app.js"></script>
+<script>if(/^https?:$/.test(location.protocol)&&"serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>

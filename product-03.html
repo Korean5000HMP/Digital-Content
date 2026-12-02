@@ -197,5 +197,6 @@ cv.addEventListener("pointerdown",function(e){if(T||e.pointerType!=="mouse"||!lx
 ht.textContent="클릭 없이 움직이기만";hw.classList.remove("poke");void hw.offsetWidth;hw.classList.add("poke");
 clearTimeout(tm);tm=setTimeout(function(){ht.textContent=base;hw.classList.remove("poke")},2200)});})();</script>
 <script>(function(){var x=document.querySelector(".lx");if(!x)return;x.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=x.getBoundingClientRect();x.style.setProperty("--mx",(e.clientX-r.left)+"px");x.style.setProperty("--my",(e.clientY-r.top)+"px");x.classList.add("ptr")});x.addEventListener("pointerleave",function(){x.classList.remove("ptr")})})();</script>
+<script>if(/^https?:$/.test(location.protocol)&&"serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
