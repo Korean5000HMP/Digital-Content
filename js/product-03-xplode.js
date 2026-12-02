@@ -2,13 +2,12 @@
 (function () {
   "use strict";
   var sec = document.getElementById("pa-sx"), cv = document.getElementById("xpCv");
-  if (!sec || !cv || !window.ER_GLB_B64) return;
+  if (!sec || !cv) return;
   var gl = cv.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: false });
   if (!gl) { sec.classList.add("nogl"); return; }
 
   // ---------- GLB ----------
-  var s = atob(window.ER_GLB_B64), u8 = new Uint8Array(s.length);
-  for (var i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i);
+  function boot(u8) {
   var dv = new DataView(u8.buffer), jl = dv.getUint32(12, true);
   var J = JSON.parse(new TextDecoder().decode(u8.subarray(20, 20 + jl)));
   var binOff = 20 + jl + 8;
@@ -128,12 +127,20 @@
     if (xa <= 0.995) prims.forEach(function (q) { if (q.g === 0) drawP(q, xa); });
     gl.depthMask(true); gl.disable(gl.BLEND);
     // labels follow their part
-    labels.forEach(function (el, k) {
+    var LP = labels.map(function (el, k) {
       var a = ANCH[k], o = OFF[k], w = [a[0] + o[0] * e, a[1] + o[1] * e, a[2] + o[2] * e];
       var c = [VP[0] * w[0] + VP[4] * w[1] + VP[8] * w[2] + VP[12], VP[1] * w[0] + VP[5] * w[1] + VP[9] * w[2] + VP[13], 0, VP[3] * w[0] + VP[7] * w[1] + VP[11] * w[2] + VP[15]];
       var x = (c[0] / c[3] * 0.5 + 0.5) * W, y = (1 - (c[1] / c[3] * 0.5 + 0.5)) * Hh;
-      el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
-      el.style.opacity = Math.max(0, Math.min(1, (e - 0.55) / 0.35 - k * 0.08)).toFixed(3);
+      var lw = el.offsetWidth; if (x + lw > W - 8) x = Math.max(8, W - 8 - lw);
+      return { el: el, k: k, x: x, y: y, h: el.offsetHeight };
+    });
+    if (W < 600) { // 좁은 화면: 라벨 겹침 방지
+      var srt = LP.slice().sort(function (m, n) { return m.y - n.y; });
+      for (var j = 1; j < srt.length; j++) { var pv = srt[j - 1], cu = srt[j], lim = pv.y + (pv.h + cu.h) / 2 + 6; if (cu.y < lim) cu.y = lim; }
+    }
+    LP.forEach(function (q) {
+      q.el.style.transform = "translate(" + q.x.toFixed(1) + "px," + q.y.toFixed(1) + "px)";
+      q.el.style.opacity = Math.max(0, Math.min(1, (e - 0.55) / 0.35 - q.k * 0.08)).toFixed(3);
     });
   }
   function loop() { if (vis) { draw(); requestAnimationFrame(loop); } }
@@ -141,4 +148,14 @@
   addEventListener("scroll", prog_, { passive: true });
   addEventListener("resize", function () { size_(); prog_(); });
   window.__xp = { set: function (v) { p = v; need = true; draw(); }, view: function (v) { setView(v); } };
+  }
+  // 오프라인(file://)은 내장본, 온라인은 GLB 파일을 구조 섹션 근처에서 불러옴
+  if (window.ER_GLB_B64) {
+    var s = atob(window.ER_GLB_B64), a = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    boot(a);
+  } else {
+    var go = function () { fetch("assets/models/p03-echo-ring.glb").then(function (r) { return r.arrayBuffer(); }).then(function (b) { boot(new Uint8Array(b)); }); };
+    if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "1200px 0px" }); io.observe(sec); } else go();
+  }
 })();
