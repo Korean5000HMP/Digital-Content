@@ -91,6 +91,12 @@
     outColor=vec4(c*a,a);
   }`;
 
+  const PICK_FS = `#version 300 es
+  precision highp float;
+  uniform vec4 uId;
+  out vec4 outColor;
+  void main(){ outColor=uId; }`;
+
   function compile(gl, type, src) {
     const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
@@ -122,6 +128,16 @@
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     this.prog = p;
+    const pp = gl.createProgram();
+    gl.attachShader(pp, compile(gl, gl.VERTEX_SHADER, VS));
+    gl.attachShader(pp, compile(gl, gl.FRAGMENT_SHADER, PICK_FS));
+    gl.linkProgram(pp);
+    this.pickProg = pp;
+    this.pu = { uView: gl.getUniformLocation(pp, 'uView'), uProj: gl.getUniformLocation(pp, 'uProj'), uId: gl.getUniformLocation(pp, 'uId') };
+    this.pickable = [];          // 누를 수 있는 부품 이름
+    this.guideNames = null;      // 다음에 누를 부품 (은은하게 빛남)
+    this.hoverName = null;
+    this.handlers = {};          // { hold(name) → bool, tap(name), release(name), hover(name) }
     this.u = {};
     ['uView', 'uProj', 'uColor', 'uMetal', 'uRough', 'uEmissive', 'uCam', 'uGlow'].forEach(n => this.u[n] = gl.getUniformLocation(p, n));
 
@@ -215,13 +231,26 @@
     const c = this.canvas, pts = new Map();
     let pinch0 = 0, r0 = 0;
     const touched = () => { this.goal = null; this.idleTimer = 4000; };
+    let press = null, cand = null, hoverT = 0;
     c.addEventListener('pointerdown', e => {
+      const name = pts.size === 0 ? this.pick(e.clientX, e.clientY) : null;
+      if (name && this.handlers.hold && this.handlers.hold(name)) {          /* 길게 누르는 부품: 회전하지 않음 */
+        c.setPointerCapture(e.pointerId); press = { id: e.pointerId, name }; return;
+      }
+      cand = name ? { name, x: e.clientX, y: e.clientY } : null;
       c.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); touched();
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); r0 = this.cam.radius; }
       c.classList.add('is-grabbing');
     });
     c.addEventListener('pointermove', e => {
-      if (!pts.has(e.pointerId)) return;
+      if (!pts.has(e.pointerId)) {                                          /* 마우스 올림: 누를 수 있는 부품 표시 */
+        if (press || e.pointerType === 'touch') return;
+        const now = performance.now(); if (now - hoverT < 70) return; hoverT = now;
+        const name = this.pick(e.clientX, e.clientY);
+        if (name !== this.hoverName) { this.hoverName = name; this.hoverGroup = name && this.handlers.group ? this.handlers.group(name) : (name ? [name] : null); c.classList.toggle('on-part', !!name); if (this.handlers.hover) this.handlers.hover(name); }
+        return;
+      }
+      if (cand && Math.hypot(e.clientX - cand.x, e.clientY - cand.y) > 6) cand = null;
       const prev = pts.get(e.pointerId); const dx = e.clientX - prev[0], dy = e.clientY - prev[1];
       pts.set(e.pointerId, [e.clientX, e.clientY]); touched();
       if (pts.size === 1) {
@@ -232,11 +261,58 @@
         this.cam.radius = this._clampR(r0 * pinch0 / d);
       }
     });
-    const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; if (!pts.size) c.classList.remove('is-grabbing'); };
+    const up = e => {
+      if (press && press.id === e.pointerId) { const n = press.name; press = null; if (this.handlers.release) this.handlers.release(n); return; }
+      pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; if (!pts.size) c.classList.remove('is-grabbing');
+      if (cand && e.type === 'pointerup' && this.handlers.tap) { const n = cand.name; cand = null; this.handlers.tap(n); }
+      cand = null;
+    };
+    c.addEventListener('pointerleave', () => { if (this.hoverName) { this.hoverName = null; this.hoverGroup = null; c.classList.remove('on-part'); if (this.handlers.hover) this.handlers.hover(null); } });
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
     c.addEventListener('wheel', e => { e.preventDefault(); touched(); this.cam.radius = this._clampR(this.cam.radius * Math.exp(e.deltaY * 0.0012)); }, { passive: false });
     c.addEventListener('dblclick', () => this.reset());
   };
+  /* 화면 좌표(clientX, clientY)에 보이는 부품 이름 (누를 수 있는 부품만, 없으면 null) */
+  Viewer.prototype.pick = function (cx, cy) {
+    if (!this.parts.length || !this._view) return null;
+    const gl = this.gl, w = this.canvas.width, h = this.canvas.height;
+    if (!this._fb || this._fbW !== w || this._fbH !== h) {
+      if (this._fb) { gl.deleteFramebuffer(this._fb); gl.deleteTexture(this._fbTex); gl.deleteRenderbuffer(this._fbDepth); }
+      this._fb = gl.createFramebuffer(); this._fbTex = gl.createTexture(); this._fbDepth = gl.createRenderbuffer();
+      gl.bindTexture(gl.TEXTURE_2D, this._fbTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.bindRenderbuffer(gl.RENDERBUFFER, this._fbDepth);
+      gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this._fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this._fbTex, 0);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, this._fbDepth);
+      this._fbW = w; this._fbH = h;
+    }
+    const rect = this.canvas.getBoundingClientRect();
+    const px = Math.floor((cx - rect.left) / rect.width * w), py = Math.floor((1 - (cy - rect.top) / rect.height) * h);
+    if (px < 0 || py < 0 || px >= w || py >= h) return null;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this._fb);
+    gl.viewport(0, 0, w, h);
+    gl.enable(gl.SCISSOR_TEST); gl.scissor(px, py, 1, 1);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
+    gl.useProgram(this.pickProg);
+    gl.uniformMatrix4fv(this.pu.uView, false, this._view);
+    gl.uniformMatrix4fv(this.pu.uProj, false, this._proj);
+    this.parts.forEach((p, i) => {
+      const k = this.pickable.indexOf(p.name) !== -1 ? i + 1 : 255;   /* 누를 수 없는 부품은 가리기만 함 */
+      gl.uniform4f(this.pu.uId, k / 255, 0, 0, 1);
+      gl.bindVertexArray(p.vao); gl.drawElements(gl.TRIANGLES, p.count, p.type, 0);
+    });
+    const px4 = new Uint8Array(4);
+    gl.readPixels(px, py, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px4);
+    gl.disable(gl.SCISSOR_TEST); gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    const id = px4[0];
+    if (!id || id === 255 || !px4[3]) return null;
+    const part = this.parts.at(id - 1);
+    return part ? part.name : null;
+  };
+
   Viewer.prototype._clampR = function (r) { return Math.min(this.maxR || 10, Math.max(this.minR || 0.01, r)); };
 
   Viewer.prototype.view = function (theta, phi, zoom) {
@@ -286,10 +362,12 @@
     const eye = [tg[0] + cam.radius * Math.sin(cam.phi) * Math.sin(cam.theta),
                  tg[1] + cam.radius * Math.cos(cam.phi),
                  tg[2] + cam.radius * Math.sin(cam.phi) * Math.cos(cam.theta)];
-    gl.uniformMatrix4fv(this.u.uView, false, M.lookAt(eye, tg, [0, 1, 0]));
+    this._view = M.lookAt(eye, tg, [0, 1, 0]);
+    gl.uniformMatrix4fv(this.u.uView, false, this._view);
     const asp = this.canvas.width / this.canvas.height, half = 16 * Math.PI / 180;
     const fovy = asp < 1.1 ? 2 * Math.atan(Math.tan(half) * 1.1 / asp) : half * 2;
-    gl.uniformMatrix4fv(this.u.uProj, false, M.persp(fovy, asp, this.size * 0.02, this.size * 20));
+    this._proj = M.persp(fovy, asp, this.size * 0.02, this.size * 20);
+    gl.uniformMatrix4fv(this.u.uProj, false, this._proj);
     gl.uniform3fv(this.u.uCam, eye);
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -300,7 +378,8 @@
       gl.uniform4fv(this.u.uColor, p.color);
       gl.uniform1f(this.u.uMetal, p.metal); gl.uniform1f(this.u.uRough, p.rough);
       gl.uniform3fv(this.u.uEmissive, p.emissive || p.baseEmissive);
-      gl.uniform1f(this.u.uGlow, hl && hl.indexOf(p.name) !== -1 ? pulse * 0.9 : 0);
+      const g = hl && hl.indexOf(p.name) !== -1 ? pulse * 0.9 : (this.hoverName && this.hoverGroup && this.hoverGroup.indexOf(p.name) !== -1) ? 0.55 : (this.guideNames && this.guideNames.indexOf(p.name) !== -1) ? 0.15 + pulse * 0.45 : 0;
+      gl.uniform1f(this.u.uGlow, g);
       gl.bindVertexArray(p.vao);
       gl.drawElements(gl.TRIANGLES, p.count, p.type, 0);
     };

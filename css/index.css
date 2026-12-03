@@ -946,3 +946,79 @@ html .pshow.bub,html .pshow.bub.pop{scale:1!important;transition:opacity .2s eas
 
 /* 전체 동선 보기 칸: 위 동선 칸과 간격 */
 html .srail .sr-menu .smg+.smr{margin-top:6px!important}
+
+/* 장면 카드 미니 동선: 조금 더 크게 */
+.zcard .zmap{width:76px;height:100px;margin-top:-50px}
+@media(max-width:900px){.zcard .zmap{width:58px!important;height:78px!important;margin-top:-39px!important}}
+
+/* 네비 펼침: 뒤의 접힌 네비 박스가 패널 위로 비치지 않게 */
+html .srail.mopen{background:transparent!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html .srail.mopen>:not(.sr-menu){visibility:hidden}
+
+/* 로고: 배경에 따라 두 버전 (어두운 장면 = 흰 로고, 탑뷰 등 밝은 배경 = 보라 로고) */
+.logo .lg-lt{display:none}
+html.navlt .logo .lg-lt{display:inline-block}
+html.navlt .logo .lg-dk{display:none}
+html .logo img.lg-dk,html .logo img.lg-lt{height:48px!important;width:auto}
+html .logo{text-shadow:none!important}
+@media(max-width:900px){html .logo img.lg-dk,html .logo img.lg-lt{height:38px!important}}
+
+/* 가로형 로고 크기 */
+html .logo img.lg-dk,html .logo img.lg-lt{height:34px!important;width:auto}
+@media(max-width:900px){html .logo img.lg-dk,html .logo img.lg-lt{height:26px!important}}
+
+/* 위치 선택 패널: 스크롤바 없이 한 화면에 (넘치면 자동 축소) */
+html .srail.mopen .sr-menu{overflow:hidden!important;scrollbar-width:none}
+html .srail.mopen .sr-menu::-webkit-scrollbar{display:none}
+
+/* 이름표 연결선: 잘 보이게 */
+.proute .rn .pcd line.pln{stroke:#8E949C!important;stroke-width:2px!important;stroke-linecap:round}
+.proute .rn.pnow .pcd line.pln{stroke:#2B2F36!important}
+.proute .rn .pcl.flip .pln{display:inline}
+
+/* 로고 조금 크게 */
+html .logo img.lg-dk,html .logo img.lg-lt{height:40px!important}
+@media(max-width:900px){html .logo img.lg-dk,html .logo img.lg-lt{height:30px!important}}
+
+/* 제품 카드 여백 정렬: 바깥 여백 20px 통일, 블록 사이 14px, 버튼 사이 8px */
+@media(min-width:901px){
+html .pshow.bub{padding:20px 20px 20px!important}
+html .pshow.bub .sxh{padding:0 0 6px!important;margin-top:0!important}
+html .pshow.bub .sxst{margin:14px 0 0!important}
+html .pshow.bub .sxme{margin-top:14px!important}
+html .pshow.bub .pnav{margin-top:8px!important}
+html .pshow.bub .pnx,html .pshow.bub .pprv{margin-top:10px!important;translate:none!important;transform:none!important}
+html .pshow.bub .sxh{translate:none!important}
+}
+/* 제품 모음 카드: 흰 박스 살짝 투명 */
+html .pkall .pk-c{background:rgba(255,255,255,.86)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html .pkall .pk-c:hover{background:rgba(255,255,255,.94)!important}
+/* 이전/다음 버튼 높이·윤곽 맞춤: 바깥 링 → 안쪽 링 */
+html .pshow.bub .pnx{animation:pnxg2 2.4s ease-in-out infinite!important}
+@keyframes pnxg2{0%,100%{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc,#5B8CFF) 35%,transparent),0 0 10px color-mix(in srgb,var(--pc,#5B8CFF) 18%,transparent)}50%{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc,#5B8CFF) 60%,transparent),0 0 18px color-mix(in srgb,var(--pc,#5B8CFF) 35%,transparent)}}
+html.rm .pshow.bub .pnx{animation:none!important}
+/* 사용 흐름: 단계 단위로 줄바꿈되는 칩 */
+html .bub .sxst .sxdc{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 5px;margin-top:8px;font-size:12.5px!important;line-height:1.2!important}
+html .bub .sxst .sxf{white-space:nowrap;padding:5px 10px;background:#fff;border:1px solid #E4E6EA;border-radius:999px;font-weight:700;color:#2B2F36}
+html .bub .sxst .sxar{font-style:normal;color:#A9AEB6;font-weight:700;font-size:12px}
+html .bub .sxst .sxt{font-size:12.5px!important;color:#8B5CF6}
+/* 사용 흐름: 2×2 번호 단계로 정렬 */
+html .bub .sxst .sxdc{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;counter-reset:sxf}
+html .bub .sxst .sxar{display:none}
+html .bub .sxst .sxf{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:7px 10px;border-radius:10px;counter-increment:sxf}
+html .bub .sxst .sxf::before{content:counter(sxf);flex:none;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#8B5CF6;color:#fff;font-size:10px;font-weight:800}
+html .bub .sxst .sxf{padding:5px 9px}
+html .bub .sxst .sxdc{gap:5px;margin-top:7px}
+html .bub .sxst{padding:11px 14px!important}
+/* 사용 흐름: 보라 → 그레이 통일 */
+html .bub .sxst .sxt{color:#6B7079!important}
+html .bub .sxst .sxf::before{background:#5B616A!important}
+/* 제품 카드 모션: 마우스 반응 없음 */
+html .sxc canvas{cursor:default!important}
+/* 동선 라인 그레이 조금 더 짙게 */
+/* 동선 라인 한 단계 더 진하게 */
+/* 지나가는 중인 동선(진행선)만 진하게 */
+/* 하이라이트 들어간 동선(메인 라인) 진하게 */
+/* 기본 동선(.rp)은 원래색, 지나갈 때 생기는 입체 선(.rl)만 진하게 */
+html .proute .rl{stroke:#5B616A!important}
+html .proute .r1{stroke:#5B616A!important}

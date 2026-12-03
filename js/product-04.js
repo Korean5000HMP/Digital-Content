@@ -225,6 +225,7 @@
     clearTimeout(focusPart.t); focusPart.t = setTimeout(() => viewer.highlight(null), 2200);
   };
 
+  const PART_OF = new Map([[btn.lock, ['safety_slider']], [btn.bt, ['bt_button', 'bt_letter']], [btn.ptt, ['ptt_button', 'ptt_icon']], [btn.radio, ['radio_button', 'lens_ring']]]);
   const render = () => {
     setBtn(btn.lock, S.unlocked, S.unlocked ? '해제' : '잠금');
     btn.bt.disabled = !S.unlocked;
@@ -232,6 +233,10 @@
     btn.ptt.disabled = !(S.unlocked && S.bt);
     setBtn(btn.ptt, S.holding, S.holding ? '송출 중' : '대기');
     setBtn(btn.radio, S.radio, S.radio ? '연결' : 'OFF');
+    /* 다음에 누를 버튼 하나만 빛나게: 켜기 → B → PTT → 무전 */
+    const next = !S.unlocked ? btn.lock : !S.bt ? btn.bt : !S.sent ? btn.ptt : !S.radio ? btn.radio : null;
+    Object.values(btn).forEach(b => b.classList.toggle('next-up', b === next));
+    if (viewer) viewer.guideNames = next ? PART_OF.get(next) : null;
     if (!viewer) return;
     viewer.setEmissive('status_led_bottom', S.bt ? BLUE : OFF);
     viewer.setEmissive('status_led_top', S.radio ? BLUE : OFF);
@@ -271,22 +276,24 @@
 
   /* PTT : 길게 누르기 (마우스·터치·키보드) */
   let pttStart = 0;
-  const pttDown = (e) => {
+  const pttDown = (e, fromModel) => {
     if (btn.ptt.disabled || S.holding) return;
     if (e && e.type === 'keydown' && e.key !== ' ' && e.key !== 'Enter') return;
     if (e) e.preventDefault();
     S.holding = true; pttStart = performance.now();
     say('PTT · CAPTURING', 'MCU AI가 주변 소음을 걸러내며 음성을 캡처하고 있습니다… 버튼에서 손을 떼면 송출합니다.');
-    if (viewer) { viewer.highlight(['ptt_button', 'ptt_icon']); const v = VIEWS.front; viewer.view(v[0], v[1], v[2]); }
+    if (viewer) { viewer.highlight(['ptt_button', 'ptt_icon']); if (!fromModel) { const v = VIEWS.front; viewer.view(v[0], v[1], v[2]); } }
+    btn.ptt.classList.add('is-held');
     render();
   };
   const pttUp = (e) => {
     if (!S.holding) return;
     if (e && e.type === 'keyup' && e.key !== ' ' && e.key !== 'Enter') return;
     S.holding = false;
+    btn.ptt.classList.remove('is-held');
     if (viewer) viewer.highlight(null);
     if (performance.now() - pttStart < 600) say('PTT', '조금 더 길게 눌러 주세요. 누르고 있는 동안 음성이 캡처됩니다.');
-    else say('BROADCAST SENT', '캡처한 음성을 재난 안내 문자 형식으로 변환해 블루투스 연결망에 공지를 송출했습니다.');
+    else { S.sent = true; say('BROADCAST SENT', '캡처한 음성을 재난 안내 문자 형식으로 변환해 블루투스 연결망에 공지를 송출했습니다.'); }
     render();
   };
   btn.ptt.addEventListener('pointerdown', pttDown);
@@ -294,6 +301,50 @@
   btn.ptt.addEventListener('keydown', e => { if (!e.repeat) pttDown(e); });
   btn.ptt.addEventListener('keyup', pttUp);
   btn.ptt.addEventListener('contextmenu', e => e.preventDefault());
+
+  /* ---------- 3D 모델의 버튼을 직접 눌러도 같은 동작 ----------
+     슬라이드 → 01 켜기 · B 버튼 → 02 · PTT 버튼(길게) → 03 · 원형 무전 버튼 → 04 */
+  if (viewer) {
+    const GROUPS = [
+      [btn.lock, ['safety_slider']],
+      [btn.bt, ['bt_button', 'bt_letter']],
+      [btn.ptt, ['ptt_button', 'ptt_icon']],
+      [btn.radio, ['radio_button', 'lens_ring']]
+    ];
+    const ctlOf = name => { const g = GROUPS.find(g => g[1].indexOf(name) !== -1); return g ? g[0] : null; };
+    viewer.pickable = GROUPS.flatMap(g => g[1]);
+    const hintLocked = () => {
+      say('LOCKED', '먼저 오른쪽 슬라이드(01 기기 켜기)를 눌러 잠금을 해제하세요.');
+      focusPart(['safety_slider'], 'iso');
+      btn.lock.classList.remove('nudge'); void btn.lock.offsetWidth; btn.lock.classList.add('nudge');
+    };
+    const hintBt = () => {
+      say('BLUETOOTH OFF', '먼저 B 버튼(02 블루투스망 연결)을 눌러 주세요.');
+      focusPart(['bt_button', 'bt_letter'], 'front');
+      btn.bt.classList.remove('nudge'); void btn.bt.offsetWidth; btn.bt.classList.add('nudge');
+    };
+    const flash = b => { b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); };
+    Object.values(btn).forEach(b => b.addEventListener('animationend', e => { if (e.animationName === 'nudgeX') b.classList.remove('nudge'); if (e.animationName === 'sbFlash') b.classList.remove('flash'); }));
+    viewer.handlers = {
+      group: name => { const g = GROUPS.find(g => g[1].indexOf(name) !== -1); return g ? g[1] : null; },
+      hold: name => {
+        if (ctlOf(name) !== btn.ptt) return false;
+        if (btn.ptt.disabled) { if (!S.unlocked) hintLocked(); else hintBt(); return true; }
+        pttDown(undefined, true); flash(btn.ptt); return true;
+      },
+      release: name => { if (ctlOf(name) === btn.ptt) pttUp(); },
+      tap: name => {
+        const b = ctlOf(name); if (!b || b === btn.ptt) return;
+        if (b.disabled) { hintLocked(); return; }
+        b.click(); flash(b);
+      },
+      hover: name => {
+        const ring = $('#ring span'); if (ring) ring.textContent = name ? 'PRESS' : 'DRAG';
+        const b = name ? ctlOf(name) : null;
+        Object.values(btn).forEach(x => x.classList.toggle('peer', x === b));
+      }
+    };
+  }
 
   render();
 

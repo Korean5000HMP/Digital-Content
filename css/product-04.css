@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /* =====================================================================
-   2030 HEY GANGNAM · PRODUCT 01 · 독립 블루투스 비상 컨트롤 배지
+   2030 HEY GANGNAM · PRODUCT 01 · SOS BADGE
    조 메인 페이지(HEY GANGNAM)의 디자인 규칙을 그대로 따름
    원칙: 평면(그림자·둥근 카드 없음) · 1px 구분선 · 작은 본문과 넓은 여백 · 퍼플 포인트 1색
    서체: Pretendard (로컬 파일 assets/fonts/)
@@ -12,7 +12,7 @@
   --point:#8651DF; --point-d:#6A38C4; --point-l:#DCD3EE; --ink:#17131F; --deep:#24103D;
   --g:40px; --w:min(1066px,88vw); --wide:min(1180px,92vw); --edge:4.4vw; --hd:76px;
   --ease:cubic-bezier(.22,.7,.2,1);
-  --font:Pretendard,'Pretendard Variable','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,-apple-system,sans-serif;
+  --font:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,-apple-system,sans-serif;
 }
 
 /* ---------- 2. 기본 ---------- */
@@ -974,3 +974,60 @@ th{font-size:14.5px}
   .bo-line1,.bo-pop{position:relative;left:auto;top:auto;transform:none;opacity:1;filter:none}
   .bo-pop{box-shadow:0 0 80px 10px rgba(255,255,255,.35)}
 }
+
+/* =====================================================================
+   3D 작동 체험 버튼 — 크고 눌러 보고 싶게
+   · 카드형 버튼, 큰 번호 원, 상태 칩
+   · 다음에 누를 버튼(.next-up) 하나만 테두리를 따라 빛이 돌고 은은하게 숨쉼
+   ===================================================================== */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.sbtns{gap:10px;border-top:0;margin-bottom:18px}
+.sbtn{position:relative;grid-template-columns:44px 1fr auto;gap:16px;padding:18px 18px 18px 16px!important;border:1px solid rgba(255,255,255,.12);border-radius:16px;
+  background:rgba(255,255,255,.05);color:rgba(255,255,255,.82);box-shadow:none;transition:background .35s,border-color .35s,transform .35s var(--ease-out),opacity .35s}
+.sbtn:hover:not([disabled]){background:rgba(255,255,255,.09);border-color:rgba(201,178,255,.5);transform:translateY(-2px)}
+.sbtn:active:not([disabled]){transform:scale(.98)}
+.sbtn i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(201,178,255,.5);font-size:14px;font-weight:700;letter-spacing:0;color:#C9B2FF;transition:background .35s,color .35s,border-color .35s}
+.sbtn b{font-size:clamp(16px,1.25vw,18px)!important;font-weight:700;color:#fff;letter-spacing:-.01em}
+.sbtn small{font-size:13px!important;color:rgba(255,255,255,.55);margin-top:2px}
+.sbtn .state{font-size:12px;padding:6px 14px;letter-spacing:.08em}
+.sbtn[disabled]{opacity:.32}
+.sbtn[aria-pressed="true"]{background:rgba(201,178,255,.14);border-color:rgba(201,178,255,.55)}
+.sbtn[aria-pressed="true"] i{background:#C9B2FF;border-color:#C9B2FF;color:var(--ink)}
+/* 안내 꼬리표 */
+.sbtn .cue{position:absolute;right:16px;top:-11px;padding:3px 10px;border-radius:999px;background:#C9B2FF;color:var(--ink);font-size:11px;font-weight:800;text-decoration:none;letter-spacing:.02em;
+  opacity:0;transform:translateY(4px);transition:opacity .4s,transform .5s var(--ease-out);pointer-events:none}
+.sbtn.next-up .cue{opacity:1;transform:none;animation:cueBob 1.8s ease-in-out infinite}
+@keyframes cueBob{50%{transform:translateY(-3px)}}
+/* 다음 버튼: 테두리를 따라 도는 빛 + 숨쉬는 광채 */
+.sbtn.next-up{border-color:transparent;background:rgba(134,81,223,.14);animation:breathe 2.4s ease-in-out infinite}
+.sbtn.next-up::before{content:"";position:absolute;inset:-1.5px;border-radius:17px;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--ang),rgba(201,178,255,.15) 0deg,rgba(201,178,255,.15) 200deg,#fff 300deg,#C9B2FF 330deg,rgba(201,178,255,.15) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:spinAng 2.6s linear infinite}
+@keyframes spinAng{to{--ang:360deg}}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(165,123,255,0),0 0 18px 0 rgba(165,123,255,.2)}50%{box-shadow:0 0 0 4px rgba(165,123,255,.14),0 0 36px 6px rgba(165,123,255,.42)}}
+.pane .sbtn[aria-pressed="true"]{box-shadow:none}
+.sbtn.next-up i{background:rgba(201,178,255,.2);border-color:#C9B2FF;color:#fff}
+@media (max-width:900px){.sbtn{grid-template-columns:38px 1fr auto;padding:16px 14px!important;gap:12px}.sbtn i{width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){.sbtn.next-up,.sbtn.next-up::before,.sbtn.next-up .cue{animation:none}}
+
+/* 3D 모델 직접 누르기 */
+.stage canvas.on-part{cursor:pointer}
+.js.ready body .stage canvas.on-part{cursor:none!important}
+.stage-touch{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;
+  background:rgba(201,178,255,.14);border:1px solid rgba(201,178,255,.4);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:touchHint 2.4s ease-in-out infinite}
+.stage-touch i{width:9px;height:9px;border-radius:50%;background:#C9B2FF;box-shadow:0 0 0 0 rgba(201,178,255,.7);animation:tapDot 1.6s ease-out infinite}
+@keyframes tapDot{0%{box-shadow:0 0 0 0 rgba(201,178,255,.7)}100%{box-shadow:0 0 0 12px rgba(201,178,255,0)}}
+@keyframes touchHint{50%{transform:translateX(-50%) translateY(-3px)}}
+@media (max-width:900px){.stage-touch{bottom:58px;font-size:12px;padding:6px 12px}}
+/* 모델 위 마우스 → 대응하는 오른쪽 버튼도 함께 표시 */
+.sbtn.peer:not([disabled]){border-color:#C9B2FF;background:rgba(201,178,255,.12)}
+.sbtn.flash{animation:sbFlash .6s var(--ease-out)}
+@keyframes sbFlash{0%{background:rgba(201,178,255,.45)}100%{background:rgba(201,178,255,.08)}}
+.sbtn.nudge{animation:nudgeX .5s ease-out}
+.sbtn.next-up.nudge{animation:nudgeX .5s ease-out,breathe 2.4s ease-in-out .5s infinite}
+@keyframes nudgeX{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}100%{translate:0 0}}
+.sbtn.is-held{background:rgba(201,178,255,.22)}
+body.drag #ring span{font-size:8.5px}
+@media (prefers-reduced-motion:reduce){.stage-touch,.stage-touch i{animation:none}}
