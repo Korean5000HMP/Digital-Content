@@ -1022,3 +1022,6 @@ html .sxc canvas{cursor:default!important}
 /* 기본 동선(.rp)은 원래색, 지나갈 때 생기는 입체 선(.rl)만 진하게 */
 html .proute .rl{stroke:#5B616A!important}
 html .proute .r1{stroke:#5B616A!important}
+/* 제품 모음 카드: 더 투명하게 */
+html .pkall .pk-c{background:rgba(255,255,255,.7)!important}
+html .pkall .pk-c:hover{background:rgba(255,255,255,.86)!important}
