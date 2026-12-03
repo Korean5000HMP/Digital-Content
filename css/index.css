@@ -938,3 +938,11 @@ html .srail.lt .sr-menu .smg4 .smr:hover{background:linear-gradient(115deg,#DEE0
 html .srail.lt .sr-menu .smg4 .smb{color:#15111F!important;font-weight:800}
 html .srail.lt .sr-menu .smg4 .smb b{color:#6B7079!important}
 html .srail.lt .sr-menu .smg4 .smp i{color:#5B616A!important}
+
+/* 제품 카드: 튀어나오는(또잉) 크기 애니메이션 제거 — 박스는 그대로, 내용만 바뀜 */
+html .pshow.bub,html .pshow.bub.pop{scale:1!important;transition:opacity .2s ease,visibility 0s!important}
+.pshow.bub.pswap>*:not(.pnav){animation:pSwap .45s ease both}
+@keyframes pSwap{from{opacity:0}to{opacity:1}}
+
+/* 전체 동선 보기 칸: 위 동선 칸과 간격 */
+html .srail .sr-menu .smg+.smr{margin-top:6px!important}
