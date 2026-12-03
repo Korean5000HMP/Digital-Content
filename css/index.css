@@ -800,7 +800,134 @@ html .srail .smapslot{margin:0 0 4px}
 .srail.lt .smap{display:none!important}
 .srail.mopen{border-radius:16px!important}
 /* 모바일: 장소 박스 안 미니 동선도 표시 */
+/* 탑뷰: 지금 보고 있는 제품 위치 강조 */
+.proute .rn .pring{display:none;fill:none;stroke:#2B2F36;stroke-width:2.5;pointer-events:none;transform-box:fill-box;transform-origin:center}
+.proute .rn.pnow .pring{display:block;animation:pRing 1.8s cubic-bezier(.2,.7,.3,1) infinite}
+.proute .rn.pnow .pring.p2{animation-delay:.9s}
+@keyframes pRing{0%{transform:scale(1);opacity:.75}100%{transform:scale(2.4);opacity:0}}
+.proute .rn.pnow .rpic rect{fill:#2B2F36!important;stroke:#2B2F36!important}
+.proute .rn.pnow .rpic path{stroke:#fff!important}
+.proute .rn.pnow .rpic{transform:scale(1.18);transform-box:fill-box;transform-origin:center}
+.proute .rn.pnow .pcd rect.pcr{fill:#2B2F36!important}
+.proute .rn.pnow .pcd text.pcn{fill:#fff!important}
+.proute .rn.pnow .pcd text.pck{fill:#C9CDD3!important}
+.proute .rn.pnow .pcd line.pln{stroke:#2B2F36!important}
+@media(prefers-reduced-motion:reduce){.proute .rn.pnow .pring{animation:none;opacity:.5;transform:scale(1.5)}}
+/* 지나간 동선: 진한 회색 */
+.proute .rdn{stroke:#5B616A;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 /* 모바일 탑뷰 지도 정리: 픽토 작게, 제품 이름표 숨김(아래 카드에 표시됨) */
 @media(max-width:900px){.proute .rn .rpic{transform:scale(.7);transform-box:fill-box;transform-origin:center}.proute .rn .pcd{display:none!important}.proute .rn .wl{display:none!important}}
 @media(max-width:900px){.zcard .zmap{display:block!important;right:16px!important;width:52px!important;height:70px!important;margin-top:-35px!important}.zcard[data-z]{padding-right:82px!important;box-sizing:border-box}}
 @media(max-width:900px){.srail:not(.lt){border-radius:16px!important}}
+
+@media(max-width:900px){.proute .rn.pnow .rpic{transform:scale(.85)}}
+
+/* 네비 미니맵: 지나간 경로는 흐리게(화이트 반투명), 현재 위치만 보라색 강조 */
+.smap .mv,.smapL .mv{stroke:rgba(255,255,255,.38)!important;stroke-width:1.8}
+.smap .ms.done circle,.smapL .ms.done circle{fill:rgba(255,255,255,.42)!important;stroke:rgba(255,255,255,.0)!important}
+.smapL .ms.done text{fill:#1a1528}
+.smap .ms.on circle,.smapL .ms.on circle{fill:#a57bff!important;stroke:rgba(165,123,255,.45)!important;stroke-width:2.6}
+.smapL .ms.on text{fill:#fff}
+.srail.lt .smap .mv{stroke:rgba(29,26,36,.3)!important}
+.srail.lt .smap .ms.done circle{fill:rgba(29,26,36,.28)!important;stroke:none!important}
+.srail.lt .smap .ms.on circle{fill:#7b55e8!important;stroke:rgba(123,85,232,.3)!important}
+
+/* 장면 카드 미니 동선: 현위치 점 강조 */
+html .zcard[data-z="0"] .zmap .z0:not(.pm-pl),.zcard[data-z="1"] .zmap .z1:not(.pm-pl),.zcard[data-z="2"] .zmap .z2:not(.pm-pl),.zcard[data-z="3"] .zmap .z3:not(.pm-pl),.zcard[data-z="4"] .zmap .z4:not(.pm-pl),.zcard[data-z="5"] .zmap .z5:not(.pm-pl),.zcard[data-z="6"] .zmap .z6:not(.pm-pl),.zcard[data-z="7"] .zmap .z7:not(.pm-pl){fill:#fff!important;stroke:#A57BFF!important;stroke-width:1.8!important;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px rgba(165,123,255,1))!important;animation:pmNow 1.4s ease-in-out infinite!important}
+html .zcard[data-z="0"] .zmap .pm-pl.z0,.zcard[data-z="1"] .zmap .pm-pl.z1,.zcard[data-z="2"] .zmap .pm-pl.z2,.zcard[data-z="3"] .zmap .pm-pl.z3,.zcard[data-z="4"] .zmap .pm-pl.z4,.zcard[data-z="5"] .zmap .pm-pl.z5,.zcard[data-z="6"] .zmap .pm-pl.z6,.zcard[data-z="7"] .zmap .pm-pl.z7{opacity:1;fill:#A57BFF!important;animation:pmRing 1.8s ease-out infinite!important}
+@keyframes pmNow{0%,100%{transform:scale(1.7)}50%{transform:scale(2.1)}}
+@keyframes pmRing{0%{transform:scale(1.4);opacity:.85}100%{transform:scale(4.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){html .zcard[data-z="0"] .zmap .z0:not(.pm-pl),.zcard[data-z="1"] .zmap .z1:not(.pm-pl),.zcard[data-z="2"] .zmap .z2:not(.pm-pl),.zcard[data-z="3"] .zmap .z3:not(.pm-pl),.zcard[data-z="4"] .zmap .z4:not(.pm-pl),.zcard[data-z="5"] .zmap .z5:not(.pm-pl),.zcard[data-z="6"] .zmap .z6:not(.pm-pl),.zcard[data-z="7"] .zmap .z7:not(.pm-pl){animation:none!important;transform:scale(1.9)}html .zcard[data-z="0"] .zmap .pm-pl.z0,.zcard[data-z="1"] .zmap .pm-pl.z1,.zcard[data-z="2"] .zmap .pm-pl.z2,.zcard[data-z="3"] .zmap .pm-pl.z3,.zcard[data-z="4"] .zmap .pm-pl.z4,.zcard[data-z="5"] .zmap .pm-pl.z5,.zcard[data-z="6"] .zmap .pm-pl.z6,.zcard[data-z="7"] .zmap .pm-pl.z7{animation:none!important;opacity:.35;transform:scale(2.8)}}
+.smap .ms.on circle{transform:scale(1.35);transform-box:fill-box;transform-origin:center}
+
+/* 제품 모음 카드 화살표 배경: 연보라 */
+html .pkall .pk-c i{background:#B9A3FF!important;color:#fff!important;box-shadow:0 6px 16px -6px rgba(140,110,240,.7)!important}
+html .pkall .pk-c:hover i{background:#A68BFF!important}
+
+/* 제품 요약(사용 흐름): 번호 칸 없이 한 칸 */
+.bub .sxst:not(:has(.sxn)){grid-template-columns:minmax(0,1fr)}
+.bub .sxst:not(:has(.sxn)) .sxt,.bub .sxst:not(:has(.sxn)) .sxdc{grid-column:1}
+.bub .sxst:not(:has(.sxn)) .sxt{font-size:12px;color:#7B55E8;letter-spacing:.02em}
+.bub .sxst:not(:has(.sxn)) .sxdc{font-size:13.5px;font-weight:600;color:#2B2F36}
+
+/* 제품 모음 닫기(X): 반투명 화이트 라운드 박스 */
+html .pkall .pkx{width:40px;height:40px;display:grid;place-items:center;padding:0;border-radius:12px;background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;transition:background .2s}
+html .pkall .pkx:hover{background:rgba(255,255,255,.26)!important}
+html .pkall .pkx svg{width:18px;height:18px}
+
+/* 제품 박스 하단 스크롤 힌트 라인 (장면 카드와 같은 방식) */
+.pbar .pbl{position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:3px;background:#a57bff;box-shadow:0 0 8px #a57bff99;transform-origin:left center;transform:scaleX(0);pointer-events:none;text-decoration:none}
+html body .pbar.in>.pbl{animation:pbLine 2.4s linear .3s forwards!important}
+@keyframes pbLine{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.pbar.in .pbl{animation:none;transform:scaleX(1)}}
+
+/* MCU AI 설명: 2026은 / 2030 AI는 비교 레이아웃 */
+html .mcu .mcu-r:nth-child(3) span::before,html .mcu .mcu-r:nth-child(4) span::before{content:none!important;display:none!important}
+html .mcu .mcu-r:nth-child(3) span,html .mcu .mcu-r:nth-child(4) span{display:block!important;font-size:inherit!important;line-height:1.4!important}
+html .mcu .mcu-r:nth-child(4){border-top:1px dashed rgba(255,255,255,.18);padding-top:18px!important;margin-top:16px!important}
+html .mcu .mc{display:inline-block;font-style:normal;font-size:15px;font-weight:700;line-height:1;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.82);margin:0 0 10px}
+html .mcu .mc.mc30{background:#6ff5c8;color:#0b1a14;box-shadow:0 0 14px #44e8a666}
+html .mcu .m26{display:block;font-size:19px;font-weight:500;color:rgba(255,255,255,.6);letter-spacing:-.01em}
+html .mcu .m30{display:block;font-size:20px;font-weight:800;color:#fff;letter-spacing:-.02em}
+@media(min-width:901px){html .mcu.side .mc{font-size:12px;padding:6px 10px;margin-bottom:8px}html .mcu.side .m26{font-size:15px}html .mcu.side .m30{font-size:16px}}
+@media(max-width:900px){html .mcu .mc{font-size:11.5px;padding:5px 9px;margin-bottom:6px}html .mcu .m26{font-size:clamp(13px,2vw,16px)}html .mcu .m30{font-size:clamp(14px,2.2vw,17px)}html .mcu .mcu-r:nth-child(4){padding-top:10px!important;margin-top:10px!important}}
+
+/* 탑뷰 제품 이름표: 겹치면 자동으로 위치 바꿈 */
+.proute .rn .pcl.flip .pln{display:none}
+
+/* 동선 라인 더 연하게 */
+.proute{--pc:#9AA0A8!important}
+.proute .rdn{stroke:#A4AAB2!important;opacity:.8}
+.proute .rsh{stroke:#1e143214!important}
+
+/* 제품 박스 힌트 선: 버튼과 같은 그레이 */
+html body .pbar .pbl{background:#5B616A!important;box-shadow:none!important;left:16px!important;right:16px!important;bottom:0!important;height:2.5px!important}
+
+/* 위치 선택 패널: 목록 2열 압축 (지도 크기 유지) */
+html .srail .sr-menu .smg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+html .srail .sr-menu .smg .smr{margin:0;gap:0;align-items:stretch;border-radius:10px;background:#ffffff0d;overflow:hidden}
+html .srail .sr-menu .smg .smr:hover{background:#a98cff26}
+html .srail .sr-menu .smg .smb{background:none!important;padding:9px 6px 9px 11px;gap:8px;font-size:12.5px;line-height:1.25;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex}
+html .srail .sr-menu .smg .smb b{font-size:11px;flex:none}
+html .srail .sr-menu .smg .sma{all:unset;box-sizing:border-box;cursor:pointer;flex:none;align-self:center;margin-right:6px;width:28px;height:22px;display:grid;place-items:center;border-radius:7px;border:1px solid #6ff5c880;color:#6ff5c8;font-size:10.5px;font-weight:800}
+html .srail .sr-menu .smg .sma:hover,html .srail .sr-menu .smg .sma:focus-visible{background:#6ff5c826}
+html .srail .sr-menu .smg4 .smp i{font-size:12px;padding-left:4px;margin-left:auto}
+html .srail .sr-menu .smr:not(.smg .smr) .smb{padding:8px 12px}
+html .srail .sr-menu .sms{margin:10px 4px 6px}
+html .srail .sr-menu .smapslot{margin:0 0 6px}
+html .srail .sr-menu{max-height:calc(100svh - 64px)!important}
+@media(max-width:900px){html .srail .sr-menu .smg .smb{font-size:12px;padding:8px 4px 8px 9px}html .srail .sr-menu .smg .sma{width:24px;height:20px;font-size:9.5px;margin-right:4px}}
+
+/* 탑뷰(라이트 네비)에서 위치 선택 패널도 화이트 테마 */
+html .srail.lt .sr-menu{background:#fffffffa!important;border-color:#14101e14!important;box-shadow:0 24px 60px -20px #1e143c59!important;color:#1d1a24}
+html .srail.lt .sr-menu .smh{color:#5B616A!important}
+html .srail.lt .sr-menu .smx{color:#1d1a24!important;background:#1d1a240d!important}
+html .srail.lt .sr-menu .smapL{background:#F4F3F8!important}
+html .srail.lt .sr-menu .smapL .mo{fill:#ffffff!important;stroke:rgba(29,26,36,.18)!important}
+html .srail.lt .sr-menu .smapL .mr{stroke:rgba(29,26,36,.16)!important}
+html .srail.lt .sr-menu .smapL .mv{stroke:rgba(29,26,36,.32)!important}
+html .srail.lt .sr-menu .smapL .ms circle{fill:#fff!important;stroke:rgba(29,26,36,.35)!important}
+html .srail.lt .sr-menu .smapL .ms text{fill:#5B616A!important}
+html .srail.lt .sr-menu .smapL .ms.done circle{fill:#C9CCD2!important;stroke:none!important}
+html .srail.lt .sr-menu .smapL .ms.done text{fill:#1d1a24!important}
+html .srail.lt .sr-menu .smapL .ms.on circle{fill:#7b55e8!important;stroke:rgba(123,85,232,.3)!important}
+html .srail.lt .sr-menu .smapL .ms.on text{fill:#fff!important}
+html .srail.lt .sr-menu .smapc{color:#8A8F97!important}
+html .srail.lt .sr-menu .smb,html .srail.lt .sr-menu .smg .smr{background:#F4F3F8!important;color:#1d1a24!important}
+html .srail.lt .sr-menu .smg .smb{background:none!important}
+html .srail.lt .sr-menu .smb:hover,html .srail.lt .sr-menu .smg .smr:hover{background:#7b55e81f!important}
+html .srail.lt .sr-menu .smb b,html .srail.lt .sr-menu .sms{color:#7b55e8!important}
+html .srail.lt .sr-menu .smg .sma{border-color:#7b55e866!important;color:#7b55e8!important}
+html .srail.lt .sr-menu .smg .sma:hover{background:#7b55e81a!important}
+html .srail.lt .sr-menu .smp i{color:#7b55e8!important}
+
+/* 네비 제품 칸: 제품 설명 박스와 같은 밝은 그레이 (어두운 패널에 맞춰 살짝 톤다운) */
+html .srail:not(.lt) .sr-menu .smg4 .smr{background:linear-gradient(115deg,#E6E7EB 0%,#D9DBE0 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+html .srail:not(.lt) .sr-menu .smg4 .smr:hover{background:linear-gradient(115deg,#EEEFF2 0%,#E2E4E8 100%)!important}
+html .srail:not(.lt) .sr-menu .smg4 .smb{color:#15111F!important;font-weight:800}
+html .srail:not(.lt) .sr-menu .smg4 .smb b{color:#6B7079!important}
+html .srail:not(.lt) .sr-menu .smg4 .smp i{color:#5B616A!important}
+
+/* 위치 선택: AI 버튼 제거 */
+html .srail .sr-menu .smg .sma{display:none!important}
+html .srail .sr-menu .smg:not(.smg4) .smb{padding-right:11px}
