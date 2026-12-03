@@ -931,3 +931,10 @@ html .srail:not(.lt) .sr-menu .smg4 .smp i{color:#5B616A!important}
 /* 위치 선택: AI 버튼 제거 */
 html .srail .sr-menu .smg .sma{display:none!important}
 html .srail .sr-menu .smg:not(.smg4) .smb{padding-right:11px}
+
+/* 탑뷰(화이트 네비): 제품 칸은 그레이 배경 */
+html .srail.lt .sr-menu .smg4 .smr{background:linear-gradient(115deg,#E6E7EB 0%,#D9DBE0 100%)!important}
+html .srail.lt .sr-menu .smg4 .smr:hover{background:linear-gradient(115deg,#DEE0E4 0%,#D0D3D8 100%)!important}
+html .srail.lt .sr-menu .smg4 .smb{color:#15111F!important;font-weight:800}
+html .srail.lt .sr-menu .smg4 .smb b{color:#6B7079!important}
+html .srail.lt .sr-menu .smg4 .smp i{color:#5B616A!important}
